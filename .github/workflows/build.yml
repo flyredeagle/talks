@@ -1,0 +1,125 @@
+# Build the CFT course site: LaTeX PDFs + Jupyter notebooks to HTML,
+# published with GitHub Pages.
+#
+# - Build runs on every push to main and to cft/module-1 (and on PRs to main),
+#   so the build is tested on the branch before merging.
+# - Deploy to Pages runs ONLY on main, so an unmerged branch never
+#   publishes the live site.
+# - Public repository, standard ubuntu runner: Actions + Pages are free here.
+name: Build CFT site
+
+on:
+  push:
+    branches: [main, cft/module-1]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install TeX Live and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-science texlive-pictures \
+            texlive-base texlive-lang-greek latexmk poppler-utils \
+            python3-pip
+          pdflatex --version | head -1
+
+      - name: Build PDFs with the course Makefile
+        run: make -C ConformalFieldTheory < /dev/null
+
+      - name: Verify PDFs
+        run: |
+          ls -lh ConformalFieldTheory/master_document.pdf \
+            ConformalFieldTheory/syllabus/cft_syllabus.pdf \
+            ConformalFieldTheory/module-1/*.pdf
+          pdfinfo ConformalFieldTheory/master_document.pdf | grep Pages
+
+      - name: Build notebooks to HTML
+        run: |
+          python3 -m pip install --quiet nbconvert
+          mkdir -p _site/notebooks
+          for nb in ConformalFieldTheory/module-1/notebooks/0*.ipynb; do
+            jupyter nbconvert --to html --output-dir _site/notebooks "$nb"
+          done
+          ls -lh _site/notebooks
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/syllabus _site/module-1
+          cp ConformalFieldTheory/master_document.pdf _site/
+          cp ConformalFieldTheory/syllabus/cft_syllabus.pdf _site/syllabus/
+          cp ConformalFieldTheory/module-1/*.pdf _site/module-1/
+          touch _site/.nojekyll
+          cat > _site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>Conformal Field Theory — Talks</title></head>
+          <body>
+          <h1>Conformal Field Theory</h1>
+          <p>Graduate course — Module 1: Symmetries in Classical and Quantum Physics.</p>
+          <h2>PDFs</h2>
+          <ul>
+            <li><a href="syllabus/cft_syllabus.pdf">Course syllabus</a></li>
+            <li><a href="module-1/module1.pdf">Module 1</a></li>
+            <li><a href="module-1/appendix-a.pdf">Appendix A</a></li>
+            <li><a href="module-1/appendix-b.pdf">Appendix B</a></li>
+            <li><a href="module-1/appendix-c.pdf">Appendix C</a></li>
+            <li><a href="module-1/appendix-d.pdf">Appendix D</a></li>
+            <li><a href="module-1/appendix-e.pdf">Appendix E</a></li>
+            <li><a href="module-1/appendix-f.pdf">Appendix F</a></li>
+            <li><a href="master_document.pdf">Master document (all of Module 1)</a></li>
+          </ul>
+          <h2>Notebooks</h2>
+          <ul>
+            <li><a href="notebooks/01_rotations_so2_so3.html">01 — Rotations, SO(2)/SO(3)</a></li>
+            <li><a href="notebooks/05_conformal_maps_2d.html">05 — Conformal maps in 2D</a></li>
+            <li><a href="notebooks/07_two_point_functions.html">07 — Two-point functions</a></li>
+          </ul>
+          <p>Sources: <a href="https://github.com/flyredeagle/talks">flyredeagle/talks</a></p>
+          </body>
+          </html>
+          EOF
+          ls -R _site
+
+      - name: Upload PDFs as run artifacts (for branch checks)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cft-pdfs
+          path: |
+            ConformalFieldTheory/master_document.pdf
+            ConformalFieldTheory/syllabus/cft_syllabus.pdf
+            ConformalFieldTheory/module-1/*.pdf
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
