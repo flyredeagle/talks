@@ -1,0 +1,337 @@
+%=============================================================
+%  APPENDIX A: Complete Solutions to Module 1 Exercises
+%  Source: Gmail, "module 1 - appendixes", 8 Dec 2026
+%  (first appendixes mail; also contains Appendices B and C)
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 1 --- Appendix A: Complete Solutions to Module 1 Exercises}}
+\renewcommand{\cftModule}{Module 1, Appendix A}
+
+\begin{document}
+
+\title{Appendix A\\ \large Complete Solutions to Module 1 Exercises}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+%=============================================================
+\section{Problem 1: Rotations in two dimensions form $SO(2)$}
+
+\textbf{Problem.} Show that rotations in two dimensions form $SO(2)$.
+
+A two-dimensional rotation acts on a vector $\mathbf{x} = (x, y)$ according to
+\begin{equation}
+  \begin{pmatrix} x' \\ y' \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \cos\theta & -\sin\theta \\
+    \sin\theta & \cos\theta
+  \end{pmatrix}
+  \begin{pmatrix} x \\ y \end{pmatrix}.
+\end{equation}
+Preservation of distances requires
+\begin{equation}
+  R^T R = \mathbf{1}.
+\end{equation}
+Thus
+\begin{equation}
+  R(\theta)^T R(\theta) =
+  \begin{pmatrix}
+    \cos\theta & \sin\theta \\
+    -\sin\theta & \cos\theta
+  \end{pmatrix}
+  \begin{pmatrix}
+    \cos\theta & -\sin\theta \\
+    \sin\theta & \cos\theta
+  \end{pmatrix}
+  = \mathbf{1}.
+\end{equation}
+The determinant must satisfy
+\begin{equation}
+  \det R(\theta) = \cos^2\theta + \sin^2\theta = 1.
+\end{equation}
+For continuously connected rotations we choose $\det R = +1$. Hence
+\begin{equation}
+  R(\theta) \in SO(2).
+\end{equation}
+One verifies
+\begin{equation}
+  R(\theta_1) R(\theta_2) = R(\theta_1 + \theta_2),
+  \qquad R(0) = \mathbf{1},
+  \qquad R(\theta)^{-1} = R(-\theta),
+\end{equation}
+and therefore the set of all such matrices forms a group. Since it is a
+one-parameter Lie group preserving the Euclidean metric with determinant
+one, it is precisely
+\begin{equation}
+  SO(2) = \{ R \in M_2(\mathbb{R}) \mid R^T R = \mathbf{1},\ \det R = +1 \}.
+\end{equation}
+
+%=============================================================
+\section{Problem 2: Generator of translations}
+
+\textbf{Problem.} Derive the generator of translations.
+
+Consider infinitesimal translations $\mathbf{x} \to \mathbf{x} + \mathbf{a}$.
+A scalar field transforms as
+\begin{equation}
+  \phi(\mathbf{x} + \mathbf{a}) = \phi(\mathbf{x}) + \mathbf{a}\cdot\nabla\phi(\mathbf{x})
+  + O(a^2).
+\end{equation}
+Expanding,
+\begin{equation}
+  \phi(\mathbf{x} + \mathbf{a}) = e^{\mathbf{a}\cdot\nabla}\phi(\mathbf{x}).
+\end{equation}
+Thus, with the translation operator $T(\mathbf{a}) = e^{-i\mathbf{a}\cdot\hat{\mathbf{P}}}$
+acting as $T(\mathbf{a})\psi(\mathbf{x}) = \psi(\mathbf{x} - \mathbf{a})$,
+comparing $e^{-i\mathbf{a}\cdot\hat{\mathbf{P}}} = e^{-\mathbf{a}\cdot\nabla}$ gives,
+by definition,
+\begin{equation}
+  \hat{\mathbf{P}} = -i\nabla,
+  \qquad\text{i.e.}\qquad
+  \hat{P}_j = -i\frac{\partial}{\partial x^j}.
+  % TODO: verify formula against source image — the final boxed
+  % generator in the source is an equation image; -i\nabla is the
+  % standard quantum-mechanical translation generator with the
+  % active-translation convention T(a) psi(x) = psi(x - a).
+\end{equation}
+Therefore the translation generator is $\hat{\mathbf{P}} = -i\nabla$.
+In the field-theory differential realization used in Lecture~3 this is
+written as $P_\mu = i\partial_\mu$, the sign difference being the
+active/passive convention for translations.
+
+%=============================================================
+\section{Problem 3: The $\mathfrak{so}(3)$ algebra}
+
+\textbf{Problem.} Verify the $\mathfrak{so}(3)$ algebra.
+
+Rotation generators:
+\begin{equation}
+  \hat{J}_i = -i\epsilon_{ijk}\, x_j \partial_k,
+  \qquad\text{i.e.}\qquad
+  \hat{\mathbf{J}} = -i\,\mathbf{x} \times \nabla .
+\end{equation}
+Computing
+\begin{equation}
+  [\hat{J}_i, \hat{J}_j]
+  = -\epsilon_{ilm}\epsilon_{jpq}\,[x_l\partial_m, x_p\partial_q]
+\end{equation}
+gives, after using $[x_l, \partial_q] = -\delta_{lq}$ and the identity
+$\epsilon_{ilm}\epsilon_{jpq} = \delta_{ij}\delta_{mp} - \delta_{ip}\delta_{mj}$
+contracted appropriately,
+\begin{equation}
+  [\hat{J}_i, \hat{J}_j] = i\epsilon_{ijk}\,\hat{J}_k .
+\end{equation}
+Similarly the mixed commutators close. After including conventional
+factors of $i$,
+\begin{equation}
+  [\hat{J}_i, \hat{J}_j] = i\epsilon_{ijk}\hat{J}_k,
+  \qquad
+  [\hat{J}_i, \hat{P}_j] = i\epsilon_{ijk}\hat{P}_k,
+  \qquad
+  [\hat{P}_i, \hat{P}_j] = 0,
+  % TODO: verify formula against source image — the source states the
+  % result with equation images; the so(3) commutator above is the
+  % standard form.
+\end{equation}
+Hence these generators close under commutation: they form the Lie algebra
+$\mathfrak{so}(3)$.
+
+%=============================================================
+\section{Problem 4: Noether current for spacetime translations}
+
+\textbf{Problem.} Derive the Noether current associated with spacetime
+translations.
+
+Take $\mathcal{L} = \mathcal{L}(\phi, \partial_\mu\phi)$. Under a
+translation $x^\mu \to x^\mu + a^\mu$ the field variation is
+\begin{equation}
+  \delta\phi = -a^\nu\partial_\nu\phi .
+\end{equation}
+The Noether prescription gives
+\begin{equation}
+  j^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\,\delta\phi
+  + a^\mu \mathcal{L}.
+\end{equation}
+Substituting $\delta\phi$,
+\begin{equation}
+  j^\mu = -a^\nu\left(
+  \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\,\partial_\nu\phi
+  - \delta^\mu{}_{\nu}\,\mathcal{L}
+  \right)
+  \equiv -a^\nu T^\mu{}_{\nu},
+\end{equation}
+thus
+\begin{equation}
+  T^\mu{}_{\nu} =
+  \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\,\partial_\nu\phi
+  - \delta^\mu{}_{\nu}\,\mathcal{L},
+\end{equation}
+with
+\begin{equation}
+  \partial_\mu T^\mu{}_{\nu} = 0,
+\end{equation}
+the canonical energy-momentum tensor.
+
+%=============================================================
+\section{Problem 5: Scaling dimension of a free scalar}
+
+\textbf{Problem.} Compute the scaling dimension of a free scalar.
+
+The action
+\begin{equation}
+  S = \int d^d x\,\frac{1}{2}(\partial_\mu\phi)(\partial^\mu\phi)
+\end{equation}
+transforms under $x'^\mu = \lambda x^\mu$ as follows. We have
+\begin{equation}
+  d^d x' = \lambda^d\, d^d x,
+  \qquad
+  \partial'_\mu = \lambda^{-1}\partial_\mu .
+\end{equation}
+Suppose
+\begin{equation}
+  \phi'(x') = \lambda^{-\Delta}\phi(x).
+\end{equation}
+Then
+\begin{equation}
+  (\partial'_\mu\phi')(\partial'^\mu\phi')
+  = \lambda^{-2\Delta - 2}(\partial_\mu\phi)(\partial^\mu\phi).
+\end{equation}
+Hence
+\begin{equation}
+  S' = \lambda^{d - 2 - 2\Delta}\, S.
+\end{equation}
+The transformed action becomes invariant when the exponent vanishes.
+Scale invariance requires
+\begin{equation}
+  d - 2 - 2\Delta = 0.
+\end{equation}
+Therefore
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2}.
+\end{equation}
+
+%=============================================================
+\section{Problem 6: Lorentz transformations preserve the interval}
+
+\textbf{Problem.} Show Lorentz transformations preserve the interval.
+
+The interval is
+\begin{equation}
+  I = \eta_{\mu\nu}\, x^\mu x^\nu = -t^2 + \mathbf{x}^2.
+\end{equation}
+After $x'^\mu = \Lambda^\mu{}_{\nu}\, x^\nu$ we obtain
+\begin{equation}
+  I' = \eta_{\mu\nu}\, x'^\mu x'^\nu
+  = \eta_{\mu\nu}\, \Lambda^\mu{}_{\rho}\, \Lambda^\nu{}_{\sigma}\, x^\rho x^\sigma .
+\end{equation}
+Using the defining property of Lorentz transformations,
+\begin{equation}
+  \eta_{\mu\nu}\, \Lambda^\mu{}_{\rho}\, \Lambda^\nu{}_{\sigma} = \eta_{\rho\sigma},
+\end{equation}
+gives
+\begin{equation}
+  I' = \eta_{\rho\sigma}\, x^\rho x^\sigma = I.
+\end{equation}
+Therefore Lorentz transformations preserve spacetime intervals.
+
+%=============================================================
+\section{Problem 7: The full Poincar\'e algebra}
+
+\textbf{Problem.} Derive the full Poincar\'e algebra.
+
+Using
+\begin{equation}
+  P_\mu = i\partial_\mu,
+  \qquad
+  M_{\mu\nu} = i\bigl(x_\mu\partial_\nu - x_\nu\partial_\mu\bigr),
+\end{equation}
+one computes
+\begin{equation}
+  [P_\mu, P_\nu] = 0,
+\end{equation}
+since partial derivatives commute. Next,
+\begin{equation}
+  [M_{\mu\nu}, P_\rho] = i\bigl(\eta_{\nu\rho} P_\mu - \eta_{\mu\rho} P_\nu\bigr),
+\end{equation}
+and finally
+\begin{equation}
+  [M_{\mu\nu}, M_{\rho\sigma}] = i\bigl(
+    \eta_{\nu\rho} M_{\mu\sigma} - \eta_{\mu\rho} M_{\nu\sigma}
+    - \eta_{\nu\sigma} M_{\mu\rho} + \eta_{\mu\sigma} M_{\nu\rho}
+  \bigr),
+\end{equation}
+which is exactly the Poincar\'e algebra.
+
+%=============================================================
+\section{Problem 8: Inversion is conformal}
+
+\textbf{Problem.} Show inversion is conformal.
+
+The inversion is the transformation
+\begin{equation}
+  x'^\mu = \frac{x^\mu}{x^2}, \qquad x^2 \equiv \eta_{\mu\nu}x^\mu x^\nu .
+\end{equation}
+Differentiate:
+\begin{equation}
+  \frac{\partial x'^\mu}{\partial x^\nu}
+  = \frac{1}{x^2}\left(\delta^\mu{}_{\nu} - 2\,\frac{x^\mu x_\nu}{x^2}\right).
+\end{equation}
+Then the transformed line element is
+\begin{equation}
+  ds'^2 = \eta_{\mu\nu}\, dx'^\mu dx'^\nu
+  = \frac{1}{(x^2)^2}\,\eta_{\mu\nu}\, dx^\mu dx^\nu
+  = \frac{ds^2}{(x^2)^2}.
+\end{equation}
+Thus
+\begin{equation}
+  ds'^2 = \Omega(x)^2\, ds^2, \qquad \Omega(x) = \frac{1}{x^2}.
+\end{equation}
+The metric changes only by a local scale factor, and therefore inversion
+is conformal.
+
+%=============================================================
+\section{Problem 9: Special conformal transformation from inversion}
+
+\textbf{Problem.} Prove that a special conformal transformation is an
+inversion, followed by a translation, followed by another inversion:
+\begin{equation}
+  K(b) = I \circ T(b) \circ I,
+  % TODO: verify formula against source image — the source states the
+  % result as an equation image; SCT = I T I is the standard identity.
+\end{equation}
+where $I$ denotes inversion and $T(b)$ translation by $b^\mu$.
+
+Start from inversion
+\begin{equation}
+  x_1^\mu = \frac{x^\mu}{x^2}.
+\end{equation}
+Then apply a translation
+\begin{equation}
+  x_2^\mu = x_1^\mu - b^\mu = \frac{x^\mu}{x^2} - b^\mu .
+\end{equation}
+Apply inversion again:
+\begin{equation}
+  x'^\mu = \frac{x_2^\mu}{x_2^2}
+  = \frac{\frac{x^\mu}{x^2} - b^\mu}
+         {\left(\frac{x^\mu}{x^2} - b^\mu\right)^2}.
+\end{equation}
+After simplification,
+\begin{equation}
+  x_2^2 = \frac{1 - 2\,b\cdot x + b^2 x^2}{(x^2)^2},
+\end{equation}
+so that
+\begin{equation}
+  x'^\mu = \frac{x^\mu - b^\mu x^2}{1 - 2\,b\cdot x + b^2 x^2}.
+\end{equation}
+Replacing $b^\mu \to -b^\mu$ (a convention on the direction of the
+translation) gives exactly the special conformal transformation.
+Therefore
+\begin{equation}
+  x'^\mu = \frac{x^\mu - b^\mu x^2}{1 - 2\,b\cdot x + b^2 x^2},
+\end{equation}
+the special conformal transformation with parameter $b^\mu$.
+
+\end{document}

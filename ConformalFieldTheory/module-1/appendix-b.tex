@@ -1,0 +1,205 @@
+%=============================================================
+%  APPENDIX B: Noether Derivation of Dilatation and Conformal Currents
+%  Source: Gmail, "module 1 - appendixes", 8 Dec 2026
+%  (first appendixes mail; also contains Appendices A and C)
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 1 --- Appendix B: Noether Derivation of Dilatation and Conformal Currents}}
+\renewcommand{\cftModule}{Module 1, Appendix B}
+
+\begin{document}
+
+\title{Appendix B\\ \large Noether Derivation of Dilatation and Conformal Currents}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+This appendix develops the derivations usually omitted in introductory
+treatments: the Noether currents for dilatations and for special
+conformal transformations, and the conditions under which they are
+conserved.
+
+%=============================================================
+\section{B.1 Dilatation Symmetry}
+
+Infinitesimal scaling:
+\begin{equation}
+  x'^\mu = (1 + \epsilon)\, x^\mu, \qquad \delta x^\mu = \epsilon\, x^\mu .
+\end{equation}
+For a primary scalar of scaling dimension $\Delta$,
+\begin{equation}
+  \delta\phi(x) = -\epsilon\,\bigl(\Delta + x^\mu\partial_\mu\bigr)\phi(x).
+\end{equation}
+Thus the field transforms with both an intrinsic rescaling, set by
+$\Delta$, and a coordinate rescaling, set by $x\cdot\partial$, with
+\begin{equation}
+  D = -i x^\mu\partial_\mu
+\end{equation}
+the dilatation generator in the differential realization.
+
+%=============================================================
+\section{B.2 Noether Current for Dilatations}
+
+The general Noether formula gives, for the dilatation,
+\begin{equation}
+  j_D^\mu = x^\nu T^\mu{}_{\nu} + V^\mu,
+\end{equation}
+where $T^\mu{}_{\nu}$ is the canonical energy-momentum tensor and
+$V^\mu$ is the virial current. Using the transformation law of the
+field, one obtains
+\begin{equation}
+  V^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}
+  \bigl(\Delta + x^\nu\partial_\nu\bigr)\phi - x^\mu \mathcal{L}
+  - x^\nu T^\mu{}_{\nu}
+  \;\; \text{(virial part)}.
+\end{equation}
+In compact form, the dilatation current is the sum of an orbital part
+$x^\nu T^\mu{}_{\nu}$ and the virial current $V^\mu$,
+\begin{equation}
+  j_D^\mu = x^\nu T^\mu{}_{\nu} + V^\mu .
+\end{equation}
+For many CFTs the virial current is itself a total divergence,
+\begin{equation}
+  V^\mu = \partial_\nu L^{\nu\mu},
+  \qquad L^{\nu\mu} = -L^{\mu\nu},
+\end{equation}
+in which case the dilatation current can be improved to
+$x^\nu T^\mu{}_{\nu}$ with an improved, traceless stress tensor. The
+virial current is the obstruction to conformal invariance; see
+Appendix~F.
+
+%=============================================================
+\section{B.3 Conserved Dilatation Charge}
+
+Integrate the time component over space:
+\begin{equation}
+  D = \int d^{d-1}x\, j_D^0
+  = \int d^{d-1}x\,\bigl(x^\nu T^0{}_{\nu} + V^0\bigr).
+\end{equation}
+Explicitly, for a scalar field,
+\begin{equation}
+  D = \int d^{d-1}x\,
+  \left[ x^i T^0{}_{i} - t\, T^0{}_{0} + V^0 \right]
+  \quad\text{(with $x^0 = t$)}.
+  % TODO: verify formula against source image — the explicit charge
+  % in the source is an equation image; the form above is the
+  % standard Noether charge for dilatations.
+\end{equation}
+This generator measures scaling dimensions: on a primary operator of
+dimension $\Delta$,
+\begin{equation}
+  [D, \mathcal{O}(0)] = -i\Delta\,\mathcal{O}(0).
+\end{equation}
+
+%=============================================================
+\section{B.4 Special Conformal Transformations}
+
+The infinitesimal form of a special conformal transformation with
+parameter $b^\mu$ is
+\begin{equation}
+  \delta x^\mu = 2(b\cdot x)\, x^\mu - b^\mu x^2,
+\end{equation}
+with
+\begin{equation}
+  \delta\phi(x) = -\epsilon^\mu\bigl(2\Delta\, x_\mu
+  + 2x_\mu x^\nu\partial_\nu - x^2\partial_\mu\bigr)\phi(x)
+\end{equation}
+for a scalar primary, where $\epsilon^\mu$ is the infinitesimal
+parameter (written $b^\mu$ for the finite transformation).
+
+%=============================================================
+\section{B.5 Scalar Field Transformation}
+
+A primary scalar transforms under a finite special conformal
+transformation as
+\begin{equation}
+  \phi'(x') = \Omega(x)^{-\Delta}\,\phi(x),
+  \qquad
+  \Omega(x) = \frac{1}{1 - 2\,b\cdot x + b^2 x^2},
+\end{equation}
+i.e.\ the field picks up the local scale factor $\Omega(x)$ to the
+power $-\Delta$. At the origin, $x^\mu = 0$, the transformation reduces
+to the identity on the field, which is why primaries are annihilated by
+$K_\mu$ at the origin (Appendix~D, Example~7).
+
+%=============================================================
+\section{B.6 Special Conformal Current}
+
+Applying Noether's theorem with the transformation of Section~B.4 gives
+the special conformal current
+\begin{equation}
+  j_K^{\mu\nu} =
+  \bigl(2x^\nu x^\rho - \eta^{\nu\rho} x^2\bigr)\, T^\mu{}_{\rho}
+  + 2x^\nu V^\mu - 2x_\rho L^{\rho\mu\nu} + \cdots,
+  % TODO: verify formula against source image — the source gives the
+  % current as equation images; the displayed form is the standard
+  % Noether current for special conformal transformations, with the
+  % virial and improvement terms collected in the ellipsis.
+\end{equation}
+Therefore the conserved conformal current is
+\begin{equation}
+  j_K^{\mu\nu} =
+  \bigl(2x^\nu x^\rho - \eta^{\nu\rho} x^2\bigr)\, T^\mu{}_{\rho}
+  + \text{(virial / improvement terms)}.
+\end{equation}
+When the virial current is a total divergence, the improvement terms
+combine with $T^\mu{}_{\rho}$ into the improved stress tensor and the
+current takes the compact form
+$j_K^{\mu\nu} = (2x^\nu x^\rho - \eta^{\nu\rho}x^2)\,\Theta^\mu{}_{\rho}$.
+
+%=============================================================
+\section{B.7 Checking Conservation}
+
+Take the divergence of the special conformal current:
+\begin{equation}
+  \partial_\mu j_K^{\mu\nu}
+  = 2x^\nu\, T^\mu{}_{\mu} + (\text{terms proportional to } \partial_\mu V^\mu
+  - T^\mu{}_{\mu}).
+\end{equation}
+Expanding and using $\partial_\mu T^\mu{}_{\nu} = 0$ gives
+\begin{equation}
+  \partial_\mu j_K^{\mu\nu}
+  = 2x^\nu \bigl(T^\mu{}_{\mu} - \partial_\mu V^\mu\bigr)
+  + 2 V^\nu - 2\,\partial_\mu(\text{improvement})^{\mu\nu}.
+\end{equation}
+Hence conservation requires
+\begin{equation}
+  T^\mu{}_{\mu} = \partial_\mu V^\mu,
+  \qquad\text{and}\qquad
+  V^\mu = \partial_\nu L^{\nu\mu},
+\end{equation}
+for the usual assumptions: scale invariance supplies the first
+condition, and the second — that the virial current is itself a
+divergence — is exactly what promotes scale invariance to conformal
+invariance. Thus
+\begin{equation}
+  \partial_\mu j_K^{\mu\nu} = 0
+  \quad\Longleftrightarrow\quad
+  \text{the stress tensor can be improved to be traceless.}
+\end{equation}
+
+%=============================================================
+\section{B.8 Conformal Charges}
+
+Special conformal generators are the spatial integrals of the current,
+\begin{equation}
+  K^\mu = \int d^{d-1}x\, j_K^{0\mu}.
+\end{equation}
+Explicitly,
+\begin{equation}
+  K^\mu = \int d^{d-1}x\,
+  \left[ \bigl(2x^\mu x^\rho - \eta^{\mu\rho}x^2\bigr) T^0{}_{\rho}
+  + \text{(virial terms)} \right].
+  % TODO: verify formula against source image — the explicit charge
+  % in the source is an equation image.
+\end{equation}
+These become the operators
+\begin{equation}
+  \hat{K}_\mu, \qquad \hat{D}, \qquad \hat{P}_\mu, \qquad \hat{M}_{\mu\nu}
+\end{equation}
+in the quantum theory, satisfying the conformal algebra derived in
+Appendix~C.
+
+\end{document}

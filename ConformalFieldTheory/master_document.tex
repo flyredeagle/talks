@@ -1,0 +1,79 @@
+%=============================================================
+%  MASTER DOCUMENT — Graduate Course on Conformal Field Theory
+%  Compiles the syllabus, Module 1 and Appendices A–F as one PDF
+%  Usage: pdflatex master_document.tex  (twice for ToC)
+%
+%  Adapted from QuantumMechanics/paradigm-systems/master_document.tex.
+%  The chapter files are standalone documents; the `standalone'
+%  package (default options) makes \input skip their preambles
+%  when included here. Do NOT use subpreambles=true: the chapter
+%  preambles all \input the same shared preamble.tex, and loading
+%  it again would raise duplicate-\newcommand errors.
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{preamble.tex}
+\usepackage{standalone}
+
+\begin{document}
+
+%--- Title page
+\begin{titlepage}
+\pagecolor{darkblue}
+\color{white}
+\vspace*{2cm}
+\begin{center}
+  {\fontsize{28}{34}\selectfont\bfseries Conformal Field Theory}\\[0.4cm]
+  {\fontsize{18}{24}\selectfont\bfseries Graduate Course}\\[0.6cm]
+  {\color{accentgold}\rule{10cm}{2pt}}\\[0.6cm]
+  {\large\bfseries Foundations, Two-Dimensional CFT, Bootstrap and Holography}\\[0.3cm]
+  {\LARGE\bfseries Module 1}\\[0.3cm]
+  {\large\itshape Symmetries in Classical and Quantum Physics}\\[0.4cm]
+  {\color{accentgold}\rule{10cm}{1pt}}\\[0.8cm]
+  {\normalsize 7 Lectures}\\[0.2cm]
+  {\normalsize Appendices A--F}\\[0.2cm]
+  {\normalsize From Lie Groups to the Conformal Algebra}\\[1.6cm]
+  \begin{tabular}{@{}cl@{}}
+    \toprule
+    \textbf{Part} & \textbf{Title} \\
+    \midrule
+    Syllabus & Course syllabus --- Modules 1--30 \\
+    Module 1 & Symmetries in Classical and Quantum Physics \\
+    Appendix A & Complete Solutions to Module 1 Exercises \\
+    Appendix B & Noether Derivation of Dilatation and Conformal Currents \\
+    Appendix C & Full Derivation of the Conformal Algebra \\
+    Appendix D & Worked Examples and Exercises on the Conformal Algebra \\
+    Appendix E & Why Mass Breaks Scale Invariance in Free Field Theory \\
+    Appendix F & When Scale Invariance Does Not Imply Conformal Invariance \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+\vfill
+{\color{accentgold}\rule{10cm}{0.8pt}}\\[0.3cm]
+{\small\itshape Prerequisites: Classical mechanics, electrodynamics,
+special relativity, basic quantum mechanics}
+\end{titlepage}
+
+\nopagecolor
+\color{black}
+
+\tableofcontents
+\newpage
+
+%=============================================================
+\input{syllabus/cft_syllabus.tex}
+\newpage
+\input{module-1/module1.tex}
+\newpage
+\input{module-1/appendix-a.tex}
+\newpage
+\input{module-1/appendix-b.tex}
+\newpage
+\input{module-1/appendix-c.tex}
+\newpage
+\input{module-1/appendix-d.tex}
+\newpage
+\input{module-1/appendix-e.tex}
+\newpage
+\input{module-1/appendix-f.tex}
+
+\end{document}
