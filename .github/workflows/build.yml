@@ -48,7 +48,10 @@ jobs:
         run: |
           ls -lh ConformalFieldTheory/master_document.pdf \
             ConformalFieldTheory/syllabus/cft_syllabus.pdf \
-            ConformalFieldTheory/module-1/*.pdf
+            ConformalFieldTheory/module-1/*.pdf \
+            ConformalFieldTheory/module-2/*.pdf \
+            ConformalFieldTheory/module-3/*.pdf \
+            ConformalFieldTheory/deep-dives/*.pdf
           pdfinfo ConformalFieldTheory/master_document.pdf | grep Pages
 
       - name: Build notebooks to HTML
@@ -62,10 +65,13 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/syllabus _site/module-1
+          mkdir -p _site/syllabus _site/module-1 _site/module-2 _site/module-3 _site/deep-dives
           cp ConformalFieldTheory/master_document.pdf _site/
           cp ConformalFieldTheory/syllabus/cft_syllabus.pdf _site/syllabus/
           cp ConformalFieldTheory/module-1/*.pdf _site/module-1/
+          cp ConformalFieldTheory/module-2/*.pdf _site/module-2/
+          cp ConformalFieldTheory/module-3/*.pdf _site/module-3/
+          cp ConformalFieldTheory/deep-dives/*.pdf _site/deep-dives/
           touch _site/.nojekyll
           cat > _site/index.html <<'EOF'
           <!DOCTYPE html>
@@ -73,7 +79,7 @@ jobs:
           <head><meta charset="utf-8"><title>Conformal Field Theory — Talks</title></head>
           <body>
           <h1>Conformal Field Theory</h1>
-          <p>Graduate course — Module 1: Symmetries in Classical and Quantum Physics.</p>
+          <p>Graduate course — Modules 1–3: symmetries, geometry of conformal transformations, and QFT background, plus advanced deep dives.</p>
           <h2>PDFs</h2>
           <ul>
             <li><a href="syllabus/cft_syllabus.pdf">Course syllabus</a></li>
@@ -84,7 +90,27 @@ jobs:
             <li><a href="module-1/appendix-d.pdf">Appendix D</a></li>
             <li><a href="module-1/appendix-e.pdf">Appendix E</a></li>
             <li><a href="module-1/appendix-f.pdf">Appendix F</a></li>
-            <li><a href="master_document.pdf">Master document (all of Module 1)</a></li>
+            <li><a href="master_document.pdf">Master document (Modules 1–3 and deep dives)</a></li>
+            <li><a href="module-2/module2.pdf">Module 2 — Geometry of Conformal Transformations</a></li>
+            <li><a href="module-2/appendix-a.pdf">Module 2, Appendix A — Conformal Killing Equation</a></li>
+            <li><a href="module-2/appendix-b.pdf">Module 2, Appendix B — Solution of the Killing Equation and Liouville's Theorem</a></li>
+            <li><a href="module-2/appendix-c.pdf">Module 2, Appendix C — Inversions and Special Conformal Transformations</a></li>
+            <li><a href="module-2/appendix-d.pdf">Module 2, Appendix D — Embedding Space Formalism</a></li>
+            <li><a href="module-2/appendix-e.pdf">Module 2, Appendix E — Exercises and Solutions</a></li>
+            <li><a href="module-3/module3.pdf">Module 3 — QFT Background for Conformal Field Theory</a></li>
+            <li><a href="module-3/appendix-a.pdf">Module 3, Appendix A — Gaussian Path Integrals and Functional Determinants</a></li>
+            <li><a href="module-3/appendix-b.pdf">Module 3, Appendix B — Green Functions and Propagators</a></li>
+            <li><a href="module-3/appendix-c.pdf">Module 3, Appendix C — Wick's Theorem and Correlation Functions</a></li>
+            <li><a href="module-3/appendix-d.pdf">Module 3, Appendix D — Ward Identities</a></li>
+            <li><a href="module-3/appendix-e.pdf">Module 3, Appendix E — The Conformal Algebra</a></li>
+            <li><a href="module-3/appendix-f.pdf">Module 3, Appendix F — Critical Phenomena and Universality</a></li>
+            <li><a href="module-3/appendix-g.pdf">Module 3, Appendix G — Free Massless Fields as Proto-CFTs</a></li>
+            <li><a href="module-3/appendix-h.pdf">Module 3, Appendix H — Operator Product Expansions</a></li>
+            <li><a href="module-3/appendix-i.pdf">Module 3, Appendix I — Euclidean vs Lorentzian QFT</a></li>
+            <li><a href="deep-dives/m1-deep-dives.pdf">Deep dives — Module 1</a></li>
+            <li><a href="deep-dives/m2-deep-dives.pdf">Deep dives — Module 2</a></li>
+            <li><a href="deep-dives/m3-deep-dives.pdf">Deep dives — Module 3</a></li>
+            <li><a href="deep-dives/m4-preparation.pdf">Deep dives — Module 4 preparation</a></li>
           </ul>
           <h2>Notebooks</h2>
           <ul>
@@ -106,6 +132,9 @@ jobs:
             ConformalFieldTheory/master_document.pdf
             ConformalFieldTheory/syllabus/cft_syllabus.pdf
             ConformalFieldTheory/module-1/*.pdf
+            ConformalFieldTheory/module-2/*.pdf
+            ConformalFieldTheory/module-3/*.pdf
+            ConformalFieldTheory/deep-dives/*.pdf
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
