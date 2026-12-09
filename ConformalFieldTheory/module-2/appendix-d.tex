@@ -1,0 +1,103 @@
+%=============================================================
+%  APPENDIX D: Full Derivation of the Embedding Space Formalism
+%  Source: Gmail, "Module 2 appendixes", 9 Dec 2026
+%  (one mail containing Appendices A-E)
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 2 --- Appendix D: Full Derivation of the Embedding Space Formalism}}
+\renewcommand{\cftModule}{Module 2, Appendix D}
+
+\begin{document}
+
+\title{Appendix D\\ \large Full Derivation of the Embedding Space Formalism}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+%=============================================================
+\section{Motivation}
+
+The conformal algebra is $\mathfrak{so}(d+1,1)$. Why should spacetime
+symmetries correspond to Lorentz transformations in two additional
+dimensions? The embedding space formalism provides the answer.
+
+%=============================================================
+\section{Higher-Dimensional Space}
+
+Introduce coordinates $X^M$, $M = 0, \ldots, d+1$, with metric
+\begin{equation}
+  \eta_{MN} = \mathrm{diag}(-1, +1, \ldots, +1, -1).
+  % TODO: verify formula against source image — the source states the
+  % embedding-space metric as an equation image; see Lecture~10 for
+  % the signature convention used here.
+\end{equation}
+The space $\mathbb{R}^{d+1,1}$ has $d+1$ spacelike and one timelike
+direction in the counting used here, with the two extra coordinates
+carrying the two minus signs in light-cone combinations.
+
+%=============================================================
+\section{Null Cone}
+
+Restrict to
+\begin{equation}
+  X^2 \equiv \eta_{MN} X^M X^N = 0.
+\end{equation}
+This defines a light cone.
+
+%=============================================================
+\section{Projectivization}
+
+Identify
+\begin{equation}
+  X^M \sim \lambda X^M, \qquad \lambda > 0.
+\end{equation}
+Thus only the ray matters. The physical space becomes
+\begin{equation}
+  \{\, X^M \in \mathbb{R}^{d+1,1} \mid X^2 = 0, \; X \neq 0 \,\} / \sim \; ,
+\end{equation}
+the projective light cone.
+
+%=============================================================
+\section{Recovering Euclidean Space}
+
+Fix the gauge
+\begin{equation}
+  X^+ = 1,
+  % TODO: verify formula against source image — the source states the
+  % gauge-fixing condition as an equation image; $X^+ = 1$ is the
+  % standard Poincar\'e section.
+\end{equation}
+where $X^\pm$ are light-cone coordinates in the two extra dimensions.
+Solve the null-cone condition with
+\begin{equation}
+  X^M = (X^+, X^-, X^\mu) = (1, x^2, x^\mu).
+  % TODO: verify formula against source image — the source states the
+  % section as an equation image; with the metric
+  % $ds^2 = -dX^+ dX^- + \delta_{\mu\nu} dX^\mu dX^\nu$ this satisfies
+  % $X^2 = -X^+ X^- + x^2 = 0$.
+\end{equation}
+Substitution verifies $X^2 = 0$. Hence every point $x^\mu \in
+\mathbb{R}^d$ corresponds to a null ray.
+
+%=============================================================
+\section{$SO(d+1,1)$ Action}
+
+Lorentz transformations
+\begin{equation}
+  X'^M = \Lambda^M{}_{N}\, X^N,
+  \qquad \Lambda \in SO(d+1,1),
+\end{equation}
+preserve $X^2 = 0$. Therefore they induce transformations on $x^\mu$.
+These induced transformations are exactly:
+\begin{itemize}
+  \item translations,
+  \item rotations,
+  \item dilations,
+  \item special conformal transformations.
+\end{itemize}
+Thus $SO(d+1,1)$ is the conformal group. In Lorentzian signature the
+same construction with $\mathbb{R}^{d,2}$ gives $SO(d,2)$.
+
+\end{document}

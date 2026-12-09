@@ -1,0 +1,469 @@
+%=============================================================
+%  APPENDIX D: Ward Identities: The Quantum Implementation
+%              of Symmetry
+%  Source: Gmail, "module 3 appendix D", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix D: Ward Identities: The Quantum Implementation of Symmetry}}
+\renewcommand{\cftModule}{Module 3, Appendix D}
+
+\begin{document}
+
+\title{Appendix D\\ \large Ward Identities: The Quantum Implementation of Symmetry}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of This Appendix}
+
+Noether's theorem tells us that every continuous symmetry of the
+action leads to a conserved current. In quantum field theory, this
+statement becomes significantly more powerful: symmetries do not merely
+produce conserved charges. They impose exact relations among
+correlation functions. These relations are called \textbf{Ward
+identities}.
+
+Ward identities are the central mechanism by which symmetry constrains
+quantum field theories. In conformal field theory they become
+extraordinarily powerful because translation invariance constrains
+correlators, rotation invariance constrains tensor structures, scale
+invariance fixes power laws, conformal invariance almost completely
+determines two- and three-point functions, and infinite-dimensional
+conformal symmetry in $d = 2$ determines entire classes of theories
+exactly.
+
+Almost everything in modern CFT can be viewed as a consequence of
+conformal Ward identities.
+
+%=============================================================
+\section{D.1 From Noether's Theorem to Ward Identities}
+
+Recall the classical statement. Suppose the action
+\begin{equation}
+  S = \int d^d x\, \mathcal{L}(\phi, \partial\phi)
+\end{equation}
+is invariant under a continuous transformation
+$\phi \to \phi + \delta\phi$. Then Noether's theorem gives a
+conserved current $j^\mu$ satisfying
+\begin{equation}
+  \partial_\mu j^\mu = 0
+\end{equation}
+on shell.
+
+\subsection{Classical vs Quantum}
+
+Classically, $\partial_\mu j^\mu = 0$ holds on solutions of the
+equations of motion. Quantum mechanically there are no classical
+trajectories. Instead we must derive the consequence directly from the
+path integral.
+
+%=============================================================
+\section{D.2 Path Integral Derivation}
+
+Consider the partition function
+\begin{equation}
+  Z = \int \mathcal{D}\phi\, e^{iS[\phi]} .
+\end{equation}
+Perform an infinitesimal field redefinition
+$\phi \to \phi + \epsilon\, \delta\phi$. Because the integration
+variable is dummy, the value of the integral does not change. Assuming
+an invariant measure and a symmetry of the action, we obtain
+\begin{equation}
+  \langle \delta S \rangle = 0 ,
+\end{equation}
+i.e.\ the expectation value of the variation of the action vanishes.
+This fact generates Ward identities.
+
+%=============================================================
+\section{D.3 Correlation Functions}
+
+Now consider a correlation function
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle
+  = \frac{1}{Z} \int \mathcal{D}\phi\,
+    e^{iS[\phi]}\, \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) .
+\end{equation}
+Applying the same field variation yields
+\begin{equation}
+  \langle \delta S\, \mathcal{O}_1 \cdots \mathcal{O}_n \rangle
+  + \sum_{i=1}^n
+    \langle \mathcal{O}_1 \cdots \delta\mathcal{O}_i \cdots
+    \mathcal{O}_n \rangle = 0 .
+  % TODO: verify formula against source image — the general Ward
+  % identity with operator insertions.
+\end{equation}
+This is the general Ward identity.
+
+%=============================================================
+\section{D.4 Noether Current Derivation}
+
+Promote the symmetry parameter to a function, $\epsilon \to
+\epsilon(x)$. Then the variation of the action takes the form
+\begin{equation}
+  \delta S = \int d^d x\, j^\mu(x)\, \partial_\mu \epsilon(x) ,
+\end{equation}
+where $j^\mu$ is the Noether current. Substituting into the previous
+equation and integrating by parts,
+\begin{equation}
+  \int d^d x\, \epsilon(x)\,
+    \partial_\mu \langle j^\mu(x)\,
+    \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle
+  = \sum_{i=1}^n \epsilon(x_i)\,
+    \langle \mathcal{O}_1 \cdots \delta\mathcal{O}_i \cdots
+    \mathcal{O}_n \rangle .
+\end{equation}
+Since $\epsilon(x)$ is arbitrary, we obtain the master Ward identity
+\begin{equation}
+  \partial_\mu \langle j^\mu(x)\,
+    \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle
+  = -\sum_{i=1}^n \delta^{(d)}(x - x_i)\,
+    \langle \mathcal{O}_1 \cdots \delta\mathcal{O}_i \cdots
+    \mathcal{O}_n \rangle .
+  % TODO: verify formula against source image — sign convention of the
+  % master Ward identity and its contact terms.
+\end{equation}
+
+%=============================================================
+\section{D.5 Interpretation of Contact Terms}
+
+The delta functions $\delta^{(d)}(x - x_i)$ are called \textbf{contact
+terms}. They arise when the current encounters an operator insertion.
+Away from insertions, $\partial_\mu j^\mu = 0$ inside correlators; at
+insertion points, the symmetry acts on the operator. Thus Ward
+identities express the local action of symmetry generators.
+
+%=============================================================
+\section{D.6 Example: Global $U(1)$ Symmetry}
+
+Consider a complex scalar with action
+\begin{equation}
+  S = \int d^d x\,
+    \bigl[(\partial_\mu\phi^*)(\partial^\mu\phi)
+    - m^2 \phi^*\phi\bigr],
+\end{equation}
+invariant under the global phase rotation
+$\phi \to e^{i\alpha}\phi$, $\phi^* \to e^{-i\alpha}\phi^*$.
+
+\subsection{Noether Current}
+
+The Noether current is
+\begin{equation}
+  j^\mu = i\bigl(\phi^* \partial^\mu\phi
+    - \phi\, \partial^\mu\phi^*\bigr) .
+\end{equation}
+
+\subsection{Ward Identity}
+
+For the correlator
+$\langle \phi(x_1) \phi^*(x_2) \rangle$, the identity becomes
+\begin{equation}
+  \partial_\mu \langle j^\mu(x)\, \phi(x_1) \phi^*(x_2) \rangle
+  = -\delta^{(d)}(x - x_1)\, \langle \phi(x_1) \phi^*(x_2) \rangle
+    + \delta^{(d)}(x - x_2)\, \langle \phi(x_1) \phi^*(x_2) \rangle .
+  % TODO: verify formula against source image — signs of the two
+  % contact terms for opposite $U(1)$ charges.
+\end{equation}
+Charge conservation follows immediately upon integrating over $x$.
+
+%=============================================================
+\section{D.7 Translation Symmetry}
+
+Now consider spacetime translations. The infinitesimal transformation
+is $x^\mu \to x^\mu + a^\mu$, with associated current the
+energy-momentum tensor $T^{\mu\nu}$, satisfying the conservation law
+\begin{equation}
+  \partial_\mu T^{\mu\nu} = 0 .
+\end{equation}
+
+\subsection{Translation Ward Identity}
+
+Insert $T^{\mu\nu}$ into an $n$-point function. The Ward identity
+gives
+\begin{equation}
+  \partial_\mu \langle T^{\mu\nu}(x)\,
+    \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle
+  = -\sum_{i=1}^n \delta^{(d)}(x - x_i)\,
+    \partial^\nu \langle \mathcal{O}_1(x_1) \cdots
+    \mathcal{O}_n(x_n) \rangle .
+  % TODO: verify formula against source image — contact-term structure
+  % of the translation Ward identity.
+\end{equation}
+
+%=============================================================
+\section{D.8 Deriving Translation Invariance of Correlators}
+
+Integrate the translation Ward identity over $x$. Using
+$\int d^d x\, \partial_\mu \langle T^{\mu\nu}(x) \cdots \rangle = 0$
+for correlators that fall off at infinity yields
+\begin{equation}
+  \sum_{i=1}^n \partial_{x_i}^\nu
+    \langle \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle = 0 .
+\end{equation}
+Thus correlators depend only on relative positions. For a two-point
+function,
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2) \rangle
+  = f(x_1 - x_2) .
+\end{equation}
+Translation invariance emerges directly from the Ward identity.
+
+%=============================================================
+\section{D.9 Rotation Ward Identity}
+
+The rotation current is
+\begin{equation}
+  M^{\mu\nu\rho}
+  = x^\nu T^{\mu\rho} - x^\rho T^{\mu\nu} ,
+\end{equation}
+with conservation law $\partial_\mu M^{\mu\nu\rho} = 0$. The resulting
+Ward identity implies
+\begin{equation}
+  \sum_{i=1}^n
+    \left(
+      x_i^\nu \partial_{x_i}^\rho - x_i^\rho \partial_{x_i}^\nu
+      + \Sigma_i^{\nu\rho}
+    \right)
+    \langle \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle = 0 ,
+  % TODO: verify formula against source image — rotation Ward identity
+  % and spin-term conventions.
+\end{equation}
+where $\Sigma_i^{\nu\rho}$ is the spin representation acting on the
+$i$-th operator. For scalar operators, $\Sigma_i^{\nu\rho} = 0$.
+
+%=============================================================
+\section{D.10 Scale Ward Identity}
+
+This is the first identity central to CFT. The dilatation current is
+\begin{equation}
+  D^\mu = x_\nu T^{\mu\nu} ,
+\end{equation}
+and its divergence is the trace of the stress tensor,
+\begin{equation}
+  \partial_\mu D^\mu = T^\mu{}_\mu .
+\end{equation}
+If the theory is scale invariant, $T^\mu{}_\mu = 0$ (up to improvement
+terms; see Appendix~G).
+
+\subsection{Scale Ward Identity}
+
+For primary scalar operators of dimensions $\Delta_i$, the Ward
+identity implies
+\begin{equation}
+  \sum_{i=1}^n
+    \bigl(x_i \cdot \partial_{x_i} + \Delta_i\bigr)
+    \langle \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle = 0 .
+\end{equation}
+This equation determines the scaling behaviour of all correlators.
+
+%=============================================================
+\section{D.11 Two-Point Function from Scale Symmetry}
+
+Suppose the two-point function is a function of the separation,
+$\langle \mathcal{O}(x) \mathcal{O}(0) \rangle = f(x)$. The scale
+Ward identity gives
+\begin{equation}
+  \bigl(x \cdot \partial_x + 2\Delta\bigr) f(x) = 0 .
+\end{equation}
+The solution is the power law
+\begin{equation}
+  f(x) = \frac{C}{|x|^{2\Delta}} .
+\end{equation}
+Scale symmetry alone already determines the power law.
+
+%=============================================================
+\section{D.12 Special Conformal Ward Identity}
+
+Now consider special conformal transformations. The infinitesimal
+transformation is
+\begin{equation}
+  \delta x^\mu = 2(b\cdot x)\, x^\mu - b^\mu x^2 ,
+\end{equation}
+and a primary scalar transforms with an additional term proportional
+to its dimension. The Ward identity becomes
+\begin{equation}
+  \sum_{i=1}^n
+    \Bigl[
+      2x_i^\mu\bigl(x_i \cdot \partial_{x_i} + \Delta_i\bigr)
+      - x_i^2\, \partial_{x_i}^\mu
+    \Bigr]
+    \langle \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle = 0 .
+  % TODO: verify formula against source image — special conformal Ward
+  % identity, including sign conventions and spin terms for
+  % non-scalar operators.
+\end{equation}
+This equation is one of the pillars of CFT.
+
+%=============================================================
+\section{D.13 Conformal Constraints on Two-Point Functions}
+
+Start with a two-point function
+$\langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2) \rangle$.
+Imposing the special conformal Ward identity, one finds
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2) \rangle
+  = \frac{C_{12}}{|x_1 - x_2|^{\Delta_1 + \Delta_2}} .
+\end{equation}
+Furthermore, if the dimensions differ, $\Delta_1 \neq \Delta_2$,
+then consistency requires
+\begin{equation}
+  C_{12} = 0 .
+\end{equation}
+Thus
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2) \rangle
+  = \frac{C_{12}\, \delta_{\Delta_1 \Delta_2}}
+    {|x_1 - x_2|^{2\Delta_1}} .
+\end{equation}
+
+%=============================================================
+\section{D.14 Conformal Constraints on Three-Point Functions}
+
+Applying translations, rotations, dilatations, and special conformal
+transformations, one eventually obtains
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2)
+    \mathcal{O}_3(x_3) \rangle
+  = \frac{C_{123}}
+    {|x_{12}|^{\Delta_1 + \Delta_2 - \Delta_3}\,
+     |x_{23}|^{\Delta_2 + \Delta_3 - \Delta_1}\,
+     |x_{31}|^{\Delta_3 + \Delta_1 - \Delta_2}} ,
+\end{equation}
+with $x_{ij} = x_i - x_j$. This remarkable result follows entirely
+from Ward identities. The only undetermined quantity is the OPE
+coefficient $C_{123}$.
+
+%=============================================================
+\section{D.15 Four-Point Functions}
+
+For four points the Ward identities do not completely fix the
+correlator. Two invariant combinations survive, the cross ratios
+\begin{equation}
+  u = \frac{x_{12}^2\, x_{34}^2}{x_{13}^2\, x_{24}^2},
+  \qquad
+  v = \frac{x_{14}^2\, x_{23}^2}{x_{13}^2\, x_{24}^2} .
+\end{equation}
+Therefore a four-point function takes the form
+\begin{equation}
+  \langle \mathcal{O}_1 \mathcal{O}_2 \mathcal{O}_3 \mathcal{O}_4 \rangle
+  = \frac{1}{
+    |x_{12}|^{\Delta_1+\Delta_2}
+    |x_{34}|^{\Delta_3+\Delta_4}}
+    \left(\frac{|x_{24}|}{|x_{14}|}\right)^{\Delta_1-\Delta_2}
+    \left(\frac{|x_{14}|}{|x_{13}|}\right)^{\Delta_3-\Delta_4}
+    g(u, v) ,
+  % TODO: verify formula against source image — the prefactor
+  % convention for the four-point function.
+\end{equation}
+where $g(u, v)$ is an arbitrary function of the cross ratios. This
+leftover function becomes the object studied by the conformal
+bootstrap.
+
+%=============================================================
+\section{D.16 Ward Identities and Conserved Charges}
+
+Integrating the current over a spatial slice gives the charge,
+\begin{equation}
+  Q = \int d^{d-1}x\, j^0(x) .
+\end{equation}
+Ward identities can be rewritten as commutators,
+\begin{equation}
+  [Q, \mathcal{O}(x)] = \delta \mathcal{O}(x) ,
+\end{equation}
+up to the conventional factor of $i$ (see Appendix~E). Thus charges
+generate symmetry transformations. Examples are
+\begin{align}
+  [P_\mu, \phi(x)] &= -i\partial_\mu \phi(x), \\
+  [M_{\mu\nu}, \phi(x)]
+    &= -i\bigl(x_\mu\partial_\nu - x_\nu\partial_\mu\bigr)\phi(x), \\
+  [D, \phi(x)] &= -i\bigl(x\cdot\partial + \Delta_\phi\bigr)\phi(x) .
+  % TODO: verify formula against source image — the charge commutators
+  % as stated in the source, including factors of $i$.
+\end{align}
+These formulas reappear in Module 4.
+
+%=============================================================
+\section{D.17 Ward Identities and the Stress Tensor}
+
+The stress tensor occupies a special role because every spacetime
+symmetry can be expressed through it.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Current} & \textbf{Form} \\
+\midrule
+Translation & $T^{\mu\nu}$ \\
+Rotation & $M^{\mu\nu\rho} = x^\nu T^{\mu\rho} - x^\rho T^{\mu\nu}$ \\
+Scale & $D^\mu = x_\nu T^{\mu\nu}$ \\
+Conformal & $K^{\mu\nu} = (2x^\nu x_\lambda - \delta^\nu{}_\lambda x^2)\, T^{\mu\lambda}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus all conformal Ward identities ultimately originate from
+properties of $T^{\mu\nu}$.
+
+%=============================================================
+\section{D.18 Quantum Anomalies}
+
+Classically a current may be conserved, $\partial_\mu j^\mu = 0$.
+Quantum mechanically, the Ward identity can acquire an anomalous term,
+\begin{equation}
+  \partial_\mu \langle j^\mu \rangle = \mathcal{A} \neq 0 .
+\end{equation}
+This is an anomaly. Examples are the axial anomaly,
+\begin{equation}
+  \partial_\mu j_5^\mu
+  = \frac{e^2}{16\pi^2}\, F_{\mu\nu}\tilde{F}^{\mu\nu} ,
+  % TODO: verify formula against source image — coefficient of the
+  % axial anomaly.
+\end{equation}
+and the trace anomaly,
+\begin{equation}
+  \langle T^\mu{}_\mu \rangle
+  = \frac{1}{16\pi^2}\,
+    \bigl(c\, W_{\mu\nu\rho\sigma}W^{\mu\nu\rho\sigma}
+    - a\, E_4\bigr) ,
+  % TODO: verify formula against source image — coefficients and
+  % normalisation of the four-dimensional trace anomaly.
+\end{equation}
+where $W$ is the Weyl tensor and $E_4$ the Euler density. Therefore
+Ward identities can be modified by quantum effects. This becomes
+crucial in later CFT modules.
+
+%=============================================================
+\section{D.19 Preview of Two-Dimensional CFT}
+
+In two dimensions the conformal group becomes infinite-dimensional.
+Instead of a finite set of generators $\{P_\mu, M_{\mu\nu}, D,
+K_\mu\}$, we obtain infinitely many generators $L_n$ and
+$\bar{L}_n$, $n \in \mathbb{Z}$, satisfying the Virasoro algebra.
+Each generator possesses its own Ward identity. These infinite Ward
+identities explain why 2D CFT is exactly solvable.
+
+%=============================================================
+\section{D.20 Summary}
+
+The master Ward identity is
+\begin{equation}
+  \partial_\mu \langle j^\mu(x)\,
+    \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle
+  = -\sum_{i=1}^n \delta^{(d)}(x - x_i)\,
+    \langle \mathcal{O}_1 \cdots \delta\mathcal{O}_i \cdots
+    \mathcal{O}_n \rangle .
+\end{equation}
+All symmetry constraints in CFT follow from this equation. Special
+cases yield translation, rotation, scale, and conformal Ward
+identities. The profound consequence is that symmetry alone determines
+two- and three-point functions up to constants, and constrains
+four-point functions to depend only on cross ratios.
+
+This appendix provides the conceptual and technical bridge between the
+QFT framework of Module 3 and the representation-theoretic treatment
+of conformal symmetry in Module 4 and the explicit computation of
+conformal correlators in Module 5.
+
+\end{document}

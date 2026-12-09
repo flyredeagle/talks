@@ -1,6 +1,8 @@
 %=============================================================
 %  MASTER DOCUMENT — Graduate Course on Conformal Field Theory
-%  Compiles the syllabus, Module 1 and Appendices A–F as one PDF
+%  Compiles the syllabus, Modules 1–3 with their appendices, and the
+%  advanced deep dives (Modules 1–3 deep dives + Module 4 preparation)
+%  as one PDF
 %  Usage: pdflatex master_document.tex  (twice for ToC)
 %
 %  Adapted from QuantumMechanics/paradigm-systems/master_document.tex.
@@ -12,6 +14,7 @@
 %=============================================================
 \documentclass[11pt,a4paper]{article}
 \input{preamble.tex}
+\renewcommand{\cftModule}{Modules 1--3}
 \usepackage{standalone}
 
 \begin{document}
@@ -26,11 +29,13 @@
   {\fontsize{18}{24}\selectfont\bfseries Graduate Course}\\[0.6cm]
   {\color{accentgold}\rule{10cm}{2pt}}\\[0.6cm]
   {\large\bfseries Foundations, Two-Dimensional CFT, Bootstrap and Holography}\\[0.3cm]
-  {\LARGE\bfseries Module 1}\\[0.3cm]
-  {\large\itshape Symmetries in Classical and Quantum Physics}\\[0.4cm]
+  {\LARGE\bfseries Modules 1--3}\\[0.3cm]
+  {\large\itshape Symmetries, Geometry of Conformal Transformations,\\[0.1cm]
+  and Quantum Field Theory Background}\\[0.4cm]
   {\color{accentgold}\rule{10cm}{1pt}}\\[0.8cm]
-  {\normalsize 7 Lectures}\\[0.2cm]
-  {\normalsize Appendices A--F}\\[0.2cm]
+  {\normalsize 7 + 12 + 12 Lectures}\\[0.2cm]
+  {\normalsize Appendices A--F (Module 1), A--E (Module 2), A--I (Module 3)}\\[0.2cm]
+  {\normalsize Advanced Deep Dives and Module 4 Preparation}\\[0.2cm]
   {\normalsize From Lie Groups to the Conformal Algebra}\\[1.6cm]
   \begin{tabular}{@{}cl@{}}
     \toprule
@@ -44,6 +49,24 @@
     Appendix D & Worked Examples and Exercises on the Conformal Algebra \\
     Appendix E & Why Mass Breaks Scale Invariance in Free Field Theory \\
     Appendix F & When Scale Invariance Does Not Imply Conformal Invariance \\
+    Module 2 & Geometry of Conformal Transformations \\
+    Appendix A & Complete Derivation of the Conformal Killing Equation \\
+    Appendix B & Solution of the Conformal Killing Equation and Liouville's Theorem \\
+    Appendix C & Worked Geometry of Inversions and Special Conformal Transformations \\
+    Appendix D & Full Derivation of the Embedding Space Formalism \\
+    Appendix E & Exercises and Complete Solutions \\
+    Module 3 & Quantum Field Theory Background for Conformal Field Theory \\
+    Appendix A & Gaussian Path Integrals and Functional Determinants \\
+    Appendix B & Green Functions and Propagators in Position Space \\
+    Appendix C & Wick's Theorem and Correlation Functions \\
+    Appendix D & Ward Identities: The Quantum Implementation of Symmetry \\
+    Appendix E & The Conformal Algebra: From Symmetry Generators to Operator Relations \\
+    Appendix F & Critical Phenomena, Universality, and the Emergence of CFT \\
+    Appendix G & Free Massless Fields as Proto-Conformal Field Theories \\
+    Appendix H & Operator Product Expansions \\
+    Appendix I & Euclidean vs Lorentzian QFT: Wick Rotation, Reflection Positivity \\
+    Deep Dives & Advanced Deep-Dive Topics, Modules 1--3 \\
+    M4 Prep. & Module 4 Preparation: Representation Theory and Bootstrap \\
     \bottomrule
   \end{tabular}
 \end{center}
@@ -75,5 +98,45 @@ special relativity, basic quantum mechanics}
 \input{module-1/appendix-e.tex}
 \newpage
 \input{module-1/appendix-f.tex}
+\newpage
+\input{module-2/module2.tex}
+\newpage
+\input{module-2/appendix-a.tex}
+\newpage
+\input{module-2/appendix-b.tex}
+\newpage
+\input{module-2/appendix-c.tex}
+\newpage
+\input{module-2/appendix-d.tex}
+\newpage
+\input{module-2/appendix-e.tex}
+\newpage
+\input{module-3/module3.tex}
+\newpage
+\input{module-3/appendix-a.tex}
+\newpage
+\input{module-3/appendix-b.tex}
+\newpage
+\input{module-3/appendix-c.tex}
+\newpage
+\input{module-3/appendix-d.tex}
+\newpage
+\input{module-3/appendix-e.tex}
+\newpage
+\input{module-3/appendix-f.tex}
+\newpage
+\input{module-3/appendix-g.tex}
+\newpage
+\input{module-3/appendix-h.tex}
+\newpage
+\input{module-3/appendix-i.tex}
+\newpage
+\input{deep-dives/m1-deep-dives.tex}
+\newpage
+\input{deep-dives/m2-deep-dives.tex}
+\newpage
+\input{deep-dives/m3-deep-dives.tex}
+\newpage
+\input{deep-dives/m4-preparation.tex}
 
 \end{document}

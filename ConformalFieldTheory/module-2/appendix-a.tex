@@ -1,0 +1,116 @@
+%=============================================================
+%  APPENDIX A: Complete Derivation of the Conformal Killing Equation
+%  Source: Gmail, "Module 2 appendixes", 9 Dec 2026
+%  (one mail containing Appendices A-E)
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 2 --- Appendix A: Complete Derivation of the Conformal Killing Equation}}
+\renewcommand{\cftModule}{Module 2, Appendix A}
+
+\begin{document}
+
+\title{Appendix A\\ \large Complete Derivation of the Conformal Killing Equation}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+%=============================================================
+\section{Goal}
+
+We seek all infinitesimal coordinate transformations
+\begin{equation}
+  x'^\mu = x^\mu + \epsilon^\mu(x)
+\end{equation}
+that preserve angles.
+
+The defining condition for a conformal transformation is
+\begin{equation}
+  g'_{\mu\nu}(x') = \Omega(x)^2\, g_{\mu\nu}(x).
+\end{equation}
+Infinitesimally, writing $\Omega(x) = 1 + \sigma(x) + O(\epsilon^2)$,
+\begin{equation}
+  g'_{\mu\nu}(x') = g_{\mu\nu}(x) + 2\sigma(x)\, g_{\mu\nu}(x)
+  + O(\epsilon^2),
+\end{equation}
+thus the change of the metric at fixed coordinate must be a local
+rescaling,
+\begin{equation}
+  \delta g_{\mu\nu} = 2\sigma(x)\, g_{\mu\nu}.
+\end{equation}
+
+%=============================================================
+\section{Metric Variation}
+
+Under $x'^\mu = x^\mu + \epsilon^\mu(x)$ the metric changes
+according to
+\begin{equation}
+  \delta g_{\mu\nu} = \partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu
+  % TODO: verify formula against source image — the source states the
+  % metric variation as an equation image; the sign follows the Lie
+  % derivative convention $(\mathcal{L}_\epsilon g)_{\mu\nu}
+  % = \partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu$ used below.
+\end{equation}
+in flat space. This follows from the Lie derivative
+\begin{equation}
+  (\mathcal{L}_\epsilon g)_{\mu\nu}
+  = \nabla_\mu\epsilon_\nu + \nabla_\nu\epsilon_\mu,
+\end{equation}
+which reduces to $\partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu$
+when the connection vanishes. Conformal invariance requires
+\begin{equation}
+  (\mathcal{L}_\epsilon g)_{\mu\nu} = 2\sigma(x)\, g_{\mu\nu},
+\end{equation}
+i.e.\ the Lie derivative of the metric along $\epsilon$ is
+proportional to the metric itself.
+
+%=============================================================
+\section{Determining $\sigma(x)$}
+
+Contract with the inverse metric $g^{\mu\nu}$. Then
+\begin{equation}
+  g^{\mu\nu}(\mathcal{L}_\epsilon g)_{\mu\nu}
+  = 2\, \nabla\cdot\epsilon
+  = 2d\,\sigma(x),
+\end{equation}
+where $\nabla\cdot\epsilon \equiv g^{\mu\nu}\nabla_\mu\epsilon_\nu$.
+Hence
+\begin{equation}
+  \sigma(x) = \frac{1}{d}\,(\nabla\cdot\epsilon).
+\end{equation}
+Substituting back gives
+\begin{equation}
+  \nabla_\mu\epsilon_\nu + \nabla_\nu\epsilon_\mu
+  = \frac{2}{d}\, g_{\mu\nu}\,(\nabla\cdot\epsilon),
+\end{equation}
+which is the conformal Killing equation.
+
+%=============================================================
+\section{Comparison with Ordinary Killing Vectors}
+
+Ordinary isometries satisfy
+\begin{equation}
+  \partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu = 0,
+\end{equation}
+the Killing equation. Conformal transformations relax this condition
+to allow local rescalings. Thus
+\begin{equation}
+  \text{Killing vectors are conformal Killing vectors with }
+  \sigma(x) = 0,
+\end{equation}
+i.e.\ ordinary isometries are the special case of conformal
+transformations with constant scale factor $\Omega = 1$.
+
+%=============================================================
+\section{Flat-Space Form}
+
+For $g_{\mu\nu} = \eta_{\mu\nu}$ we obtain
+\begin{equation}
+  \partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu
+  = \frac{2}{d}\,\eta_{\mu\nu}\,(\partial\cdot\epsilon).
+\end{equation}
+All finite-dimensional conformal symmetries emerge from solving this
+equation; the solution is derived in Appendix~B.
+
+\end{document}

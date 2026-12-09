@@ -1,0 +1,222 @@
+%=============================================================
+%  APPENDIX E: Exercises and Complete Solutions
+%  Source: Gmail, "Module 2 appendixes", 9 Dec 2026
+%  (one mail containing Appendices A-E)
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 2 --- Appendix E: Exercises and Complete Solutions}}
+\renewcommand{\cftModule}{Module 2, Appendix E}
+
+\begin{document}
+
+\title{Appendix E\\ \large Exercises and Complete Solutions}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+%=============================================================
+\section{Exercise 1: Dilatation is conformal}
+
+\textbf{Problem.} Show that a dilation
+\begin{equation}
+  x'^\mu = \lambda x^\mu, \qquad \lambda > 0,
+\end{equation}
+is conformal.
+
+\textbf{Solution.} The metric transforms as
+\begin{equation}
+  ds'^2 = \lambda^2\, ds^2 .
+\end{equation}
+Hence
+\begin{equation}
+  \Omega(x) = \lambda,
+\end{equation}
+a constant scale factor. The conformal condition is satisfied.
+
+%=============================================================
+\section{Exercise 2: Rotation is conformal}
+
+\textbf{Problem.} Show that a rotation is conformal.
+
+\textbf{Solution.} Rotations satisfy
+\begin{equation}
+  R^T R = \mathbf{1}.
+\end{equation}
+Thus
+\begin{equation}
+  ds'^2 = ds^2 .
+\end{equation}
+This corresponds to
+\begin{equation}
+  \Omega(x) = 1.
+\end{equation}
+Every isometry is automatically conformal.
+
+%=============================================================
+\section{Exercise 3: Inversion is conformal}
+
+\textbf{Problem.} Verify inversion is conformal.
+
+\textbf{Solution.} Compute
+\begin{equation}
+  \frac{\partial x'^\mu}{\partial x^\nu}
+  = \frac{1}{x^2}\left(\delta^\mu{}_{\nu}
+  - 2\,\frac{x^\mu x_\nu}{x^2}\right).
+\end{equation}
+Then
+\begin{equation}
+  ds'^2 = \frac{ds^2}{(x^2)^2}.
+\end{equation}
+Therefore
+\begin{equation}
+  \Omega(x) = \frac{1}{x^2},
+\end{equation}
+and inversion is conformal.
+
+%=============================================================
+\section{Exercise 4: Counting generators in four dimensions}
+
+\textbf{Problem.} Count the generators of the conformal group in four
+dimensions.
+
+\textbf{Solution.} Translations:
+\begin{equation}
+  4.
+\end{equation}
+Rotations:
+\begin{equation}
+  \frac{4 \cdot 3}{2} = 6.
+\end{equation}
+Dilatation:
+\begin{equation}
+  1.
+\end{equation}
+Special conformal:
+\begin{equation}
+  4.
+\end{equation}
+Total:
+\begin{equation}
+  4 + 6 + 1 + 4 = 15 = \frac{(4+1)(4+2)}{2}.
+\end{equation}
+
+%=============================================================
+\section{Exercise 5: Special conformal generators}
+
+\textbf{Problem.} Show that special conformal transformations have $d$
+generators.
+
+\textbf{Solution.} A special conformal transformation is parametrized
+by
+\begin{equation}
+  b^\mu .
+\end{equation}
+The vector $b^\mu$ has
+\begin{equation}
+  d
+\end{equation}
+independent components. Thus
+\begin{equation}
+  \#\text{ of SCT generators} = d.
+\end{equation}
+
+%=============================================================
+\section{Exercise 6: Dimension of $SO(d+1,1)$}
+
+\textbf{Problem.} Verify $SO(d+1,1)$ and the conformal group have equal
+dimension.
+
+\textbf{Solution.} Dimension of $SO(d+1,1)$ is computed from the
+general formula
+\begin{equation}
+  \dim SO(p,q) = \frac{(p+q)(p+q-1)}{2}.
+\end{equation}
+Set
+\begin{equation}
+  p + q = d + 2.
+\end{equation}
+Then
+\begin{equation}
+  \dim SO(d+1,1) = \frac{(d+2)(d+1)}{2}.
+\end{equation}
+This equals
+\begin{equation}
+  \frac{(d+1)(d+2)}{2},
+\end{equation}
+the dimension of the conformal group counted in Exercise~4. Hence
+dimensions agree.
+
+%=============================================================
+\section{Advanced Exercise: Dilatations as embedding-space boosts}
+
+\textbf{Problem.} Starting from the Poincar\'e section
+\begin{equation}
+  X^M = (X^+, X^-, X^\mu) = (1, x^2, x^\mu),
+\end{equation}
+derive the action of a boost in the $(X^+, X^-)$-plane and show that
+it induces a spacetime dilation
+\begin{equation}
+  x'^\mu = e^{\alpha} x^\mu .
+  % TODO: verify formula against source image — the source states the
+  % induced dilation as an equation image; the exponential form
+  % $x'^\mu = e^{\alpha} x^\mu$ is the standard boost-parameter
+  % presentation, and the boost plane is read as the $(X^+, X^-)$
+  % light-cone plane.
+\end{equation}
+
+\textbf{Solution.} A boost in the $(X^+, X^-)$-plane acts as
+\begin{equation}
+  X'^+ = e^{\alpha} X^+,
+  \qquad
+  X'^- = e^{-\alpha} X^-,
+  \qquad
+  X'^\mu = X^\mu .
+\end{equation}
+Starting from the section $X^+ = 1$, the boosted point has
+$X'^+ = e^{\alpha}$, so to return to the Poincar\'e section we
+rescale by $\lambda = e^{-\alpha}$:
+\begin{equation}
+  X''^M = e^{-\alpha} X'^M
+  = (1, e^{-2\alpha} x^2, e^{-\alpha} x^\mu).
+\end{equation}
+Reading off the physical coordinates gives
+$x'^\mu = e^{-\alpha} x^\mu$, i.e.\ a dilatation (with
+$\lambda = e^{-\alpha}$, or $e^{+\alpha}$ with the opposite boost
+sign). This calculation is the first explicit demonstration that
+dilatations are literally Lorentz transformations in the embedding
+space.
+
+%=============================================================
+\section{Research-Level Exercise: Projective null cone}
+
+\textbf{Problem.} Prove that the null cone
+\begin{equation}
+  X^2 = 0
+\end{equation}
+modulo projective rescaling
+\begin{equation}
+  X^M \sim \lambda X^M
+\end{equation}
+is topologically equivalent to the conformal compactification
+\begin{equation}
+  S^d.
+  % TODO: verify formula against source image — the source states the
+  % compactified space as an equation image; $S^d$ is the Euclidean
+  % conformal compactification $\mathbb{R}^d \cup \{\infty\}$
+  % (Lecture~8).
+\end{equation}
+
+\textbf{Solution sketch.} The null cone in $\mathbb{R}^{d+1,1}$ is a
+$d+1$-dimensional cone; intersecting it with a suitable hyperplane
+(e.g.\ the Poincar\'e section $X^+ = 1$ together with the point at
+infinity) gives a $d$-sphere, and projective rescaling identifies each
+ray with a single point of that sphere. The resulting quotient is
+therefore $S^d$, the one-point compactification of $\mathbb{R}^d$.
+This result forms the geometric foundation of radial quantization,
+the state-operator correspondence, conformal blocks, and the
+embedding-space approach used throughout modern conformal bootstrap
+theory.
+
+\end{document}

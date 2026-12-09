@@ -1,0 +1,654 @@
+%=============================================================
+%  MODULE 3: Quantum Field Theory Background for
+%            Conformal Field Theory
+%  Graduate Course on Conformal Field Theory (CFT)
+%  Source: Gmail, "Module 3 lecture notes", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Quantum Field Theory Background for Conformal Field Theory}}
+\renewcommand{\cftModule}{Module 3}
+
+\begin{document}
+
+\title{Module 3: Quantum Field Theory Background for Conformal Field Theory\\
+\large Graduate Course on Conformal Field Theory (CFT)}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={Prerequisites}]
+Modules 1 and 2 (symmetry principles, Noether's theorem, scale and
+conformal transformations, conformal geometry, the conformal group),
+classical mechanics, electrodynamics, special relativity, and basic
+quantum mechanics. No prior quantum field theory is assumed: this
+module builds the QFT language from scratch.
+\end{tcolorbox}
+\end{center}
+
+\section{Position Within the Course}
+
+Modules 1 and 2 introduced symmetry principles, Noether's theorem,
+scale invariance, conformal transformations, conformal geometry, and
+the conformal group. Before studying conformal representations and
+primary operators, students need a common quantum field theoretic
+language.
+
+The purpose of Module 3 is to review QFT from a perspective tailored
+specifically toward CFT. Unlike a standard QFT course, we are not
+primarily interested in scattering amplitudes or particle physics.
+Instead we focus on correlation functions of local operators, since
+these are the fundamental observables of conformal field theories.
+
+%=============================================================
+\section{Learning Objectives}
+
+After completing this module students should be able to:
+\begin{enumerate}
+  \item Formulate QFT using path integrals.
+  \item Understand generating functionals.
+  \item Compute correlation functions.
+  \item Derive Ward identities.
+  \item Understand operator insertions.
+  \item Formulate renormalization group flows.
+  \item Define fixed points.
+  \item Understand why CFTs are RG fixed points.
+  \item Understand critical phenomena from the field-theoretic viewpoint.
+\end{enumerate}
+
+%=============================================================
+\section{Lecture 1: Why Correlation Functions Replace S-Matrix Elements}
+
+\subsection{Conventional Particle Physics}
+
+In ordinary high-energy physics the observables are S-matrix elements,
+\begin{equation}
+  S_{fi} = \langle f | \hat{S} | i \rangle ,
+\end{equation}
+where $|i\rangle$ and $|f\rangle$ are asymptotic particle states.
+Scattering amplitudes measure transitions between asymptotic particle
+states. Examples are $2 \to 2$ scattering processes such as
+\begin{equation}
+  \langle p_3, p_4 | \hat{S} | p_1, p_2 \rangle ,
+  % TODO: verify formula against source image — the source lists
+  % specific scattering processes as equation images; the form above
+  % is the generic $2 \to 2$ S-matrix element.
+\end{equation}
+and decay amplitudes such as $\langle f | \hat{S} | i \rangle$ for a
+single unstable particle. This framework depends upon asymptotic
+particles, mass gaps, and large-time limits.
+
+\subsection{Why This Fails in CFT}
+
+A conformal theory possesses no intrinsic scale. In particular there
+is no mass gap and no dimensionful parameter that could set the scale
+of an asymptotic particle state. There are no isolated particle
+states, and the notion of an asymptotic particle becomes problematic.
+Instead we study local operators $\mathcal{O}(x)$ and their
+correlation functions.
+
+\subsection{Fundamental Observable}
+
+The central object of CFT is the correlation function
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2) \cdots
+    \mathcal{O}_n(x_n) \rangle .
+\end{equation}
+Knowledge of all correlators completely specifies the theory.
+
+\subsection{Example: Free Scalar}
+
+For a free massless scalar field the two-point function is, in four
+dimensions,
+\begin{equation}
+  \langle \phi(x) \phi(0) \rangle = \frac{1}{4\pi^2 x^2},
+  \qquad x^2 \equiv \eta_{\mu\nu} x^\mu x^\nu ,
+  % TODO: verify formula against source image — coefficient and
+  % normalisation convention of the free scalar two-point function.
+\end{equation}
+Notice that no scale appears: the correlator is a pure power law.
+This is our first glimpse of conformal behavior.
+
+%=============================================================
+\section{Lecture 2: Path Integral Foundations}
+
+\subsection{Classical Mechanics}
+
+Classical trajectories satisfy the principle of least action,
+\begin{equation}
+  \delta S = 0,
+  \qquad S = \int dt\, L(q, \dot{q}) .
+\end{equation}
+Only one path contributes.
+
+\subsection{Quantum Mechanics}
+
+Feynman's insight is that all paths contribute. The amplitude is
+\begin{equation}
+  \langle q_f, t_f | q_i, t_i \rangle
+  = \int \mathcal{D}q(t)\,
+    e^{iS[q]/\hbar} .
+\end{equation}
+
+\subsection{Quantum Field Theory}
+
+Replace coordinates by fields, $q(t) \to \phi(x)$. Thus
+\begin{equation}
+  Z = \int \mathcal{D}\phi\, e^{iS[\phi]},
+  \qquad
+  S[\phi] = \int d^d x\, \mathcal{L}(\phi, \partial\phi) ,
+\end{equation}
+where $Z$ is the partition function.
+
+\subsection{Euclidean Formulation}
+
+Perform the Wick rotation $t \to -i\tau$. Then
+\begin{equation}
+  iS[\phi] \longrightarrow -S_E[\phi],
+  \qquad
+  S_E[\phi] = \int d^d x\, \mathcal{L}_E(\phi, \partial\phi) ,
+\end{equation}
+and the partition function becomes
+\begin{equation}
+  Z = \int \mathcal{D}\phi\, e^{-S_E[\phi]} .
+\end{equation}
+Most of conformal field theory is formulated in Euclidean signature;
+see Appendix~I for the foundations of this choice.
+
+%=============================================================
+\section{Lecture 3: Generating Functionals}
+
+\subsection{Coupling to Sources}
+
+Introduce a source $J(x)$ coupled linearly to the field, and define
+the generating functional
+\begin{equation}
+  Z[J] = \int \mathcal{D}\phi\,
+    e^{iS[\phi] + i\int d^d x\, J(x)\phi(x)} .
+\end{equation}
+
+\subsection{Why Sources Matter}
+
+Functional differentiation generates correlation functions. For
+example,
+\begin{equation}
+  \langle \phi(x) \rangle
+  = \frac{1}{Z[0]}\,
+    \frac{1}{i}\frac{\delta Z[J]}{\delta J(x)}
+    \Big|_{J=0} .
+\end{equation}
+
+\subsection{Two-Point Function}
+
+Differentiating twice,
+\begin{equation}
+  \langle \phi(x_1) \phi(x_2) \rangle
+  = \frac{1}{Z[0]}\,
+    \frac{1}{i^2}
+    \frac{\delta^2 Z[J]}{\delta J(x_1)\,\delta J(x_2)}
+    \Big|_{J=0} .
+\end{equation}
+
+\subsection{General Formula}
+
+In general,
+\begin{equation}
+  \langle \phi(x_1) \cdots \phi(x_n) \rangle
+  = \frac{1}{Z[0]}\,
+    \frac{1}{i^n}
+    \frac{\delta^n Z[J]}
+         {\delta J(x_1) \cdots \delta J(x_n)}
+    \Big|_{J=0} .
+  % TODO: verify formula against source image — factors of $i$ depend
+  % on the source-coupling convention used in the source.
+\end{equation}
+The generating functional is therefore the machine that produces all
+correlation functions.
+
+%=============================================================
+\section{Lecture 4: Correlation Functions}
+
+\subsection{One-Point Functions}
+
+Translational invariance implies that a one-point function is
+independent of position,
+\begin{equation}
+  \langle \phi(x) \rangle = \text{constant}.
+\end{equation}
+In many theories this constant vanishes,
+\begin{equation}
+  \langle \phi(x) \rangle = 0 .
+\end{equation}
+
+\subsection{Two-Point Functions}
+
+Two-point functions measure fluctuations. For example,
+\begin{equation}
+  \langle \phi(x) \phi(y) \rangle = G(x - y) ,
+\end{equation}
+which depends only on the separation by translation invariance. For a
+free massless scalar in four dimensions,
+\begin{equation}
+  \langle \phi(x) \phi(y) \rangle
+  = \frac{1}{4\pi^2 (x-y)^2} .
+  % TODO: verify formula against source image — normalisation as in
+  % Lecture 1.
+\end{equation}
+
+\subsection{Three-Point Functions}
+
+Three-point functions already contain interaction information. In a
+general QFT,
+\begin{equation}
+  \langle \phi(x_1) \phi(x_2) \phi(x_3) \rangle \neq 0
+\end{equation}
+is possible in an interacting theory. In a CFT this correlator will
+later be determined almost entirely by symmetry.
+
+\subsection{Connected Correlators}
+
+Define the connected two-point function
+\begin{equation}
+  \langle \phi(x_1) \phi(x_2) \rangle_c
+  = \langle \phi(x_1) \phi(x_2) \rangle
+  - \langle \phi(x_1) \rangle \langle \phi(x_2) \rangle .
+\end{equation}
+Derivatives of
+\begin{equation}
+  W[J] = \ln Z[J]
+\end{equation}
+generate connected functions. These are the physically meaningful
+fluctuations.
+
+%=============================================================
+\section{Lecture 5: Gaussian Path Integrals}
+
+\subsection{Free Scalar Theory}
+
+The action of a free scalar is
+\begin{equation}
+  S = \int d^d x\,
+    \frac{1}{2}\bigl[(\partial_\mu\phi)(\partial^\mu\phi)
+    + m^2 \phi^2\bigr],
+\end{equation}
+where the kinetic operator is
+\begin{equation}
+  K = -\Box + m^2 ,
+  \qquad \Box \equiv \partial_\mu \partial^\mu ,
+\end{equation}
+so that $S = \frac{1}{2} \int d^d x\, \phi\, K \phi$ up to boundary
+terms.
+
+\subsection{Finite-Dimensional Analogy}
+
+Recall the finite-dimensional Gaussian integral
+\begin{equation}
+  \int d^n x\,
+    e^{-\frac{1}{2} x^T A x + J^T x}
+  = \sqrt{\frac{(2\pi)^n}{\det A}}\,
+    e^{\frac{1}{2} J^T A^{-1} J} .
+\end{equation}
+The field theoretic version is similar; see Appendix~A for the full
+development.
+
+\subsection{Completing the Square}
+
+Completing the square in the field theory gives
+\begin{equation}
+  Z[J] = Z[0]\,
+    \exp\!\left(
+      \frac{1}{2} \int d^d x\, d^d y\,
+      J(x)\, G(x,y)\, J(y)
+    \right),
+\end{equation}
+where $G$ is the inverse of the kinetic operator.
+
+\subsection{Propagator}
+
+The inverse operator $G = K^{-1}$ is the Green function: it satisfies
+\begin{equation}
+  (-\Box_x + m^2)\, G(x, y) = \delta^{(d)}(x - y) ,
+\end{equation}
+and thus
+\begin{equation}
+  \langle \phi(x) \phi(y) \rangle = G(x, y) .
+\end{equation}
+
+%=============================================================
+\section{Lecture 6: Ward Identities}
+
+\subsection{Origin}
+
+Ward identities are the quantum version of Noether's theorem. A
+symmetry implies relations between correlators.
+
+\subsection{Path Integral Derivation}
+
+Consider the partition function
+\begin{equation}
+  Z = \int \mathcal{D}\phi\, e^{iS[\phi]} .
+\end{equation}
+Under a change of integration variables $\phi \to \phi + \delta\phi$,
+the value of the integral cannot change. If the measure and the action
+are invariant, this implies nontrivial identities among correlation
+functions.
+
+\subsection{Example: Translation Symmetry}
+
+Translation invariance gives conservation of the energy-momentum
+tensor,
+\begin{equation}
+  \partial_\mu T^{\mu\nu} = 0 .
+\end{equation}
+Inserted into correlators, this yields
+\begin{equation}
+  \partial_\mu \langle T^{\mu\nu}(x)\,
+    \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle
+  = -\sum_{i=1}^n \delta^{(d)}(x - x_i)\,
+    \partial^\nu \langle \mathcal{O}_1(x_1) \cdots
+    \mathcal{O}_n(x_n) \rangle ,
+  % TODO: verify formula against source image — signs and contact-term
+  % structure of the translation Ward identity.
+\end{equation}
+with contact terms supported at the operator insertions. The general
+derivation is given in Appendix~D.
+
+\subsection{Importance for CFT}
+
+All conformal constraints on correlation functions ultimately arise
+from conformal Ward identities.
+
+%=============================================================
+\section{Lecture 7: Composite Operators}
+
+\subsection{What is an Operator?}
+
+Fields $\phi(x)$ are operators. But we can build more, for example
+\begin{equation}
+  \phi^2(x),
+  \qquad
+  \phi^4(x),
+  \qquad
+  (\partial_\mu\phi)(\partial^\mu\phi)(x) .
+\end{equation}
+These are composite operators.
+
+\subsection{Operator Insertions}
+
+A correlation function with operator insertions,
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2) \cdots
+    \mathcal{O}_n(x_n) \rangle ,
+\end{equation}
+is the basic observable. Operator insertions become the primary
+observables of CFT.
+
+\subsection{UV Divergences}
+
+Products such as $\phi(x)\phi(y)$ are singular as $y \to x$.
+Renormalization becomes necessary: composite operators must be defined
+with care, typically by normal ordering or by point splitting. See
+Appendix~C.
+
+%=============================================================
+\section{Lecture 8: Renormalization Group}
+
+\subsection{Motivation}
+
+Quantum corrections produce divergences. Introduce a cutoff $\Lambda$;
+physics should not depend on the arbitrary cutoff.
+
+\subsection{Running Couplings}
+
+Couplings become scale-dependent:
+\begin{equation}
+  g = g(\mu) ,
+\end{equation}
+where $\mu$ is the renormalization scale.
+
+\subsection{Beta Function}
+
+Define the beta function
+\begin{equation}
+  \beta(g) = \mu \frac{dg}{d\mu} .
+\end{equation}
+
+\subsection{Interpretation}
+
+If $\beta(g) > 0$ the coupling grows as the scale $\mu$ increases;
+if $\beta(g) < 0$ the coupling shrinks. The RG flow describes motion
+in theory space.
+
+%=============================================================
+\section{Lecture 9: Fixed Points}
+
+\subsection{Definition}
+
+A fixed point satisfies
+\begin{equation}
+  \beta(g_*) = 0 .
+\end{equation}
+The theory no longer changes under changes of scale.
+
+\subsection{Why Fixed Points Matter}
+
+Scale invariance emerges. At the fixed point, correlation functions
+are power laws and no preferred scale survives.
+
+\subsection{Example}
+
+The free massless scalar, with vanishing coupling $g_* = 0$, is a
+trivial fixed point.
+
+\subsection{Wilson-Fisher Fixed Point}
+
+In $\phi^4$ theory in $d = 4 - \epsilon$ dimensions one finds a
+nontrivial fixed point at
+\begin{equation}
+  g_* = \frac{16\pi^2}{3}\,\epsilon + O(\epsilon^2) .
+  % TODO: verify formula against source image — numerical coefficient
+  % of the Wilson-Fisher fixed point coupling.
+\end{equation}
+A nontrivial interacting CFT emerges.
+
+%=============================================================
+\section{Lecture 10: Critical Phenomena}
+
+\subsection{Correlation Length}
+
+Introduce the correlation length $\xi$. Far from criticality,
+correlators decay exponentially,
+\begin{equation}
+  \langle \phi(x) \phi(0) \rangle \sim e^{-|x|/\xi} .
+\end{equation}
+Near criticality, $\xi$ diverges,
+\begin{equation}
+  \xi \sim |T - T_c|^{-\nu} \longrightarrow \infty .
+\end{equation}
+
+\subsection{Why Scale Invariance Appears}
+
+When $\xi \to \infty$ there is no characteristic length. Scale
+invariance naturally emerges.
+
+\subsection{Power Laws}
+
+Correlators become power laws,
+\begin{equation}
+  \langle \phi(x) \phi(0) \rangle \sim \frac{1}{|x|^{d-2+\eta}} ,
+\end{equation}
+where $\eta$ is the anomalous dimension exponent. Power laws replace
+exponentials. See Appendix~F for the full statistical-mechanics
+picture.
+
+%=============================================================
+\section{Lecture 11: Universality}
+
+\subsection{Different Systems, Same Physics}
+
+Examples of systems with identical critical behaviour include the
+fluid critical point, the uniaxial magnet, and the binary alloy. All
+exhibit identical critical exponents.
+
+\subsection{Universality Class}
+
+Microscopic details disappear. Only the dimension, the symmetry, and
+the field content remain important.
+
+\subsection{Ising Universality Class}
+
+Systems with $\mathbb{Z}_2$ symmetry flow to the same fixed point.
+This fixed point is a CFT.
+
+%=============================================================
+\section{Lecture 12: Why CFTs are Fixed Points}
+
+\subsection{RG Perspective}
+
+An RG transformation integrates out short-distance modes. The theory
+flows through coupling space.
+
+\subsection{Endpoint of Flow}
+
+At a fixed point,
+\begin{equation}
+  \beta(g_*) = 0 ,
+\end{equation}
+no further running occurs.
+
+\subsection{Emergent Conformal Symmetry}
+
+Under broad conditions, scale invariance at a fixed point is enhanced
+to full conformal invariance,
+\begin{equation}
+  \text{scale invariance} \quad\Longrightarrow\quad
+  \text{conformal invariance}.
+  % TODO: verify formula against source image — the source states this
+  % implication as an equation image.
+\end{equation}
+Thus fixed points are typically CFTs. The precise conditions (the role
+of the virial current) are discussed in Appendix~F.
+
+\subsection{The Central Idea}
+
+A quantum field theory can be viewed in two ways:
+\begin{itemize}
+  \item \textbf{Wilsonian view:} a point moving under RG flow.
+  \item \textbf{CFT view:} a fixed point together with its spectrum
+    of operators.
+\end{itemize}
+Modern conformal field theory largely studies the latter.
+
+%=============================================================
+\section{Module 3 Summary}
+
+The essential chain of ideas is
+\begin{equation}
+  \text{QFT}
+  \;\longrightarrow\;
+  \text{correlators}
+  \;\longrightarrow\;
+  \text{symmetries}
+  \;\longrightarrow\;
+  \text{RG flow}
+  \;\longrightarrow\;
+  \text{fixed points}
+  \;\longrightarrow\;
+  \text{CFT}.
+  % TODO: verify formula against source image — the summary chain is
+  % an equation image in the source.
+\end{equation}
+By the end of Module 3 students should understand that:
+\begin{enumerate}
+  \item Correlation functions replace scattering amplitudes.
+  \item The path integral naturally generates correlators.
+  \item Symmetries lead to Ward identities.
+  \item The renormalization group organizes quantum field theories.
+  \item Conformal field theories are special RG fixed points.
+  \item Critical phenomena provide the physical realization of CFT.
+\end{enumerate}
+This module prepares directly for \textbf{Module 4 (Conformal Algebra
+and Representation Theory)}, where the geometric symmetries of
+Modules 1--2 and the QFT framework of Module 3 are unified into the
+modern operator language of conformal field theory.
+
+%=============================================================
+\section{Exercises}
+
+The lecture mail contains no separate exercises section; the problems
+below follow the pattern of Module 1 and are drawn directly from the
+material of Lectures 1--12.
+
+\subsection{Basic}
+\begin{enumerate}
+  \item Explain why S-matrix elements are not useful observables in a
+    conformal field theory, and state what replaces them.
+  \item Write down the Euclidean partition function of a scalar field
+    theory and explain the Wick rotation that produces it.
+  \item Derive the one-point and two-point functions of a free scalar
+    from the generating functional $Z[J]$.
+\end{enumerate}
+
+\subsection{Intermediate}
+\begin{enumerate}
+  \item Compute the Gaussian path integral for a free massive scalar
+    and show that the propagator is the inverse kinetic operator.
+  \item Derive the translation Ward identity for a two-point function
+    and show that it implies translation invariance.
+  \item Show that the free massless scalar two-point function is a
+    pure power law, and extract the scaling dimension $\Delta_\phi$
+    in $d$ dimensions.
+\end{enumerate}
+
+\subsection{Advanced}
+\begin{enumerate}
+  \item Derive the scale Ward identity and use it to determine the
+    functional form of the two-point function.
+  \item Show that the Wilson-Fisher fixed point in $d = 4 - \epsilon$
+    dimensions is a nontrivial zero of the beta function, and discuss
+    why it describes an interacting CFT.
+  \item Explain, using the correlation length, why a continuous phase
+    transition exhibits scale invariance, and relate the exponents
+    $\nu$ and $\eta$ to the scaling dimension of the order parameter.
+\end{enumerate}
+
+\subsection{Research-Level Challenge}
+\begin{enumerate}
+  \item Investigate the conditions under which scale invariance at an
+    RG fixed point is enhanced to conformal invariance, and identify
+    the role of the virial current (see Appendices~D and~F).
+\end{enumerate}
+
+%=============================================================
+\section{Recommended Reading}
+
+\subsection{Introductory}
+\begin{itemize}
+  \item Ryder, \textit{Quantum Field Theory} (path integrals,
+    generating functionals).
+  \item Peskin \& Schroeder, \textit{An Introduction to Quantum Field
+    Theory} (renormalization group, Ward identities).
+\end{itemize}
+
+\subsection{Standard CFT References}
+\begin{itemize}
+  \item Di Francesco, Mathieu \& S\'en\'echal, \textit{Conformal Field Theory}.
+  \item Ginsparg, \textit{Applied Conformal Field Theory}.
+\end{itemize}
+
+\subsection{Modern CFT}
+\begin{itemize}
+  \item Simmons-Duffin, \textit{TASI Lectures on the Conformal Bootstrap}.
+  \item Rychkov, \textit{EPFL Lectures on Conformal Field Theory}.
+\end{itemize}
+
+\subsection{Statistical Mechanics and Critical Phenomena}
+\begin{itemize}
+  \item Cardy, \textit{Scaling and Renormalization in Statistical Physics}.
+  \item Zinn-Justin, \textit{Quantum Field Theory and Critical Phenomena}.
+\end{itemize}
+
+\end{document}

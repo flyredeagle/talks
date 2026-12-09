@@ -25,7 +25,7 @@ relativity, basic quantum mechanics.
 ConformalFieldTheory/
 ├── README.md                    ← This file
 ├── preamble.tex                 ← Shared LaTeX preamble (all documents)
-├── master_document.tex          ← Compiles syllabus + Module 1 + Appendices A–F
+├── master_document.tex          ← Compiles syllabus + Modules 1–3 + Deep Dives
 ├── Makefile                     ← Build everything
 ├── .gitignore                   ← Ignore LaTeX build artefacts (PDFs are kept)
 │
@@ -33,15 +33,44 @@ ConformalFieldTheory/
 │   ├── cft_syllabus.tex
 │   └── Makefile
 │
-└── module-1/                    ← Module 1: Symmetries in Classical and Quantum Physics
-    ├── module1.tex              ← Lectures 1–7 + exercises
-    ├── appendix-a.tex           ← Complete Solutions to Module 1 Exercises
-    ├── appendix-b.tex           ← Noether Derivation of Dilatation and Conformal Currents
-    ├── appendix-c.tex           ← Full Derivation of the Conformal Algebra
-    ├── appendix-d.tex           ← Worked Examples and Exercises on the Conformal Algebra
-    ├── appendix-e.tex           ← Why Mass Breaks Scale Invariance in Free Field Theory
-    ├── appendix-f.tex           ← When Scale Invariance Does Not Imply Conformal Invariance
-    └── Makefile                 ← Builds all seven Module 1 PDFs
+├── module-1/                    ← Module 1: Symmetries in Classical and Quantum Physics
+│   ├── module1.tex              ← Lectures 1–7 + exercises
+│   ├── appendix-a.tex           ← Complete Solutions to Module 1 Exercises
+│   ├── appendix-b.tex           ← Noether Derivation of Dilatation and Conformal Currents
+│   ├── appendix-c.tex           ← Full Derivation of the Conformal Algebra
+│   ├── appendix-d.tex           ← Worked Examples and Exercises on the Conformal Algebra
+│   ├── appendix-e.tex           ← Why Mass Breaks Scale Invariance in Free Field Theory
+│   ├── appendix-f.tex           ← When Scale Invariance Does Not Imply Conformal Invariance
+│   └── Makefile                 ← Builds all seven Module 1 PDFs
+│
+├── module-2/                    ← Module 2: Geometry of Conformal Transformations
+│   ├── module2.tex              ← Lectures 1–12 + exercises (see Appendix E)
+│   ├── appendix-a.tex           ← Complete Derivation of the Conformal Killing Equation
+│   ├── appendix-b.tex           ← Solution of the Conformal Killing Equation and Liouville's Theorem
+│   ├── appendix-c.tex           ← Worked Geometry of Inversions and Special Conformal Transformations
+│   ├── appendix-d.tex           ← Full Derivation of the Embedding Space Formalism
+│   ├── appendix-e.tex           ← Exercises and Complete Solutions
+│   └── Makefile                 ← Builds all six Module 2 PDFs
+│
+├── module-3/                    ← Module 3: Quantum Field Theory Background for CFT
+│   ├── module3.tex              ← Lectures 1–12 + exercises + summary
+│   ├── appendix-a.tex           ← Gaussian Path Integrals and Functional Determinants
+│   ├── appendix-b.tex           ← Green Functions and Propagators in Position Space
+│   ├── appendix-c.tex           ← Wick's Theorem and Correlation Functions
+│   ├── appendix-d.tex           ← Ward Identities: The Quantum Implementation of Symmetry
+│   ├── appendix-e.tex           ← The Conformal Algebra: From Symmetry Generators to Operator Relations
+│   ├── appendix-f.tex           ← Critical Phenomena, Universality, and the Emergence of CFT
+│   ├── appendix-g.tex           ← Free Massless Fields as Proto-Conformal Field Theories
+│   ├── appendix-h.tex           ← Operator Product Expansions
+│   ├── appendix-i.tex           ← Euclidean vs Lorentzian QFT: Wick Rotation, Reflection Positivity
+│   └── Makefile                 ← Builds all ten Module 3 PDFs
+│
+└── deep-dives/                  ← Advanced deep-dive topics (beyond Modules 1–3)
+    ├── m1-deep-dives.tex        ← M1-X1–X5: stress tensors, scale vs conformal, unitarity
+    ├── m2-deep-dives.tex        ← M2-X1–X5: Liouville, conformal geometry, AdS
+    ├── m3-deep-dives.tex        ← M3-X1–X5: anomalies, Callan–Symanzik, ε-expansion
+    ├── m4-preparation.tex       ← M4-X1–X4 + Advanced Material Preparing for Bootstrap
+    └── Makefile                 ← Builds all four deep-dive PDFs
 ```
 
 The layout mirrors `QuantumMechanics/` in the same repository
@@ -62,6 +91,59 @@ names are lowercase with hyphens, as in `QuantumMechanics/paradigm-systems`.
 | 5 | Scale Symmetry | Dilatations, scaling dimensions, free massless scalar, critical phenomena |
 | 6 | Conformal Symmetry | Definition, 2D example, special conformal transformation, conformal group |
 | 7 | From Symmetries to CFT | Synthesis: correlators fixed by symmetry, the bootstrap viewpoint |
+
+---
+
+## Module 2 — Geometry of Conformal Transformations
+
+| # | Lecture | Key Topics |
+|---|---------|------------|
+| 1 | Geometry of Angle Preservation | Euclidean refresher, what conformal means, why angles survive |
+| 2 | Conformal Maps in Two Dimensions | Complex coordinates, holomorphic maps, infinite-dimensional symmetry |
+| 3 | Conformal Killing Vectors | The central object: conformal Killing equation |
+| 4 | Solving the Conformal Killing Equation | General solution, finite-dimensional group for $d \geq 3$ |
+| 5 | Inversion | Inversion as a conformal map, spheres and their images |
+| 6 | Building Special Conformal Transformations | SCTs from inversion–translation–inversion |
+| 7 | Finite Conformal Group | Translations, rotations, dilatations, SCTs |
+| 8 | Compactification of Euclidean Space | One-point compactification, conformal compactification |
+| 9 | Conformal Compactification of Minkowski Space | Penrose diagrams, null infinity |
+| 10 | Embedding Space | Projective null cone, homogeneous coordinates |
+| 11 | Why SO(d+1,1)? | Conformal group as $SO(d+1,1)$ (Euclidean) / $SO(d,2)$ (Lorentzian) |
+| 12 | Geometric View of Primary Fields | Primary fields from geometry |
+
+---
+
+## Module 3 — Quantum Field Theory Background for Conformal Field Theory
+
+| # | Lecture | Key Topics |
+|---|---------|------------|
+| 1 | Why Correlation Functions Replace S-Matrix Elements | Correlators as the observables of CFT |
+| 2 | Path Integral Foundations | Path integrals, from particles to fields |
+| 3 | Generating Functionals | $Z[J]$, functional derivatives |
+| 4 | Correlation Functions | $n$-point functions, connected vs disconnected |
+| 5 | Gaussian Path Integrals | Free theory, determinants |
+| 6 | Ward Identities | Quantum Noether theorem |
+| 7 | Composite Operators | Normal ordering, operator mixing |
+| 8 | Renormalization Group | Running couplings, beta functions |
+| 9 | Fixed Points | RG fixed points, scale invariance |
+| 10 | Critical Phenomena | Second-order phase transitions |
+| 11 | Universality | Universality classes, critical exponents |
+| 12 | Why CFTs are Fixed Points | The bridge from QFT to CFT |
+
+---
+
+## Advanced Deep Dives — Beyond Modules 1–3
+
+Second-layer material normally omitted even in graduate CFT courses,
+aimed at a full PhD-level curriculum progressing toward bootstrap,
+AdS/CFT, celestial CFT, modular forms, and modern research topics.
+
+| File | Topics |
+|---|--------|
+| M1-X1–X5 | Improved stress tensors; scale vs conformal invariance; Noether currents; conformal algebra as $\mathfrak{so}(d+1,1)$; unitarity and positivity |
+| M2-X1–X5 | Liouville's theorem in full detail; differential geometry of conformal transformations; conformal compactification; embedding space formalism; conformal geometry and AdS |
+| M3-X1–X5 | Functional methods in QFT; conformal anomalies; Callan–Symanzik equation; universality and the $\epsilon$-expansion; free theories as exact bootstrap solutions |
+| M4-X1–X4 + Bootstrap prep. | Highest weight representations; radial quantization; state-operator correspondence; unitarity bounds; advanced material preparing for bootstrap |
 
 ---
 
@@ -88,6 +170,15 @@ cd syllabus && make
 
 # One Module 1 file
 cd module-1 && make module1.pdf
+
+# One Module 2 file
+cd module-2 && make module2.pdf
+
+# One Module 3 file
+cd module-3 && make module3.pdf
+
+# One deep-dive file
+cd deep-dives && make m1-deep-dives.pdf
 ```
 
 ### Clean
@@ -129,4 +220,4 @@ Each `.tex` file is a complete, compilable document: it declares its own
 
 ---
 
-*Graduate Course on Conformal Field Theory · Module 1 · Appendices A–F*
+*Graduate Course on Conformal Field Theory · Modules 1–3 · Appendices A–F / A–E / A–I · Advanced Deep Dives*

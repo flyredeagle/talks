@@ -1,0 +1,151 @@
+%=============================================================
+%  APPENDIX C: Worked Geometry of Inversions and Special Conformal
+%  Transformations
+%  Source: Gmail, "Module 2 appendixes", 9 Dec 2026
+%  (one mail containing Appendices A-E)
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 2 --- Appendix C: Worked Geometry of Inversions and Special Conformal Transformations}}
+\renewcommand{\cftModule}{Module 2, Appendix C}
+
+\begin{document}
+
+\title{Appendix C\\ \large Worked Geometry of Inversions and Special Conformal Transformations}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+%=============================================================
+\section{Definition}
+
+Inversion:
+\begin{equation}
+  x'^\mu = \frac{x^\mu}{x^2},
+  \qquad x^2 \equiv \eta_{\mu\nu} x^\mu x^\nu .
+\end{equation}
+
+%=============================================================
+\section{Example 1}
+
+Take
+\begin{equation}
+  x^\mu = (2, 0, \ldots, 0).
+  % TODO: verify formula against source image — the source states the
+  % example point as an equation image; $(2,0,\ldots,0)$ is chosen so
+  % that the point lies outside the unit sphere, as the text states.
+\end{equation}
+Then
+\begin{equation}
+  x^2 = 4,
+  \qquad
+  x'^\mu = \left(\frac{1}{2}, 0, \ldots, 0\right),
+\end{equation}
+and
+\begin{equation}
+  x'^2 = \frac{1}{4}.
+\end{equation}
+Points outside the unit sphere move inside.
+
+%=============================================================
+\section{Example 2}
+
+Take
+\begin{equation}
+  x^\mu = \left(\frac{1}{2}, 0, \ldots, 0\right).
+  % TODO: verify formula against source image — the source states the
+  % example point as an equation image; $(1/2,0,\ldots,0)$ is the
+  % mirror of Example~1, inside the unit sphere.
+\end{equation}
+Then
+\begin{equation}
+  x'^\mu = (2, 0, \ldots, 0),
+  \qquad x'^2 = 4.
+\end{equation}
+Hence inversion exchanges interior and exterior.
+
+%=============================================================
+\section{Mapping of Spheres}
+
+A sphere
+\begin{equation}
+  (x - a)^2 = R^2,
+  \qquad\text{i.e.}\qquad
+  x^2 - 2\,a\cdot x + a^2 - R^2 = 0,
+\end{equation}
+is transformed into another sphere. Only special spheres through the
+origin become planes.
+
+\subsection{Example 3}
+
+Consider a sphere through the origin,
+\begin{equation}
+  x^2 - 2\,a\cdot x = 0.
+  % TODO: verify formula against source image — the source states the
+  % sphere equation as an equation image; $x^2 - 2a\cdot x = 0$ is the
+  % sphere of radius $|a|$ centred at $a$, passing through the origin.
+\end{equation}
+After inversion, substituting $x^\mu = x'^\mu / x'^2$ and using
+$x^2 = 1/x'^2$, the equation becomes
+\begin{equation}
+  1 - 2\,a\cdot x' = 0,
+\end{equation}
+which is linear in $x'$: a plane. In general, after inversion the
+equation remains quadratic. Therefore spheres map into spheres, and
+spheres through the origin map into planes.
+
+%=============================================================
+\section{Constructing SCTs}
+
+Apply
+\begin{equation}
+  \text{SCT} = I \circ T(b) \circ I,
+\end{equation}
+where $I$ denotes inversion and $T(b)$ translation by $b^\mu$.
+
+Start:
+\begin{equation}
+  x^\mu .
+\end{equation}
+Invert:
+\begin{equation}
+  x_1^\mu = \frac{x^\mu}{x^2}.
+\end{equation}
+Translate:
+\begin{equation}
+  x_2^\mu = x_1^\mu - b^\mu = \frac{x^\mu}{x^2} - b^\mu .
+\end{equation}
+Invert again. After algebra:
+\begin{equation}
+  x'^\mu = \frac{x^\mu - b^\mu x^2}{1 - 2\,b\cdot x + b^2 x^2}.
+\end{equation}
+Indeed,
+\begin{equation}
+  x_2^2 = \frac{1 - 2\,b\cdot x + b^2 x^2}{(x^2)^2},
+\end{equation}
+so $x'^\mu = x_2^\mu / x_2^2$ gives the result above (see Module~1,
+Appendix~A, Problem~9).
+
+%=============================================================
+\section{Example 4}
+
+Take
+\begin{equation}
+  x^\mu = (1, 0, \ldots, 0)
+  \qquad\text{and}\qquad
+  b^\mu = \left(\frac{1}{2}, 0, \ldots, 0\right).
+  % TODO: verify formula against source image — the source states the
+  % example point and parameter as equation images; these values are
+  % chosen to give a simple closed-form result.
+\end{equation}
+Then $x^2 = 1$, $b\cdot x = 1/2$, $b^2 = 1/4$, so
+\begin{equation}
+  x'^\mu = \frac{(1 - 1/2, 0, \ldots, 0)}{1 - 1 + 1/4}
+  = (2, 0, \ldots, 0).
+\end{equation}
+The transformation is highly nonlinear: a point at unit distance is
+sent to distance $2$ by a special conformal transformation with a
+modest parameter.
+
+\end{document}

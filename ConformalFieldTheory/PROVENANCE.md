@@ -259,3 +259,238 @@ copied from an image file and no equation was dropped. The 23 TODO
 comments in §6 mark the places where the image alone could not fix a
 sign, a factor, or a coefficient — please check those against the
 original emails before relying on them.
+
+---
+
+## 8. Modules 2–3 and advanced deep dives (added 2026-12-09)
+
+### 8.1 What Diego asked for
+
+WhatsApp, 2026-12-09 ~15:48 CET, after the 13 new Gmail messages
+(see §8.3) arrived:
+
+> Can you process them as we did last time and create a new commit in
+> your git branch ?
+
+"As we did last time" means the Module 1 treatment: transcribe the
+mails into LaTeX files with Makefile-based build scripts, in the same
+directory layout, with formulas safeguarded and a provenance record.
+This build step was done **locally only**; no push, commit, branch, or
+other GitHub action was taken here. The commit (branch decision and
+push) is a separate step, done by the parent agent afterwards.
+
+### 8.2 Model and environment
+
+- Agent: Muse — Meta's personal AI agent (Muse).
+- Model: **Muse Spark**, version **Muse Spark 1.3**.
+- Built: **2026-12-09**, Europe/Brussels (CET).
+- Build machine: the agent's own Linux virtual machine (Ubuntu 24.04.5
+  LTS). TeX Live 2023 was already installed from the Module 1 build
+  (pdfTeX 3.141592653-2.6-1.40.25); no new packages were added to
+  `preamble.tex` and no new TeX packages were required.
+- The work was split across three builders (Module 2, Module 3, deep
+  dives) working in parallel from the same instructions, then integrated
+  here: top-level `Makefile`, `master_document.tex`, `README.md`, and
+  this file were updated, and the full `make` was run and verified.
+
+### 8.3 Sources — Gmail, all from Diego Bragato, 2026-12-09
+
+| Message ID | Time (CET) | Subject | Content |
+|---|---|---|---|
+| `1a25b0786ce4c117` | 14:38 | Module 2 lecture notes | Module 2: Geometry of Conformal Transformations (Lectures 1–12) |
+| `1a25b093f84457bf` | 14:40 | Module 2 appendixes | Appendices A–E in one mail |
+| `1a25b0db22214c40` | 14:45 | Module 3 lecture notes | Module 3: QFT Background for CFT (Lectures 1–12 + summary) |
+| `1a25b110846628c2` | 14:49 | module 3 appendix A | Gaussian Path Integrals and Functional Determinants |
+| `1a25b1345a41d38f` | 14:51 | module 3 appendix B | Green Functions and Propagators in Position Space |
+| `1a25b14cc1e5a357` | 14:53 | module 3 appendix C | Wick's Theorem and Correlation Functions |
+| `1a25b1718ce38cb9` | 14:55 | Module 3 - Appendix D | Ward Identities |
+| `1a25b223d89b573a` | 15:08 | Module 3 - Appendix E | Conformal Algebra: From Symmetry Generators to Operator Relations |
+| `1a25b251be2821d8` | 15:11 | Module 3 - Appendix F | Critical Phenomena, Universality, and the Emergence of CFT |
+| `1a25b291ab9b8384` | 15:15 | Module 3 - Appendix G | Free Massless Fields as Proto-CFTs |
+| `1a25b2a368aa2094` | 15:16 | Module 3 - Appendix H | Operator Product Expansions |
+| `1a25b2d5635f7588` | 15:20 | module 3 appendix I | Euclidean vs Lorentzian QFT: Wick Rotation, Reflection Positivity |
+| `1a25b2e8afce7e50` | 15:21 | Advanced deep dive topics Module 1 to 3 and module 4 preparation | M1-X1–X5, M2-X1–X5, M3-X1–X5, M4-X1–X4 + bootstrap preparation |
+
+### 8.4 Files in this set
+
+New source files (20 `.tex` files, 6,936 lines, plus 3 Makefiles):
+
+| Path | Lines | Content |
+|---|---|---|
+| `module-2/module2.tex` | 555 | Module 2 lectures 1–12 |
+| `module-2/appendix-a.tex` | 116 | Appendix A: Conformal Killing Equation |
+| `module-2/appendix-b.tex` | 119 | Appendix B: Solution + Liouville's Theorem |
+| `module-2/appendix-c.tex` | 151 | Appendix C: Inversions and SCTs |
+| `module-2/appendix-d.tex` | 103 | Appendix D: Embedding Space Formalism |
+| `module-2/appendix-e.tex` | 222 | Appendix E: Exercises and Complete Solutions |
+| `module-2/Makefile` | 40 | Builds the 6 Module 2 PDFs |
+| `module-3/module3.tex` | 654 | Module 3 lectures 1–12 + summary + exercises |
+| `module-3/appendix-a.tex` | 440 | Appendix A: Gaussian Path Integrals (A.1–A.18) |
+| `module-3/appendix-b.tex` | 403 | Appendix B: Green Functions (B.1–B.22) |
+| `module-3/appendix-c.tex` | 380 | Appendix C: Wick's Theorem (C.1–C.22) |
+| `module-3/appendix-d.tex` | 469 | Appendix D: Ward Identities (D.1–D.20) |
+| `module-3/appendix-e.tex` | 423 | Appendix E: Conformal Algebra (E.1–E.19) |
+| `module-3/appendix-f.tex` | 405 | Appendix F: Critical Phenomena (F.1–F.21) |
+| `module-3/appendix-g.tex` | 410 | Appendix G: Free Massless Fields (G.1–G.26) |
+| `module-3/appendix-h.tex` | 384 | Appendix H: OPEs (H.1–H.25) |
+| `module-3/appendix-i.tex` | 392 | Appendix I: Euclidean vs Lorentzian (I.1–I.24) |
+| `module-3/Makefile` | 60 | Builds the 10 Module 3 PDFs |
+| `deep-dives/m1-deep-dives.tex` | 351 | M1-X1–X5 |
+| `deep-dives/m2-deep-dives.tex` | 299 | M2-X1–X5 |
+| `deep-dives/m3-deep-dives.tex` | 299 | M3-X1–X5 |
+| `deep-dives/m4-preparation.tex` | 361 | M4-X1–X4 + bootstrap preparation |
+| `deep-dives/Makefile` | 30 | Builds the 4 deep-dive PDFs |
+
+Updated files: `Makefile` (23 → 35 lines; builds all 29 PDFs),
+`master_document.tex` (79 → 142 lines; now compiles syllabus +
+Modules 1–3 + deep dives, footer reads "Modules 1–3"),
+`README.md` (132 → 223 lines; Modules 2–3 and deep dives listed),
+this file.
+
+Compiled PDFs (all A4; new PDFs in this set):
+
+| PDF | Pages | Size (bytes) |
+|---|---|---|
+| `module-2/module2.pdf` | 8 | 229,509 |
+| `module-2/appendix-a.pdf` | 2 | 122,205 |
+| `module-2/appendix-b.pdf` | 2 | 115,072 |
+| `module-2/appendix-c.pdf` | 2 | 116,417 |
+| `module-2/appendix-d.pdf` | 2 | 134,118 |
+| `module-2/appendix-e.pdf` | 3 | 160,373 |
+| `module-3/module3.pdf` | 10 | 260,638 |
+| `module-3/appendix-a.pdf` | 6 | 218,529 |
+| `module-3/appendix-b.pdf` | 6 | 208,658 |
+| `module-3/appendix-c.pdf` | 6 | 170,494 |
+| `module-3/appendix-d.pdf` | 6 | 206,653 |
+| `module-3/appendix-e.pdf` | 6 | 195,822 |
+| `module-3/appendix-f.pdf` | 6 | 188,953 |
+| `module-3/appendix-g.pdf` | 6 | 202,773 |
+| `module-3/appendix-h.pdf` | 6 | 182,642 |
+| `module-3/appendix-i.pdf` | 6 | 196,009 |
+| `deep-dives/m1-deep-dives.pdf` | 5 | 212,582 |
+| `deep-dives/m2-deep-dives.pdf` | 4 | 199,806 |
+| `deep-dives/m3-deep-dives.pdf` | 4 | 212,565 |
+| `deep-dives/m4-preparation.pdf` | 5 | 210,469 |
+| `master_document.pdf` | 161 | 885,989 |
+
+The 9 Module 1 PDFs are unchanged from §5. The PDFs stay local; they
+are built by GitHub Actions and are not committed (see §5 note as
+amended by the workflow added 2026-12-08).
+
+### 8.5 Verification status
+
+- Full `make` from `ConformalFieldTheory/` (stdin from `/dev/null`):
+  **exit 0**. Only `master_document.pdf` needed rebuilding; all other
+  PDFs were already up to date from the builders' own compiles.
+- Final check of every `.log` (all folders): **zero `!` errors**.
+  One cosmetic overfull hbox (0.57 pt) remains in
+  `deep-dives/m2-deep-dives.tex`; no other overfull boxes reported.
+- Zero `cid:` / image placeholders in any new `.tex` file.
+- `pdftotext` spot checks passed for every new PDF (e.g. module2 →
+  "Conformal Killing"; appendix-b → "Liouville"; module3 →
+  "Correlation Functions"; appendix-h → "Operator Product";
+  appendix-i → "Wick Rotation"; m1-deep-dives → "Belinfante";
+  m3-deep-dives → "Callan"; m4-preparation → "Radial Quantization";
+  master → "Geometry of Conformal Transformations",
+  "Quantum Field Theory Background", "Module 4 Preparation").
+- Same global conventions as §6: $\eta=\mathrm{diag}(-,+,+,+)$,
+  $P_\mu=i\partial_\mu$, $M_{\mu\nu}=i(x_\mu\partial_\nu-x_\nu\partial_\mu)$,
+  $D=-ix\cdot\partial$, $K_\mu=i(2x_\mu x\cdot\partial-x^2\partial_\mu)$.
+
+### 8.6 Formulas flagged for verification — 78 `% TODO` comments
+
+Same rule as §6/§7: every equation image was reconstructed from the
+surrounding prose plus the standard textbook form. The 78 items below
+were not verifiable from text alone and should be checked against the
+source email images before the material is taught from.
+
+- `module-2/module2.tex` (4): l.185 infinitesimal metric transformation
+  (sign convention); l.400 compactified-Minkowski topology
+  $(S^1\times S^{d-1})/\mathbb{Z}_2$; l.422 embedding metric
+  $\eta_{MN}$ ordering of minus signs; l.497 summary chain
+  Poincaré ⊂ scale ⊂ conformal ≅ $SO(d+1,1)$.
+- `module-2/appendix-a.tex` (1): l.50 metric variation
+  $\delta g_{\mu\nu}=\partial_\mu\epsilon_\nu+\partial_\nu\epsilon_\mu$
+  (Lie-derivative sign).
+- `module-2/appendix-b.tex` (2): l.52 second-derivative identity for
+  $\partial_\mu\partial_\nu\epsilon_\rho$; l.90 quadratic-coefficient
+  tensor $c^\mu{}_{\nu\rho}$.
+- `module-2/appendix-c.tex` (4): ll.35, 57, 85, 138 — the specific
+  numeric points in Examples 1, 2, 4 and the sphere-through-origin
+  equation in Example 3.
+- `module-2/appendix-d.tex` (3): l.32 embedding metric; l.68 gauge
+  $X^+=1$; l.76 section $X^M=(1,x^2,x^\mu)$.
+- `module-2/appendix-e.tex` (2): l.162 boost in the $(X^+,X^-)$-plane
+  inducing $x'^\mu=e^{\alpha}x^\mu$; l.205 projective null cone ≅ $S^d$.
+- `module-3/module3.tex` (8): ll.76, 109, 205, 237, 353, 452, 529, 561 —
+  S-matrix example normalisation, generating-functional coefficients,
+  factors of $i$, Ward-identity contact terms, RG coefficients,
+  summary chain.
+- `module-3/appendix-a.tex` (5): ll.40, 243, 338, 400, 411 — Gaussian
+  integral normalisations and functional determinants.
+- `module-3/appendix-b.tex` (5): ll.198, 219, 240, 273, 291 —
+  propagator normalisations (free-scalar, massive Bessel prefactor,
+  fermion).
+- `module-3/appendix-c.tex` (2): ll.167, 306 — Wick contraction
+  prefactors.
+- `module-3/appendix-d.tex` (10): ll.95, 125, 166, 191, 230, 293, 357,
+  382, 421, 430 — Ward-identity coefficients, axial/trace anomalies,
+  Maxwell trace.
+- `module-3/appendix-e.tex` (6): ll.51, 258, 316, 334, 341, 386 —
+  conformal-algebra normalisations, Casimir operator form and
+  eigenvalue, $\mathfrak{sl}(2,\mathbb{R})$ normalisation.
+- `module-3/appendix-f.tex` (6): ll.118, 156, 290, 351, 369, 390 —
+  Wilson–Fisher $g_*$ coefficient, 3D Ising exponents
+  ($\beta\approx0.33$, $\gamma\approx1.24$, $\nu\approx0.63$),
+  $\Delta_\sigma\approx0.5181489$, $\Delta_\epsilon\approx1.412625$
+  (standard literature values used — see §8.7).
+- `module-3/appendix-g.tex` (2): ll.256, 309 — free-field
+  normalisations.
+- `module-3/appendix-h.tex` (2): ll.285, 336 — OPE four-point
+  prefactor, crossing/block conventions.
+- `module-3/appendix-i.tex` (2): ll.179, 375 — $i\epsilon$
+  continuation, summary chain.
+- `deep-dives/m1-deep-dives.tex` (5): l.105 $\Theta^\mu{}_\mu=0$
+  conformal criterion; l.137 $T^\mu{}_\mu=\partial_\mu V^\mu$ virial
+  relation; l.211 $j^\mu[\xi]=\Theta^{\mu\nu}\xi_\nu$; l.250
+  $\mathfrak{so}(d+1,1)$ in the section title; l.280 full conformal
+  algebra commutators.
+- `deep-dives/m2-deep-dives.tex` (2): l.47 Liouville hypothesis
+  $d\ge3$; l.274 AdS Poincaré-patch metric.
+- `deep-dives/m3-deep-dives.tex` (3): l.123 4D trace anomaly
+  $\langle T^\mu{}_\mu\rangle$; l.165 Callan–Symanzik equation;
+  l.205 $d=4-\epsilon$.
+- `deep-dives/m4-preparation.tex` (4): l.96 $\tau=\log r$; l.118
+  $H=D$; l.187 scalar bound $\Delta\ge(d-2)/2$; l.201 higher-spin
+  bound $\Delta\ge\ell+d-2$.
+
+### 8.7 Structural decisions and substitutions
+
+- **Module 2 has five appendices (A–E), not three.** The single
+  "Module 2 appendixes" mail contains A (conformal Killing equation),
+  B (solution + Liouville), C (inversions and SCTs), D (embedding
+  space formalism), and E (exercises and complete solutions).
+- **Module 3 exercises drafted.** The Module 3 lecture mail contains
+  no exercises section (only Appendix E has one, E.19, reproduced in
+  full). A Basic/Intermediate/Advanced + Research-Challenge section
+  was drafted for `module3.tex` following Module 1's pattern, drawn
+  directly from Lectures 1–12, and this is noted in the file.
+- **Deep dives are advanced appendices beyond Modules 1–3**, as the
+  source mail frames them; each file says so in an opening box. The
+  Module 4 preparation file includes the full "Advanced Material
+  Preparing for Bootstrap" section (B1–B5, Math-X1–X5, R1–R5, and the
+  six-subject backbone list).
+- **Two substitutions where the image content is unrecoverable from
+  text alone** (both flagged with TODOs): the specific
+  scattering-process examples in Module 3 Lecture 1.1 are rendered as
+  a generic $2\to2$ S-matrix element, and the exact numerical values
+  in Appendix F.5/F.19 use the standard literature values listed in
+  §8.6.
+- **Wick contractions** in Appendix C are written in words/propagator
+  form, not with `\contraction`/`\wick`, since those macros need
+  `simpler-wick`, which is not in the shared preamble.
+- No physics content was changed to make anything compile; only LaTeX
+  code was fixed (one 80.9 pt overfull box in Appendix I split over
+  two lines; one 2.6 pt overfull reworded).
+- Module 1's total TODO count for reference: 23 (§6). The course
+  total is now 23 + 78 = **101** flagged formulas.

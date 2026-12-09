@@ -1,0 +1,440 @@
+%=============================================================
+%  APPENDIX A: Gaussian Path Integrals and Functional
+%              Determinants
+%  Source: Gmail, "module 3 appendix A", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix A: Gaussian Path Integrals and Functional Determinants}}
+\renewcommand{\cftModule}{Module 3, Appendix A}
+
+\begin{document}
+
+\title{Appendix A\\ \large Gaussian Path Integrals and Functional Determinants}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of this Appendix}
+
+This appendix develops the mathematical foundation underlying virtually
+every exact calculation in free quantum field theory and many
+perturbative calculations in interacting theories. The material is
+particularly important for later CFT topics: free-field correlation
+functions, operator product expansions, conformal anomalies, effective
+actions, Casimir energies, Polyakov actions, one-loop determinants,
+partition functions, and AdS/CFT bulk calculations.
+
+The central observation is simple: a free quantum field theory is the
+infinite-dimensional analogue of a multidimensional Gaussian integral.
+Everything in this appendix follows from understanding that statement.
+
+%=============================================================
+\section{A.1 Review of the One-Dimensional Gaussian Integral}
+
+We begin with the famous integral
+\begin{equation}
+  I = \int_{-\infty}^{\infty} dx\, e^{-x^2/2} ,
+  % TODO: verify formula against source image — normalisation
+  % convention of the Gaussian integral in the source.
+\end{equation}
+where the integrand is the standard Gaussian.
+
+\subsection{The Squaring Trick}
+
+Define
+\begin{equation}
+  I^2 = \int_{-\infty}^{\infty} dx \int_{-\infty}^{\infty} dy\,
+    e^{-(x^2+y^2)/2} .
+\end{equation}
+Switch to polar coordinates,
+\begin{equation}
+  x = r\cos\theta, \qquad y = r\sin\theta .
+\end{equation}
+The Jacobian is
+\begin{equation}
+  dx\, dy = r\, dr\, d\theta .
+\end{equation}
+Hence
+\begin{equation}
+  I^2 = \int_0^{2\pi} d\theta \int_0^{\infty} dr\, r\, e^{-r^2/2} .
+\end{equation}
+The angular integral gives $2\pi$. Using
+\begin{equation}
+  \int_0^{\infty} dr\, r\, e^{-r^2/2} = 1 ,
+\end{equation}
+we obtain
+\begin{equation}
+  I^2 = 2\pi .
+\end{equation}
+Therefore
+\begin{equation}
+  I = \sqrt{2\pi} .
+\end{equation}
+This simple formula becomes the ancestor of every Gaussian path
+integral.
+
+%=============================================================
+\section{A.2 Gaussian Integrals with Sources}
+
+Consider
+\begin{equation}
+  Z(J) = \int_{-\infty}^{\infty} dx\, e^{-x^2/2 + Jx} .
+\end{equation}
+This is the prototype for generating functionals.
+
+\subsection{Completing the Square}
+
+Write
+\begin{equation}
+  -\frac{x^2}{2} + Jx = -\frac{1}{2}(x - J)^2 + \frac{J^2}{2} .
+\end{equation}
+Substitute and shift the integration variable, $y = x - J$:
+\begin{equation}
+  Z(J) = e^{J^2/2} \int_{-\infty}^{\infty} dy\, e^{-y^2/2} .
+\end{equation}
+Then
+\begin{equation}
+  Z(J) = \sqrt{2\pi}\, e^{J^2/2} .
+\end{equation}
+This is the finite-dimensional prototype of the generating functional
+in QFT.
+
+%=============================================================
+\section{A.3 Expectation Values from Differentiation}
+
+Define
+\begin{equation}
+  \langle x^n \rangle
+  = \frac{1}{Z(0)} \frac{d^n Z(J)}{dJ^n} \Big|_{J=0} .
+\end{equation}
+Then
+\begin{equation}
+  \langle x \rangle = \frac{1}{Z(0)} \frac{dZ}{dJ} \Big|_{J=0} = 0 ,
+\end{equation}
+since the integrand is even. Similarly
+\begin{equation}
+  \langle x^2 \rangle = \frac{1}{Z(0)} \frac{d^2 Z}{dJ^2} \Big|_{J=0}
+  = 1 .
+\end{equation}
+Therefore
+\begin{equation}
+  \langle x \rangle = 0, \qquad \langle x^2 \rangle = 1 .
+\end{equation}
+This mechanism generalizes directly to field theory.
+
+%=============================================================
+\section{A.4 N-Dimensional Gaussian Integrals}
+
+Let $x \in \mathbb{R}^n$ and let $A$ be a real symmetric
+positive-definite matrix. Consider
+\begin{equation}
+  I(A) = \int d^n x\, e^{-\frac{1}{2} x^T A x} .
+\end{equation}
+
+\subsection{Diagonalization}
+
+A symmetric matrix can be diagonalized by an orthogonal
+transformation,
+\begin{equation}
+  A = O^T D\, O, \qquad D = \mathrm{diag}(\lambda_1, \dots, \lambda_n) .
+\end{equation}
+The eigenvalues are $\lambda_i > 0$. Rotational invariance of the
+measure gives $d^n x = d^n y$ under $y = Ox$, so
+\begin{equation}
+  I(A) = \prod_{i=1}^n \int_{-\infty}^{\infty} dy_i\,
+    e^{-\frac{1}{2}\lambda_i y_i^2} .
+\end{equation}
+Applying the one-dimensional result,
+\begin{equation}
+  I(A) = \prod_{i=1}^n \sqrt{\frac{2\pi}{\lambda_i}}
+  = \frac{(2\pi)^{n/2}}{\sqrt{\prod_i \lambda_i}} .
+\end{equation}
+Since $\det A = \prod_i \lambda_i$, we obtain
+\begin{equation}
+  \int d^n x\, e^{-\frac{1}{2} x^T A x}
+  = \sqrt{\frac{(2\pi)^n}{\det A}} .
+\end{equation}
+
+%=============================================================
+\section{A.5 Gaussian Integral with Sources}
+
+Now define
+\begin{equation}
+  Z(J) = \int d^n x\, e^{-\frac{1}{2} x^T A x + J^T x} .
+\end{equation}
+
+\subsection{Completing the Square}
+
+Write
+\begin{equation}
+  -\frac{1}{2} x^T A x + J^T x
+  = -\frac{1}{2}(x - A^{-1}J)^T A (x - A^{-1}J)
+    + \frac{1}{2} J^T A^{-1} J .
+\end{equation}
+Integrating yields
+\begin{equation}
+  Z(J) = \sqrt{\frac{(2\pi)^n}{\det A}}\,
+    e^{\frac{1}{2} J^T A^{-1} J} .
+\end{equation}
+This equation is arguably the most important formula in QFT.
+
+%=============================================================
+\section{A.6 Emergence of Correlation Functions}
+
+Differentiate with respect to sources. One finds
+\begin{equation}
+  \langle x_i x_j \rangle
+  = \frac{1}{Z(0)} \frac{\partial^2 Z(J)}
+    {\partial J_i\, \partial J_j} \Big|_{J=0}
+  = (A^{-1})_{ij} .
+\end{equation}
+Thus the inverse quadratic operator determines fluctuations.
+
+%=============================================================
+\section{A.7 Passage to Quantum Field Theory}
+
+Replace the finite vector $x_i$ by a field $\phi(x)$, and replace the
+matrix $A$ by a differential operator $K$. For a free scalar,
+\begin{equation}
+  K = -\Box + m^2 ,
+\end{equation}
+with $\Box = \partial_\mu \partial^\mu$. The finite-dimensional
+quadratic form $\frac{1}{2} x^T A x$ becomes
+\begin{equation}
+  S[\phi] = \frac{1}{2} \int d^d x\, \phi(x)\, K\, \phi(x) ,
+\end{equation}
+up to boundary terms. Thus
+\begin{equation}
+  Z = \int \mathcal{D}\phi\, e^{-S[\phi]}
+\end{equation}
+(in Euclidean signature) is an infinite-dimensional Gaussian integral.
+
+%=============================================================
+\section{A.8 The Free Scalar Generating Functional}
+
+Define
+\begin{equation}
+  Z[J] = \int \mathcal{D}\phi\,
+    e^{-\frac{1}{2}\int d^d x\, \phi K \phi
+      + \int d^d x\, J \phi} .
+\end{equation}
+The notation means
+\begin{equation}
+  \int d^d x\, \phi K \phi
+  = \int d^d x\, d^d y\, \phi(x)\, K(x,y)\, \phi(y) .
+\end{equation}
+Completing the square exactly as before gives
+\begin{equation}
+  Z[J] = Z[0]\,
+    \exp\!\left(
+      \frac{1}{2} \int d^d x\, d^d y\,
+      J(x)\, G(x,y)\, J(y)
+    \right),
+\end{equation}
+where
+\begin{equation}
+  G = K^{-1}
+\end{equation}
+is the Green function, and $Z[0] = (\det K)^{-1/2}$ up to
+normalisation constants.
+% TODO: verify formula against source image — the precise normalisation
+% of $Z[0]$ in the source.
+
+%=============================================================
+\section{A.9 The Green Function}
+
+The Green function satisfies
+\begin{equation}
+  \int d^d z\, K(x,z)\, G(z,y) = \delta^{(d)}(x - y) .
+\end{equation}
+For a scalar field,
+\begin{equation}
+  (-\Box_x + m^2)\, G(x,y) = \delta^{(d)}(x - y) .
+\end{equation}
+The Green function is therefore the inverse of the kinetic operator.
+
+%=============================================================
+\section{A.10 Derivation of the Propagator}
+
+Differentiate twice:
+\begin{equation}
+  \langle \phi(x) \phi(y) \rangle
+  = \frac{1}{Z[0]}
+    \frac{\delta^2 Z[J]}{\delta J(x)\, \delta J(y)} \Big|_{J=0} .
+\end{equation}
+Therefore
+\begin{equation}
+  \langle \phi(x) \phi(y) \rangle = G(x,y) .
+\end{equation}
+The propagator is the inverse kinetic operator. This statement
+underlies all free-field theory.
+
+%=============================================================
+\section{A.11 Functional Determinants}
+
+The finite-dimensional result is
+\begin{equation}
+  \int d^n x\, e^{-\frac{1}{2} x^T A x}
+  = \frac{(2\pi)^{n/2}}{\sqrt{\det A}} .
+\end{equation}
+In field theory,
+\begin{equation}
+  \int \mathcal{D}\phi\, e^{-\frac{1}{2}\int \phi K \phi}
+  = \frac{1}{\sqrt{\det K}} ,
+\end{equation}
+up to normalisation. The determinant now involves infinitely many
+eigenvalues. Suppose $K$ has eigenvalues $\lambda_n$. Then formally
+\begin{equation}
+  \det K = \prod_n \lambda_n .
+\end{equation}
+This product diverges and must be regulated.
+
+%=============================================================
+\section{A.12 Why Determinants Matter}
+
+Functional determinants arise in one-loop quantum corrections,
+\begin{equation}
+  \Gamma_{\text{1-loop}} = \frac{1}{2} \ln \det K ,
+\end{equation}
+in the Casimir energy,
+\begin{equation}
+  E_{\text{Casimir}} = \frac{1}{2} \sum_n \omega_n ,
+\end{equation}
+which may be rewritten through determinants, and in the conformal
+anomaly, which often appears in $\ln \det K$ for a conformally coupled
+operator.
+
+%=============================================================
+\section{A.13 The Log-Det Identity}
+
+Suppose $A$ has eigenvalues $\lambda_i$. Then
+\begin{equation}
+  \ln \det A = \sum_i \ln \lambda_i = \operatorname{Tr} \ln A .
+\end{equation}
+Hence
+\begin{equation}
+  \det A = e^{\operatorname{Tr} \ln A} .
+\end{equation}
+This formula appears constantly in QFT.
+
+%=============================================================
+\section{A.14 Example: Harmonic Oscillator Determinant}
+
+Consider the operator
+\begin{equation}
+  K = -\frac{d^2}{d\tau^2} + \omega^2
+\end{equation}
+on a Euclidean time circle of circumference $\beta$. The partition
+function is
+\begin{equation}
+  Z = \frac{1}{\sqrt{\det K}} .
+\end{equation}
+After regularization,
+\begin{equation}
+  Z = \frac{1}{2\sinh(\beta\omega/2)} .
+  % TODO: verify formula against source image — regularized harmonic
+  % oscillator partition function.
+\end{equation}
+This is one of the earliest appearances of functional determinants.
+
+%=============================================================
+\section{A.15 Zeta Function Regularization}
+
+Suppose $\det K = \prod_n \lambda_n$ diverges. Define the spectral
+zeta function
+\begin{equation}
+  \zeta_K(s) = \sum_n \lambda_n^{-s} .
+\end{equation}
+Then, by analytic continuation,
+\begin{equation}
+  \ln \det K = -\zeta_K'(0) ,
+  \qquad\text{i.e.}\qquad
+  \det K = e^{-\zeta_K'(0)} .
+\end{equation}
+The determinant becomes well-defined through analytic continuation.
+
+%=============================================================
+\section{A.16 Example: The Riemann Zeta Trick}
+
+Consider the divergent sum
+\begin{equation}
+  \sum_{n=1}^{\infty} n .
+\end{equation}
+Using the analytic continuation of the Riemann zeta function,
+\begin{equation}
+  \zeta(-1) = -\frac{1}{12} ,
+\end{equation}
+gives the regularized value
+\begin{equation}
+  \sum_{n=1}^{\infty} n \;\xrightarrow{\text{reg}}\; -\frac{1}{12} .
+\end{equation}
+The same idea regularizes functional determinants.
+
+%=============================================================
+\section{A.17 One-Loop Effective Action}
+
+Consider a field $\phi = \bar{\phi} + \eta$ expanded around a
+background $\bar{\phi}$. Expanding the action,
+\begin{equation}
+  S[\bar{\phi} + \eta]
+  = S[\bar{\phi}] + \frac{1}{2} \int \eta\, S''[\bar{\phi}]\, \eta
+    + O(\eta^3) .
+\end{equation}
+Integrating over fluctuations gives the one-loop effective action
+\begin{equation}
+  \Gamma[\bar{\phi}]
+  = S[\bar{\phi}] + \frac{1}{2} \ln \det S''[\bar{\phi}]
+    + O(\hbar^2) .
+\end{equation}
+
+%=============================================================
+\section{A.18 Relation to CFT}
+
+Later we will encounter the conformal anomaly, generated by determinant
+factors, for example in two dimensions
+\begin{equation}
+  \langle T^\mu{}_\mu \rangle = \frac{c}{24\pi}\, R ,
+  % TODO: verify formula against source image — coefficient and sign
+  % of the two-dimensional trace anomaly.
+\end{equation}
+the central charge $c$, which in two dimensions arises from
+transformation properties of determinants (for a free scalar $c = 1$),
+the Polyakov action, which contains $\ln \det(-\Box)$, and AdS/CFT,
+where one-loop bulk partition functions involve ratios of functional
+determinants,
+\begin{equation}
+  Z_{\text{1-loop}} = \frac{\det K_{\text{fermion}}^{1/2}}
+    {\det K_{\text{boson}}^{1/2}} .
+  % TODO: verify formula against source image — precise form of the
+  % one-loop bulk determinant ratio.
+\end{equation}
+
+%=============================================================
+\section{Summary}
+
+The entire theory of free quantum fields follows from the
+multidimensional Gaussian integral
+\begin{equation}
+  \int d^n x\, e^{-\frac{1}{2} x^T A x + J^T x}
+  = \sqrt{\frac{(2\pi)^n}{\det A}}\,
+    e^{\frac{1}{2} J^T A^{-1} J} ,
+\end{equation}
+whose infinite-dimensional version yields
+\begin{equation}
+  Z[J] = Z[0]\,
+    \exp\!\left(
+      \frac{1}{2} \int d^d x\, d^d y\,
+      J(x)\, G(x,y)\, J(y)
+    \right) .
+\end{equation}
+Everything that follows in free QFT and much of perturbative QFT is
+built upon three objects: the kinetic operator $K$, the propagator
+$G = K^{-1}$, and the quantum fluctuation determinant $\det K$.
+These objects will reappear throughout the remainder of the CFT
+course, especially in the derivation of correlators, conformal
+anomalies, partition functions, and one-loop effects.
+
+\end{document}
