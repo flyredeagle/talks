@@ -1,0 +1,410 @@
+%=============================================================
+%  APPENDIX G: Free Massless Fields as Proto-Conformal
+%              Field Theories
+%  Source: Gmail, "module 3 appendix G", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix G: Free Massless Fields as Proto-Conformal Field Theories}}
+\renewcommand{\cftModule}{Module 3, Appendix G}
+
+\begin{document}
+
+\title{Appendix G\\ \large Free Massless Fields as Proto-Conformal Field Theories}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of This Appendix}
+
+Throughout the course we will repeatedly encounter a remarkable fact:
+the simplest examples of conformal field theories are free massless
+field theories. These theories already contain many of the essential
+structures of full CFT: scaling dimensions, primary operators,
+conserved currents, stress tensors, operator product expansions, and
+conformal multiplets. In this sense, free massless theories serve as
+\textbf{proto-CFTs}.
+
+The goal of this appendix is to show explicitly how conformal
+structure emerges in free scalar fields, free fermions, free Maxwell
+theory, conserved currents, stress tensors, and composite operators,
+and to understand why some free theories are conformal while others
+are only scale invariant.
+
+%=============================================================
+\section{G.1 The CFT Viewpoint}
+
+A conformal field theory is characterized by its operator spectrum,
+scaling dimensions, OPE coefficients, and conformal symmetry. The
+simplest way to discover these structures is to study free fields.
+Historically, 2D free bosons, free fermions, and Maxwell theory
+provided many of the first exact examples of conformal field theories.
+
+%=============================================================
+\section{G.2 Free Massless Scalar Field}
+
+Consider the action
+\begin{equation}
+  S = \int d^d x\, \frac{1}{2}(\partial_\mu\phi)(\partial^\mu\phi) .
+\end{equation}
+The equation of motion is
+\begin{equation}
+  \Box\phi = 0 .
+\end{equation}
+There is no mass scale. Already we expect scale invariance.
+
+%=============================================================
+\section{G.3 Scaling Dimension of the Scalar}
+
+Under a dilatation $x^\mu \to \lambda x^\mu$, let
+$\phi(x) \to \lambda^{-\Delta_\phi}\phi(\lambda^{-1}x)$, i.e.\
+$\phi'(x') = \lambda^{-\Delta_\phi}\phi(x)$. The action transforms as
+\begin{equation}
+  S \;\longrightarrow\; \lambda^{d - 2 - 2\Delta_\phi}\, S .
+\end{equation}
+Invariance requires $d - 2 - 2\Delta_\phi = 0$. Therefore
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2} .
+\end{equation}
+
+%=============================================================
+\section{G.4 Scalar Two-Point Function}
+
+From Appendix~B,
+\begin{equation}
+  \langle \phi(x) \phi(0) \rangle
+  = \frac{\Gamma\!\left(\frac{d}{2}-1\right)}
+    {4\pi^{d/2}\, |x|^{d-2}} .
+\end{equation}
+Using $\Delta_\phi = (d-2)/2$, this becomes
+\begin{equation}
+  \langle \phi(x) \phi(0) \rangle
+  = \frac{\Gamma\!\left(\frac{d}{2}-1\right)}
+    {4\pi^{d/2}}\, \frac{1}{|x|^{2\Delta_\phi}} .
+\end{equation}
+This is exactly the form later required by conformal symmetry.
+
+%=============================================================
+\section{G.5 Why the Scalar is Conformal}
+
+The canonical stress tensor is
+\begin{equation}
+  T_{\mu\nu} = \partial_\mu\phi\, \partial_\nu\phi
+    - \frac{1}{2}\eta_{\mu\nu}\, (\partial_\rho\phi)(\partial^\rho\phi) .
+\end{equation}
+Taking the trace,
+\begin{equation}
+  T^\mu{}_\mu = \frac{2-d}{2}\, (\partial_\rho\phi)(\partial^\rho\phi) ,
+\end{equation}
+which does not vanish. At first sight conformal symmetry seems to
+fail.
+
+%=============================================================
+\section{G.6 Improvement of the Stress Tensor}
+
+Add the improvement term
+\begin{equation}
+  \Theta_{\mu\nu} = T_{\mu\nu}
+    + \xi\, \bigl(\eta_{\mu\nu}\Box - \partial_\mu\partial_\nu\bigr)
+      \phi^2 ,
+\end{equation}
+where $\xi$ is a constant to be determined. Choosing
+\begin{equation}
+  \xi = \frac{d-2}{4(d-1)} ,
+\end{equation}
+one obtains, after using the equation of motion $\Box\phi = 0$,
+\begin{equation}
+  \Theta^\mu{}_\mu = 0 .
+\end{equation}
+Thus the improved stress tensor is traceless on shell, and the theory
+is conformal.
+
+%=============================================================
+\section{G.7 Improved Stress Tensor and Curved Space}
+
+The improvement coefficient appears naturally through coupling to
+curved space,
+\begin{equation}
+  S = \int d^d x\, \sqrt{g}\,
+    \left[
+      \frac{1}{2} g^{\mu\nu}\partial_\mu\phi\, \partial_\nu\phi
+      + \frac{1}{2}\, \xi\, R\, \phi^2
+    \right],
+\end{equation}
+with the special value $\xi = (d-2)/(4(d-1))$ being exactly the
+conformal coupling. This fact becomes extremely important when studying
+conformal anomalies.
+
+%=============================================================
+\section{G.8 Composite Operators}
+
+Free scalar CFTs possess infinitely many local operators. Examples are
+\begin{equation}
+  :\!\phi^2(x)\!:, \qquad
+  :\!\phi^4(x)\!:, \qquad
+  :\!(\partial_\mu\phi)(\partial^\mu\phi)(x)\!:, \qquad
+  :\!\phi\, \partial_\mu\partial_\nu\phi(x)\!:, \qquad
+  T_{\mu\nu}(x) .
+\end{equation}
+Each has a definite scaling dimension.
+
+%=============================================================
+\section{G.9 Example: $\langle :\!\phi^2(x)\!:\, :\!\phi^2(0)\!: \rangle$}
+
+Using Wick's theorem,
+\begin{equation}
+  \langle :\!\phi^2(x)\!:\, :\!\phi^2(0)\!: \rangle
+  = 2\, G(x, 0)^2 ,
+\end{equation}
+where $G$ is the free propagator. Thus
+\begin{equation}
+  \langle :\!\phi^2(x)\!:\, :\!\phi^2(0)\!: \rangle
+  \propto \frac{1}{|x|^{2(d-2)}} .
+\end{equation}
+Therefore
+\begin{equation}
+  \Delta_{\phi^2} = d - 2 = 2\Delta_\phi .
+\end{equation}
+
+%=============================================================
+\section{G.10 Conserved Currents}
+
+Suppose there are $N$ free scalars,
+\begin{equation}
+  S = \int d^d x\, \frac{1}{2}
+    \sum_{i=1}^N (\partial_\mu\phi_i)(\partial^\mu\phi_i) .
+\end{equation}
+The theory has $O(N)$ symmetry. The current is
+\begin{equation}
+  j^a_\mu = \phi_i\, (T^a)_{ij}\, \partial_\mu\phi_j ,
+\end{equation}
+where $T^a$ are the antisymmetric generators of $O(N)$. One verifies
+\begin{equation}
+  \partial^\mu j^a_\mu = 0
+\end{equation}
+using the equations of motion.
+
+\subsection{Dimension of the Current}
+
+Each scalar contributes $\Delta_\phi = (d-2)/2$ and the derivative
+contributes one unit. Thus
+\begin{equation}
+  \Delta_j = 2\cdot\frac{d-2}{2} + 1 = d - 1 .
+\end{equation}
+This is the characteristic dimension of conserved currents.
+
+%=============================================================
+\section{G.11 The Stress Tensor}
+
+Similarly, the stress tensor $T_{\mu\nu}$ is itself an operator. It
+satisfies
+\begin{equation}
+  \partial^\mu T_{\mu\nu} = 0, \qquad T^\mu{}_\mu = 0
+\end{equation}
+(after improvement), and its dimension is
+\begin{equation}
+  \Delta_T = d .
+\end{equation}
+This value follows purely from symmetry and conservation.
+
+%=============================================================
+\section{G.12 Descendants and Null States}
+
+Differentiating operators produces descendants. For example,
+$\partial_\mu\phi$ has dimension
+\begin{equation}
+  \Delta_{\partial\phi} = \Delta_\phi + 1 .
+\end{equation}
+Because the equation of motion gives $\Box\phi = 0$, some descendants
+vanish. Such states are called null states. Free theories contain many
+null states.
+
+%=============================================================
+\section{G.13 Free Fermion Theory}
+
+Consider the action
+\begin{equation}
+  S = \int d^d x\, \bar{\psi}\, i\slashed{\partial}\, \psi .
+\end{equation}
+The equation of motion is
+\begin{equation}
+  i\slashed{\partial}\, \psi = 0 .
+\end{equation}
+
+%=============================================================
+\section{G.14 Scaling Dimension of Fermions}
+
+Under a dilatation the action scales as
+\begin{equation}
+  S \;\longrightarrow\; \lambda^{d - 1 - 2\Delta_\psi}\, S .
+\end{equation}
+Invariance requires $d - 1 - 2\Delta_\psi = 0$. Hence
+\begin{equation}
+  \Delta_\psi = \frac{d-1}{2} .
+\end{equation}
+
+%=============================================================
+\section{G.15 Fermion Two-Point Function}
+
+The propagator is
+\begin{equation}
+  \langle \psi(x)\, \bar{\psi}(0) \rangle
+  = \frac{\Gamma\!\left(\frac{d}{2}\right)}{2\pi^{d/2}}\,
+    \frac{\slashed{x}}{(x^2)^{d/2}} ,
+  % TODO: verify formula against source image — normalisation of the
+  % massless fermion propagator in position space.
+\end{equation}
+with $\slashed{x} = \gamma^\mu x_\mu$. Scaling agrees precisely with
+$\Delta_\psi = (d-1)/2$: the propagator falls off as $|x|^{-2\Delta_\psi}$.
+
+%=============================================================
+\section{G.16 Fermionic Conformal Symmetry}
+
+For massless fermions, the canonical stress tensor is already
+traceless on shell,
+\begin{equation}
+  T^\mu{}_\mu = 0 .
+\end{equation}
+No improvement is required. Thus free massless fermions are conformal
+in any spacetime dimension.
+
+%=============================================================
+\section{G.17 Maxwell Theory}
+
+Consider the action
+\begin{equation}
+  S = -\frac{1}{4} \int d^d x\, F_{\mu\nu} F^{\mu\nu} ,
+\end{equation}
+with field strength
+\begin{equation}
+  F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu .
+\end{equation}
+
+%=============================================================
+\section{G.18 Scaling Dimension of $A_\mu$}
+
+The action implies the scaling
+\begin{equation}
+  S \;\longrightarrow\; \lambda^{d - 2 - 2\Delta_A}\, S ,
+\end{equation}
+since $F_{\mu\nu}$ contains one derivative. Consequently
+\begin{equation}
+  \Delta_A = \frac{d-2}{2} .
+\end{equation}
+
+%=============================================================
+\section{G.19 Scale Invariance of Maxwell Theory}
+
+No dimensionful parameter appears. Therefore Maxwell theory is scale
+invariant for every dimension $d$.
+
+%=============================================================
+\section{G.20 Conformal Invariance of Maxwell Theory}
+
+The trace of the Maxwell stress tensor is
+\begin{equation}
+  T^\mu{}_\mu = \frac{d-4}{4}\, F_{\mu\nu} F^{\mu\nu} .
+  % TODO: verify formula against source image — coefficient of the
+  % trace of the Maxwell stress tensor.
+\end{equation}
+Hence $T^\mu{}_\mu = 0$ only when $d = 4$. Therefore Maxwell theory
+is conformal only in four dimensions. This provides the first important
+example of a theory that is scale invariant but not conformal.
+
+%=============================================================
+\section{G.21 Why Four Dimensions Are Special}
+
+In four dimensions, $A_\mu$ transforms as a conformal primary, the
+stress tensor is traceless, special conformal currents exist, and the
+complete conformal group is realized. Thus ordinary electromagnetism in
+four dimensions is a genuine CFT.
+
+%=============================================================
+\section{G.22 Free Higher-Spin Fields}
+
+Free higher-spin gauge fields often exhibit scale invariance.
+Examples are linearized gravity and higher-spin Fronsdal fields.
+However, the realization of full conformal symmetry is subtler and
+often dimension-dependent. This foreshadows modern higher-spin
+holography.
+
+%=============================================================
+\section{G.23 OPE Example in a Free Scalar Theory}
+
+Using Wick's theorem,
+\begin{equation}
+  \phi(x)\phi(0) = G(x, 0) + :\!\phi(x)\phi(0)\!: \, .
+\end{equation}
+As $x \to 0$, Taylor expanding the normal-ordered product gives
+\begin{equation}
+  :\!\phi(x)\phi(0)\!: \; = \; :\!\phi^2(0)\!:
+    + x^\mu :\!\phi\, \partial_\mu\phi(0)\!: + \cdots ,
+\end{equation}
+hence
+\begin{equation}
+  \phi(x)\phi(0) \sim G(x, 0) + :\!\phi^2(0)\!: + \cdots .
+\end{equation}
+This is our first explicit OPE.
+
+%=============================================================
+\section{G.24 Free Theories as Bootstrap Solutions}
+
+The free scalar four-point function is
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle
+  = G_{12} G_{34} + G_{13} G_{24} + G_{14} G_{23} .
+\end{equation}
+It satisfies crossing symmetry exactly. Therefore free field theories
+furnish exact solutions to the conformal bootstrap equations.
+
+%=============================================================
+\section{G.25 Summary Table}
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Theory} & \textbf{Scale Invariant} & \textbf{Conformal} \\
+\midrule
+Massless scalar & Yes & Yes \\
+Massless fermion & Yes & Yes \\
+Maxwell, $d = 4$ & Yes & Yes \\
+Maxwell, $d \neq 4$ & Yes & No \\
+Massive scalar & No & No \\
+Massive fermion & No & No \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=============================================================
+\section{G.26 Summary}
+
+Free massless field theories provide the simplest and most important
+examples of conformal behaviour. Key results are the scaling
+dimensions
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2}, \qquad
+  \Delta_\psi = \frac{d-1}{2}, \qquad
+  \Delta_A = \frac{d-2}{2},
+\end{equation}
+the conserved-current dimension $\Delta_j = d - 1$, and the
+stress-tensor dimension $\Delta_T = d$. The free scalar and free
+fermion theories are genuine conformal field theories. The Maxwell
+theory demonstrates that scale invariance does not imply conformal
+invariance.
+
+Most importantly, free theories already contain all of the structural
+ingredients of modern CFT: primaries, descendants, conserved currents,
+traceless stress tensors, OPEs, conformal multiplets, and
+crossing-symmetric correlators. For this reason they should be viewed
+not merely as simple examples, but as the prototype conformal field
+theories upon which the entire subject is built.
+
+The next appendix, Appendix~H (Introduction to Operator Product
+Expansions), develops one of the deepest ideas in quantum field theory:
+the statement that local operator products admit an exact
+short-distance expansion that effectively replaces the Lagrangian as
+the fundamental data of a conformal field theory.
+
+\end{document}

@@ -1,0 +1,351 @@
+%=============================================================
+%  MODULE 1 DEEP DIVES: Advanced Appendices beyond Module 1
+%  M1-X1 Improved Stress Tensors
+%  M1-X2 Scale vs Conformal Invariance
+%  M1-X3 Noether Currents for the Full Conformal Group
+%  M1-X4 Conformal Algebra as so(d+1,1)
+%  M1-X5 Unitarity and Positivity
+%  Source: Gmail, "Advanced deep dive topics Module 1 to 3
+%  and module 4 preparation", 9 Dec 2026, Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 1 Deep Dives --- Advanced Appendices beyond Modules 1--3}}
+\renewcommand{\cftModule}{Deep Dives, Module 1}
+
+\begin{document}
+
+\title{Module 1 Deep Dives\\ \large Advanced Appendices beyond Modules 1--3}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={About these deep dives}]
+These notes are advanced appendices to Modules 1--3 of the graduate
+Conformal Field Theory course. They collect a second layer of material
+that is normally omitted even in graduate CFT courses, and they are
+aimed at a full PhD-level curriculum progressing toward the conformal
+bootstrap, AdS/CFT, celestial CFT, modular forms, and modern research
+topics. Each topic arises naturally from the symmetry foundations of
+Module 1. The reader is assumed to be comfortable with the Poincar\'e
+algebra, Noether's theorem, and the conformal generators
+\[
+  P_\mu = i\partial_\mu, \qquad
+  M_{\mu\nu} = i\bigl(x_\mu\partial_\nu - x_\nu\partial_\mu\bigr), \qquad
+  D = -i\,x\cdot\partial, \qquad
+  K_\mu = i\bigl(2x_\mu\, x\cdot\partial - x^2\partial_\mu\bigr),
+\]
+with $\eta = \mathrm{diag}(-,+,+,+)$.
+\end{tcolorbox}
+\end{center}
+
+%=============================================================
+\section{M1-X1: Improved Stress Tensors}
+
+\subsection{The canonical stress tensor}
+
+Noether's theorem applied to spacetime translations gives the
+canonical energy-momentum tensor (Appendix A, Problem 4)
+\begin{equation}
+  T^\mu{}_{\nu} =
+  \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\,\partial_\nu\phi
+  - \delta^\mu{}_{\nu}\,\mathcal{L},
+  \qquad \partial_\mu T^\mu{}_{\nu} = 0.
+\end{equation}
+This tensor is conserved, but it is in general neither symmetric nor
+traceless. Both properties matter: symmetry is needed to couple the
+theory to gravity, and tracelessness is the hallmark of conformal
+invariance.
+
+\subsection{The Belinfante--Rosenfeld procedure}
+
+The canonical tensor can be improved by adding a total divergence
+that does not change the conserved charges. If $S^{\lambda\mu\nu}$
+is antisymmetric in its first two indices,
+$S^{\lambda\mu\nu} = -S^{\mu\lambda\nu}$, then
+\begin{equation}
+  \Theta^{\mu\nu} = T^{\mu\nu} + \partial_\lambda S^{\lambda\mu\nu}
+\end{equation}
+is still conserved, $\partial_\mu\Theta^{\mu\nu} = 0$, and generates
+the same total momentum and angular momentum. The
+Belinfante--Rosenfeld construction chooses $S^{\lambda\mu\nu}$ from
+the spin current of the fields so that $\Theta^{\mu\nu}$ is
+symmetric:
+\begin{equation}
+  \Theta^{\mu\nu} = \Theta^{\nu\mu}.
+\end{equation}
+The symmetric tensor $\Theta^{\mu\nu}$ is the one that couples to
+the metric in curved spacetime, $\delta S = \tfrac{1}{2}\int d^dx\,
+\sqrt{-g}\,\Theta^{\mu\nu}\,\delta g_{\mu\nu}$.
+
+\subsection{Improvement transformations and tracelessness}
+
+Even after symmetrization, the trace is generally non-zero. A further
+improvement is available: for a scalar field one may add
+\begin{equation}
+  \Theta^{\mu\nu} \to \Theta^{\mu\nu}
+  + \xi\,\bigl(\eta^{\mu\nu}\Box - \partial^\mu\partial^\nu\bigr)\phi^2,
+\end{equation}
+which preserves conservation and symmetry while shifting the trace.
+For the free massless scalar in $d$ dimensions the choice
+$\xi = \frac{d-2}{4(d-1)}$ makes the improved tensor traceless
+on-shell. This is the \emph{conformal coupling}: the same value of
+$\xi$ appears in the curved-spacetime action
+$\tfrac{1}{2}\int d^dx\,\sqrt{-g}\,\bigl(g^{\mu\nu}\partial_\mu\phi\,
+\partial_\nu\phi - \xi R\,\phi^2\bigr)$.
+
+\subsection{Key result: the criterion for conformal symmetry}
+
+The key result of this deep dive is the criterion for conformal
+symmetry:
+\begin{equation}
+  \Theta^\mu{}_{\mu} = 0
+  % TODO: verify formula against source image — the source states the
+  % key result as an equation image; vanishing trace of the improved
+  % stress tensor is the standard criterion for conformal symmetry.
+\end{equation}
+as the criterion for conformal symmetry. A theory is conformally
+invariant (at the classical level) if and only if its stress tensor
+can be improved to a symmetric, conserved, traceless tensor. The
+trace $\Theta^\mu{}_{\mu}$ measures the failure of scale invariance:
+under a dilatation the action changes by
+$\delta_D S = \int d^dx\,\Theta^\mu{}_{\mu}$, so a non-vanishing
+trace is the classical obstruction to conformal symmetry, and its
+quantum version is the trace anomaly studied in M3-X2.
+
+\begin{remark}
+In curved spacetime the same statement becomes the statement that
+the theory is Weyl invariant: the action is unchanged under
+$g_{\mu\nu} \to e^{2\sigma(x)} g_{\mu\nu}$ if and only if the
+improved stress tensor is traceless.
+\end{remark}
+
+%=============================================================
+\section{M1-X2: Scale vs Conformal Invariance}
+
+\subsection{Virial currents}
+
+Scale invariance is weaker than conformal invariance. Under a
+dilatation $x^\mu \to \lambda x^\mu$, the Noether current is
+$j_D^\mu = x^\nu T^\mu{}_{\nu} + V^\mu$, where $V^\mu$ is the
+\emph{virial current}, built from the fields and their derivatives.
+Conservation of $j_D^\mu$ requires
+\begin{equation}
+  T^\mu{}_{\mu} = \partial_\mu V^\mu.
+  % TODO: verify formula against source image — the source states a
+  % key equation as an image; the trace equals the divergence of the
+  % virial current is the standard scale-invariance condition.
+\end{equation}
+Thus scale invariance holds if the trace of the stress tensor is a
+total divergence. Conformal invariance requires more: the virial
+current itself must be a total divergence,
+$V^\mu = \partial_\nu L^{\nu\mu}$ with $L^{\nu\mu} =
+-L^{\mu\nu}$, so that the trace can be improved away entirely and
+$\Theta^\mu{}_{\mu} = 0$.
+
+\subsection{Scale and conformal Ward identities}
+
+The dilatation Ward identity for an $n$-point function reads
+\begin{equation}
+  \sum_{i=1}^n \bigl(x_i\cdot\partial_i + \Delta_i\bigr)
+  \langle \phi_1(x_1)\cdots\phi_n(x_n)\rangle = 0,
+\end{equation}
+while special conformal transformations impose the stronger identity
+\begin{equation}
+  \sum_{i=1}^n \Bigl[
+    2x_i^\mu\,(x_i\cdot\partial_i + \Delta_i)
+    - x_i^2\,\partial_i^\mu
+    + 2i\,x_{i\nu}\,\Sigma_i^{\mu\nu}
+  \Bigr]
+  \langle \phi_1(x_1)\cdots\phi_n(x_n)\rangle = 0,
+\end{equation}
+where $\Sigma_i^{\mu\nu}$ is the spin matrix of the $i$-th operator.
+The two-point function is fixed by scale invariance up to a constant,
+but only the conformal Ward identity fixes the three-point function
+up to a single overall coefficient.
+
+\subsection{The Zamolodchikov--Polchinski theorem}
+
+In two dimensions, Zamolodchikov proved that a unitary, scale-invariant
+theory with a discrete spectrum is necessarily conformally invariant.
+Polchinski extended the argument to four dimensions under the
+assumption that the virial current is a well-defined local operator:
+if $V^\mu$ cannot be improved away, the theory cannot be unitary.
+The theorem states, roughly, that in $d = 2$ and (under mild
+assumptions) in $d = 4$, unitarity plus scale invariance implies
+conformal invariance.
+
+\subsection{Known counterexamples}
+
+The theorem has loopholes, and the counterexamples are instructive:
+\begin{itemize}
+  \item \textbf{Riva--Cardy elasticity:} a scale-invariant but
+    non-conformal theory of elasticity in two dimensions, where the
+    virial current is not improvable.
+  \item \textbf{Maxwell theory in $d \neq 4$:} free Maxwell theory is
+    scale invariant in any dimension but conformally invariant only
+    in $d = 4$, where the stress tensor can be made traceless.
+  \item Non-unitary theories evade the theorem entirely, since the
+    positivity arguments behind it fail.
+\end{itemize}
+These examples show why the distinction between scale and conformal
+invariance is not pedantry: it is the boundary between theories the
+bootstrap can constrain and theories it cannot.
+
+%=============================================================
+\section{M1-X3: Noether Currents for the Full Conformal Group}
+
+This section gives the detailed derivation of the Noether currents
+for the full conformal group. It became essentially Appendix B of
+Module 1, and the derivation is summarized here for completeness.
+
+\subsection{The currents}
+
+For a conformal Killing vector $\xi^\mu$, the Noether current is
+built from the symmetric, conserved stress tensor:
+\begin{equation}
+  j^\mu[\xi] = \Theta^{\mu\nu}\,\xi_\nu,
+  \qquad \partial_\mu j^\mu[\xi] = 0.
+  % TODO: verify formula against source image — the source states the
+  % conformal Noether currents as an equation image; the current
+  % j^mu = Theta^{mu nu} xi_nu is the standard form for a conformal
+  % Killing vector xi.
+\end{equation}
+Conservation follows from $\partial_\mu\Theta^{\mu\nu} = 0$,
+$\Theta^{\mu\nu} = \Theta^{\nu\mu}$, $\Theta^\mu{}_{\mu} = 0$, and
+the conformal Killing equation
+$\partial_\mu\xi_\nu + \partial_\nu\xi_\mu =
+\frac{2}{d}\,\eta_{\mu\nu}\,\partial\cdot\xi$.
+
+\subsection{The four currents and their charges}
+
+The conformal Killing vectors are the translations, rotations,
+dilatations, and special conformal transformations, giving four
+currents:
+\begin{align}
+  j_P^{\mu\nu} &= \Theta^{\mu\nu},
+  & Q_P^\nu &= P^\nu, \\
+  j_M^{\mu\nu\rho} &= x^\nu\Theta^{\mu\rho} - x^\rho\Theta^{\mu\nu},
+  & Q_M^{\nu\rho} &= M^{\nu\rho}, \\
+  j_D^\mu &= x_\nu\Theta^{\mu\nu},
+  & Q_D &= D, \\
+  j_K^{\mu\nu} &= \bigl(2x^\nu x_\rho - x^2\delta^\nu{}_\rho\bigr)
+    \Theta^{\mu\rho},
+  & Q_K^\nu &= K^\nu.
+\end{align}
+The corresponding charges
+$Q[\xi] = \int d^{d-1}x\, j^0[\xi]$ generate the conformal algebra
+on the Hilbert space, $[Q[\xi_1], Q[\xi_2]] = iQ[[\xi_1,\xi_2]]$,
+and close on the algebra derived in M1-X4.
+
+%=============================================================
+\section{M1-X4: Conformal Algebra as $\sod$}
+
+The conformal algebra in $d$ Euclidean dimensions is isomorphic to
+the Lie algebra of $SO(d+1,1)$:
+\begin{equation}
+  \mathfrak{so}(d+1,1).
+  % TODO: verify formula against source image — the section title in
+  % the source carries this as an equation image; so(d+1,1) is the
+  % Euclidean conformal algebra (so(d,2) in Lorentzian signature).
+\end{equation}
+In Lorentzian signature the corresponding statement is
+$\mathfrak{so}(d,2)$.
+
+\subsection{Full derivation of the algebra}
+
+With the differential realization
+$P_\mu = i\partial_\mu$,
+$M_{\mu\nu} = i(x_\mu\partial_\nu - x_\nu\partial_\mu)$,
+$D = -i\,x\cdot\partial$ and
+$K_\mu = i(2x_\mu\,x\cdot\partial - x^2\partial_\mu)$,
+direct computation gives the full conformal algebra:
+\begin{align}
+  [D, P_\mu] &= iP_\mu,
+  & [D, K_\mu] &= -iK_\mu, \\
+  [K_\mu, P_\nu] &= 2i\bigl(\eta_{\mu\nu}D - M_{\mu\nu}\bigr), \\
+  [M_{\mu\nu}, P_\rho] &= i\bigl(\eta_{\nu\rho}P_\mu
+    - \eta_{\mu\rho}P_\nu\bigr), \\
+  [M_{\mu\nu}, K_\rho] &= i\bigl(\eta_{\nu\rho}K_\mu
+    - \eta_{\mu\rho}K_\nu\bigr), \\
+  [M_{\mu\nu}, M_{\rho\sigma}] &= i\bigl(
+    \eta_{\nu\rho}M_{\mu\sigma} - \eta_{\mu\rho}M_{\nu\sigma}
+    - \eta_{\nu\sigma}M_{\mu\rho} + \eta_{\mu\sigma}M_{\nu\rho}
+  \bigr), \\
+  [P_\mu, P_\nu] &= 0,
+  & [K_\mu, K_\nu] &= 0,
+  & [D, M_{\mu\nu}] &= 0.
+  % TODO: verify formula against source image — the source states the
+  % full algebra as an equation image; the commutators above are the
+  % standard conformal algebra in the conventions
+  % P_mu = i partial_mu, D = -i x . partial,
+  % K_mu = i(2 x_mu x . partial - x^2 partial_mu).
+\end{align}
+The counting works out: $P_\mu$ and $K_\mu$ contribute $2d$
+generators, $M_{\mu\nu}$ contributes $d(d-1)/2$, and $D$ contributes
+$1$, for a total of $(d+1)(d+2)/2$ --- exactly the dimension of
+$\mathfrak{so}(d+1,1)$.
+
+\subsection{Embedding-space interpretation}
+
+The isomorphism is no accident. The conformal group acts linearly as
+the Lorentz group $SO(d+1,1)$ on the embedding space
+$\mathbb{R}^{d+1,1}$, and the $d$-dimensional conformal manifold is
+the projective null cone $X^2 = 0$, $X \sim \lambda X$. In this
+picture $P_\mu$ and $K_\mu$ are null rotations (translations and
+special conformal transformations are conjugate under inversion),
+$D$ is a boost in the embedding space, and $M_{\mu\nu}$ are the
+ordinary Lorentz transformations. This is the starting point of the
+embedding-space formalism developed in M2-X4.
+
+%=============================================================
+\section{M1-X5: Unitarity and Positivity}
+
+\subsection{Positive norm states}
+
+In a unitary quantum field theory, every state has non-negative norm,
+$\lVert \psi\rVert^2 \geq 0$, and the only zero-norm state is the
+vacuum. Applied to states created by local operators,
+$|\mathcal{O}\rangle = \mathcal{O}(0)|0\rangle$, this gives
+positivity constraints on two-point functions:
+\begin{equation}
+  \langle \mathcal{O}^\dagger(x)\,\mathcal{O}(0)\rangle \geq 0
+\end{equation}
+in the Euclidean sense, and forces the coefficients of two-point
+functions of spinning operators to have definite signs.
+
+\subsection{Reflection positivity}
+
+In Euclidean signature, unitarity is encoded in \emph{reflection
+positivity} (Osterwalder--Schrader positivity): for any functional
+$F$ of fields supported at positive Euclidean time,
+\begin{equation}
+  \langle \Theta(F)\, F \rangle \geq 0,
+\end{equation}
+where $\Theta$ is Euclidean time reflection combined with complex
+conjugation. Reflection positivity is the Euclidean axiom that
+guarantees a Hilbert space with positive norm after Wick rotation,
+and it is the input that makes the conformal bootstrap a rigorous
+enterprise rather than a formal one.
+
+\subsection{Unitarity bounds}
+
+Positivity of norms of descendant states gives lower bounds on
+scaling dimensions, derived in detail in M4-X4. The simplest is the
+scalar bound $\Delta \geq (d-2)/2$, saturated by a free scalar.
+These bounds are what exclude would-be scale-invariant theories
+from the space of consistent unitary CFTs.
+
+\subsection{Why some scale-invariant theories are excluded}
+
+A scale-invariant theory that is not conformal, or that violates
+unitarity bounds, cannot arise as the fixed point of a unitary RG
+flow. This is why the bootstrap programme can carve out the space
+of allowed CFTs: unitarity plus crossing symmetry is enough to
+exclude vast regions of theory space. The positivity conditions
+developed here become the semidefinite-programming constraints of
+the numerical bootstrap in Module 5 and beyond.
+
+\end{document}

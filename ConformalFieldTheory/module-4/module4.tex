@@ -1,0 +1,875 @@
+%=============================================================
+%  MODULE 4: Conformal Algebra and Representation Theory
+%  Graduate Course on Conformal Field Theory (CFT)
+%  Source: Gmail, "module 4 lecture notes", 11 Dec 2026,
+%  Diego Bragato
+%  Note: formulae in the source mail are inline images; each
+%  reconstructed formula that cannot be verified from the
+%  surrounding text carries a TODO comment, as in Module 3.
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 4 --- Conformal Algebra and Representation Theory}}
+\renewcommand{\cftModule}{Module 4}
+
+\begin{document}
+
+\title{Module 4: Conformal Algebra and Representation Theory\\
+\large Graduate Course on Conformal Field Theory (CFT)}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={Prerequisites}]
+Modules 1--3: spacetime symmetries, conformal geometry, path
+integrals, correlation functions, Ward identities, and the conformal
+algebra. This module works mostly in Euclidean signature, in radial
+quantization (Lecture 2): there the dilatation generator $D$ is taken
+Hermitian with eigenvalue the scaling dimension $\Delta$, so the
+Euclidean commutators $[D,P_\mu]=P_\mu$, $[D,K_\mu]=-K_\mu$ and
+$[K_\mu,P_\nu]=2(\delta_{\mu\nu}D-M_{\mu\nu})$ are used, rather than
+the Lorentzian house conventions $\eta=\mathrm{diag}(-,+,+,+)$,
+$P_\mu=i\partial_\mu$, $D=-ix\cdot\partial$,
+$K_\mu=i(2x_\mu x\cdot\partial-x^2\partial_\mu)$ with
+$[D,P_\mu]=iP_\mu$, $[D,K_\mu]=-iK_\mu$,
+$[K_\mu,P_\nu]=2i(\eta_{\mu\nu}D-M_{\mu\nu})$.
+% TODO: verify formula against source image — whether the source
+% states the Euclidean (no-$i$) radial-quantization commutators
+% explicitly, and how it relates them to the Lorentzian conventions.
+\end{tcolorbox}
+\end{center}
+
+\section{Position Within the Course}
+
+Modules 1--3 established:
+\begin{itemize}
+  \item Spacetime symmetries
+  \item Conformal geometry
+  \item Path integrals
+  \item Correlation functions
+  \item Ward identities
+  \item The conformal algebra
+\end{itemize}
+We now arrive at the conceptual heart of modern conformal field theory.
+
+A profound shift occurs:
+
+\paragraph{Previous View}
+A CFT is a quantum field theory possessing conformal symmetry.
+
+\paragraph{Modern View}
+A CFT is a unitary representation of the conformal algebra together
+with a consistent operator product expansion.
+
+From this point onward, CFT becomes largely a problem in
+representation theory.
+
+%=============================================================
+\section{Learning Objectives}
+
+After completing this module, students should be able to:
+\begin{enumerate}
+  \item Construct representations of the conformal algebra.
+  \item Understand primary and descendant operators.
+  \item Derive radial quantization.
+  \item Establish the state-operator correspondence.
+  \item Construct conformal multiplets.
+  \item Derive unitarity bounds.
+  \item Compute quadratic Casimir eigenvalues.
+  \item Understand null states and shortening.
+  \item Understand the foundation of conformal blocks.
+  \item Prepare for the bootstrap program.
+\end{enumerate}
+
+%=============================================================
+\section{Structure of Module 4}
+
+\begin{enumerate}
+  \item From Fields to Representations
+  \item Radial Quantization
+  \item State-Operator Correspondence
+  \item Primary Operators
+  \item Descendant Operators
+  \item Conformal Multiplets
+  \item Highest-Weight Representations
+  \item The Hermiticity Structure of the Conformal Algebra
+  \item The Quadratic Casimir
+  \item Unitarity Bounds
+  \item Short Multiplets and Conserved Currents
+  \item Representation-Theoretic View of Correlation Functions
+\end{enumerate}
+
+%=============================================================
+\section{Lecture 1: From Fields to Representations}
+
+\subsection{The Central Insight}
+
+In ordinary QFT we often think about
+\begin{equation}
+  \mathcal{L}(\phi,\partial\phi)
+  \qquad\text{and}\qquad
+  \frac{\delta S}{\delta\phi}=0 ,
+  % TODO: verify formula against source image — the source displays
+  % (presumably) a Lagrangian/action before ``and equations of
+  % motion''; exact form unknown.
+\end{equation}
+and equations of motion.
+
+In CFT we instead organize everything around
+\begin{equation}
+  \text{representations of } \sod
+  \quad\text{(Euclidean)},\qquad \sodL \quad\text{(Lorentzian)},
+  % TODO: verify formula against source image — the source displays
+  % the conformal algebra/group here; which signature and notation
+  % ($\mathfrak{so}(d+1,1)$ vs $\mathfrak{so}(d,2)$) is unverified.
+\end{equation}
+representations.
+
+The key question becomes: How do local operators transform under the
+conformal group?
+
+\subsection{Reminder: Poincar\'e Representations}
+
+In relativistic quantum mechanics, particles are classified by:
+\begin{itemize}
+  \item Mass
+  \item Spin
+\end{itemize}
+More precisely by representations of
+\begin{equation}
+  \text{the Poincar\'e group}\quad
+  ISO(d-1,1)=\mathbb{R}^{d-1,1}\rtimes SO(d-1,1) .
+  % TODO: verify formula against source image — dimension and
+  % notation for the Poincar\'e group in the source.
+\end{equation}
+
+\subsection{Conformal Generalization}
+
+For CFT the symmetry is larger. Representations are classified by
+\begin{equation}
+  (\Delta,\ \text{spin representation of } SO(d)) ,
+  % TODO: verify formula against source image — the classifying
+  % labels as displayed in the source.
+\end{equation}
+where
+\begin{equation}
+  \Delta = \text{scaling dimension}
+  % TODO: verify formula against source image — definition/label
+  % displayed for $\Delta$.
+\end{equation}
+and
+\begin{equation}
+  \ell = \text{spin} .
+  % TODO: verify formula against source image — definition/label
+  % displayed for the spin (possibly a general $SO(d)$ representation
+  % rather than a single spin $\ell$).
+\end{equation}
+These labels replace mass and spin.
+
+\subsection{Example}
+
+Free scalar:
+\begin{equation}
+  \phi(x), \qquad
+  \Delta_\phi=\frac{d-2}{2} ,
+  % TODO: verify formula against source image — free-scalar
+  % dimension as displayed (in $d$ dimensions, presumably).
+\end{equation}
+\begin{equation}
+  \ell=0 .
+  % TODO: verify formula against source image — spin label; the same
+  % image recurs in Lecture 4 for scalar primaries.
+\end{equation}
+Thus the operator belongs to the representation
+\begin{equation}
+  \left(\Delta=\frac{d-2}{2},\ \ell=0\right) .
+  % TODO: verify formula against source image — representation label
+  % as displayed.
+\end{equation}
+
+%=============================================================
+\section{Lecture 2: Radial Quantization}
+
+This is one of the most beautiful constructions in CFT. Everything in
+this lecture is in Euclidean signature.
+
+\subsection{Euclidean Space}
+
+Consider Euclidean coordinates
+\begin{equation}
+  x^\mu,\qquad \mu=1,\dots,d,\qquad
+  r=|x|=\sqrt{\delta_{\mu\nu}x^\mu x^\nu} .
+  % TODO: verify formula against source image — Euclidean coordinate
+  % and radius definitions as displayed.
+\end{equation}
+Introduce
+\begin{equation}
+  \tau=\log r
+  \qquad\text{(with a reference radius understood, } \tau=\log(r/r_0)\text{)} .
+  % TODO: verify formula against source image — whether a reference
+  % scale $r_0$ appears in the definition of $\tau$.
+\end{equation}
+Instead of ordinary time, define
+\begin{equation}
+  \text{radial time } \tau,\qquad
+  \text{``space'' } = S^{d-1} \text{ at fixed } r .
+  % TODO: verify formula against source image — radial-time
+  % definition as displayed.
+\end{equation}
+Thus
+\begin{equation}
+  \mathbb{R}^d\setminus\{0\}\;\cong\;\mathbb{R}_\tau\times S^{d-1} ,
+  % TODO: verify formula against source image — the cylinder
+  % identification as displayed.
+\end{equation}
+the cylinder picture of radial quantization.
+
+\subsection{Metric Transformation}
+
+Euclidean metric:
+\begin{equation}
+  ds^2=\delta_{\mu\nu}\,dx^\mu dx^\nu
+  =dr^2+r^2\,d\Omega_{d-1}^2 ,
+  % TODO: verify formula against source image — polar form of the
+  % Euclidean metric and notation for the sphere metric.
+\end{equation}
+where $d\Omega_{d-1}^2$ is the metric on the unit $S^{d-1}$.
+Substituting
+\begin{equation}
+  r=e^{\tau},\qquad dr=e^{\tau}d\tau ,
+  % TODO: verify formula against source image — substitution as
+  % displayed.
+\end{equation}
+gives
+\begin{equation}
+  ds^2=e^{2\tau}\bigl(d\tau^2+d\Omega_{d-1}^2\bigr) .
+  % TODO: verify formula against source image — transformed metric
+  % as displayed.
+\end{equation}
+Up to a Weyl transformation:
+\begin{equation}
+  ds^2\;\sim\;d\tau^2+d\Omega_{d-1}^2 ,
+  % TODO: verify formula against source image — Weyl-rescaled
+  % cylinder metric as displayed.
+\end{equation}
+the metric on the cylinder $\mathbb{R}\times S^{d-1}$.
+
+\subsection{Dilatations Become Time Evolution}
+
+Since
+\begin{equation}
+  r\longrightarrow \lambda r
+  \qquad\Longleftrightarrow\qquad
+  \tau\longrightarrow\tau+\log\lambda ,
+  % TODO: verify formula against source image — dilatation action on
+  % $r$ and $\tau$ as displayed.
+\end{equation}
+we have that a dilatation is a translation in $\tau$, equivalent to
+\begin{equation}
+  e^{-\tau D}\ \text{propagates states in radial time } \tau ,
+  % TODO: verify formula against source image — radial evolution
+  % operator as displayed (sign/$i$ conventions).
+\end{equation}
+Therefore:
+\begin{equation}
+  D\ \text{is the Hamiltonian of radial quantization,}\qquad
+  D\ket{\mathcal{O}}=\Delta\,\ket{\mathcal{O}} ,
+  % TODO: verify formula against source image — statement that $D$
+  % is the radial Hamiltonian, as displayed.
+\end{equation}
+in radial quantization.
+
+This is one of the deepest observations in CFT.
+
+%=============================================================
+\section{Lecture 3: State-Operator Correspondence}
+
+\subsection{Operator Insertion at the Origin}
+
+Insert
+\begin{equation}
+  \mathcal{O}(0)
+  % TODO: verify formula against source image — operator insertion
+  % as displayed.
+\end{equation}
+Surround the origin by a sphere. Path integration inside the sphere
+produces a state on the sphere. Therefore:
+\begin{equation}
+  \mathcal{O}(0)\;\longleftrightarrow\;\ket{\mathcal{O}} ,
+  % TODO: verify formula against source image — state-operator map
+  % as displayed (sphere radius/normalisation conventions).
+\end{equation}
+a state in the Hilbert space on $S^{d-1}$.
+
+\subsection{Every Operator Creates a State}
+
+Examples:
+\begin{equation}
+  \phi(0)\longleftrightarrow\ket{\phi} ,
+  % TODO: verify formula against source image — first example;
+  % identity of the operator unverified.
+\end{equation}
+\begin{equation}
+  T_{\mu\nu}(0)\longleftrightarrow\ket{T_{\mu\nu}} .
+  % TODO: verify formula against source image — second example;
+  % identity of the operator (stress tensor?) unverified.
+\end{equation}
+
+\subsection{Inverse Statement}
+
+Every state corresponds to an operator insertion. Hence:
+\begin{equation}
+  \{\text{local operators}\}\;\cong\;\{\text{states on }S^{d-1}\} .
+  % TODO: verify formula against source image — bijection as
+  % displayed.
+\end{equation}
+This is unique to CFT.
+
+%=============================================================
+\section{Lecture 4: Primary Operators}
+
+\subsection{Definition}
+
+A primary operator satisfies
+\begin{equation}
+  K_\mu\ket{\Delta,\ell}=0
+  \qquad\text{for all }\mu,
+  % TODO: verify formula against source image — primary condition;
+  % operator vs state notation in the source.
+\end{equation}
+together with
+\begin{equation}
+  D\ket{\Delta,\ell}=\Delta\ket{\Delta,\ell},
+  \qquad
+  M_{\mu\nu}\ket{\Delta,\ell}\ \text{in the spin-}\ell
+  \text{ representation of }SO(d) .
+  % TODO: verify formula against source image — dilatation/rotation
+  % eigenvalue conditions as displayed.
+\end{equation}
+
+\subsection{Analogy with Angular Momentum}
+
+Recall:
+\begin{equation}
+  J_+\ket{j,j}=0 .
+  % TODO: verify formula against source image — angular-momentum
+  % highest-weight condition as displayed.
+\end{equation}
+The highest-weight state is annihilated. Similarly:
+\begin{equation}
+  K_\mu\ket{\mathcal{O}}=0 :
+  % TODO: verify formula against source image — primary condition;
+  % the same image recurs in Lecture 7.
+\end{equation}
+Primaries are highest-weight states of the conformal algebra.
+
+\subsection{Scalar Primaries}
+
+Examples:
+\begin{equation}
+  \phi,\qquad \Delta_\phi=\frac{d-2}{2},
+  % TODO: verify formula against source image — first scalar-primary
+  % example and its dimension.
+\end{equation}
+\begin{equation}
+  \phi^2,\qquad \Delta_{\phi^2}=d-2,
+  % TODO: verify formula against source image — second scalar-primary
+  % example and its dimension.
+\end{equation}
+in free scalar theory. Spin:
+\begin{equation}
+  \ell=0 .
+  % TODO: verify formula against source image — spin label (same
+  % image as Lecture 1).
+\end{equation}
+
+\subsection{Tensor Primaries}
+
+Examples:
+\begin{equation}
+  J_\mu,\qquad \Delta_J=d-1,
+  % TODO: verify formula against source image — first tensor-primary
+  % example (conserved current?) and its dimension.
+\end{equation}
+\begin{equation}
+  T_{\mu\nu},\qquad \Delta_T=d .
+  % TODO: verify formula against source image — second tensor-primary
+  % example (stress tensor?) and its dimension.
+\end{equation}
+These transform under nontrivial rotation representations.
+
+%=============================================================
+\section{Lecture 5: Descendant Operators}
+
+\subsection{Translation Generator}
+
+Recall:
+\begin{equation}
+  [D,P_\mu]=P_\mu
+  \qquad\text{(Euclidean radial quantization)}.
+  % TODO: verify formula against source image — recalled property
+  % of $P_\mu$; the same image recurs in Lectures 6--8, so it may
+  % instead display $P_\mu$ itself. Also verify the no-$i$
+  % convention against the Lorentzian $[D,P_\mu]=iP_\mu$.
+\end{equation}
+Act on a primary:
+\begin{equation}
+  P_\mu\ket{\Delta,\ell} ,
+  % TODO: verify formula against source image — action of $P_\mu$ on
+  % the primary as displayed.
+\end{equation}
+Then
+\begin{equation}
+  P_\mu\ket{\Delta,\ell}
+  % TODO: verify formula against source image — descendant state as
+  % displayed.
+\end{equation}
+has dimension
+\begin{equation}
+  \Delta+1 .
+  % TODO: verify formula against source image — descendant dimension
+  % as displayed.
+\end{equation}
+
+\subsection{First Descendants}
+
+\begin{equation}
+  P_\mu\mathcal{O}(0)
+  \;\longleftrightarrow\;
+  \partial_\mu\mathcal{O}(0) ,
+  % TODO: verify formula against source image — identification of
+  % $P_\mu$ descendants with derivatives as displayed.
+\end{equation}
+Examples:
+\begin{equation}
+  \partial_\mu\phi ,
+  % TODO: verify formula against source image — first descendant
+  % example.
+\end{equation}
+\begin{equation}
+  \partial_\mu\partial_\nu\phi\ \text{(level 2), or }
+  \partial^\mu J_\mu\ \text{(divergence)} .
+  % TODO: verify formula against source image — second descendant
+  % example; identity unverified.
+\end{equation}
+
+\subsection{Higher Descendants}
+
+Level-2:
+\begin{equation}
+  P_\mu P_\nu\ket{\Delta,\ell} ,
+  % TODO: verify formula against source image — level-2 descendants
+  % as displayed.
+\end{equation}
+Level-3:
+\begin{equation}
+  P_\mu P_\nu P_\rho\ket{\Delta,\ell} ,
+  % TODO: verify formula against source image — level-3 descendants
+  % as displayed.
+\end{equation}
+etc.
+
+\subsection{Descendant Tower}
+
+Every primary generates an infinite tower:
+\begin{equation}
+  \ket{\Delta,\ell}
+  % TODO: verify formula against source image — level-0 entry of the
+  % tower (same image recurs in Lecture 6).
+\end{equation}
+\begin{equation}
+  P_\mu\ket{\Delta,\ell}
+  % TODO: verify formula against source image — level-1 entry of the
+  % tower.
+\end{equation}
+\begin{equation}
+  P_\mu P_\nu\ket{\Delta,\ell}
+  % TODO: verify formula against source image — level-2 entry of the
+  % tower.
+\end{equation}
+\begin{equation}
+  P_\mu P_\nu P_\rho\ket{\Delta,\ell}
+  % TODO: verify formula against source image — level-3 entry of the
+  % tower (same image recurs in Lecture 6).
+\end{equation}
+\begin{equation}
+  \vdots
+  % TODO: verify formula against source image — continuation of the
+  % tower (same image recurs in Lecture 6).
+\end{equation}
+This is called a conformal multiplet.
+
+%=============================================================
+\section{Lecture 6: Conformal Multiplets}
+
+\subsection{Definition}
+
+A conformal multiplet consists of:
+\begin{itemize}
+  \item one primary
+  \item all descendants
+\end{itemize}
+generated by $P_\mu$.
+% TODO: verify formula against source image — the generator named
+% here (same image as Lectures 5, 7, 8).
+
+\subsection{Multiplet Structure}
+
+Diagrammatically:
+\begin{equation}
+  \ket{\Delta,\ell}
+  \;\longrightarrow\;
+  P_\mu\ket{\Delta,\ell}
+  \;\longrightarrow\;
+  P_\mu P_\nu\ket{\Delta,\ell}
+  \;\longrightarrow\;
+  P_\mu P_\nu P_\rho\ket{\Delta,\ell}
+  \;\longrightarrow\;\cdots
+  % TODO: verify formula against source image — the level-by-level
+  % multiplet diagram; intermediate level labels unverified.
+\end{equation}
+
+\subsection{Why Multiplets Matter}
+
+The OPE naturally organizes in terms of entire multiplets. Conformal
+blocks correspond to exchanging complete multiplets.
+
+%=============================================================
+\section{Lecture 7: Highest-Weight Representations}
+
+\subsection{Conformal Algebra as a Raising-Lowering Algebra}
+
+Generators behave like:
+
+\begin{center}
+\begin{tabular}{ll}
+  \textbf{Conformal} & \textbf{Angular Momentum} \\
+  $D$ & $J_z$ \\
+  $P_\mu$ & $J_+$ \\
+  $K_\mu$ & $J_-$ \\
+\end{tabular}
+\end{center}
+% TODO: verify formula against source image — the three rows of the
+% conformal/angular-momentum correspondence table; ordering and
+% exact generator labels unverified. $P_\mu$ and $K_\mu$ images
+% recur in Lectures 5--8.
+
+That is, $D$ measures the weight $\Delta$, $P_\mu$ raises it by one
+unit, and $K_\mu$ lowers it by one unit:
+\begin{equation}
+  [D,P_\mu]=P_\mu,\qquad [D,K_\mu]=-K_\mu
+  \qquad\text{(Euclidean radial quantization)}.
+  % TODO: verify formula against source image — raising/lowering
+  % commutators; no-$i$ Euclidean convention vs Lorentzian house
+  % conventions.
+\end{equation}
+
+\subsection{Highest Weight State}
+
+Primary state:
+\begin{equation}
+  K_\mu\ket{\mathcal{O}}=0 .
+  % TODO: verify formula against source image — primary condition
+  % (same image as Lecture 4).
+\end{equation}
+Dimension:
+\begin{equation}
+  D\ket{\mathcal{O}}=\Delta\ket{\mathcal{O}} .
+  % TODO: verify formula against source image — dimension eigenvalue
+  % equation as displayed.
+\end{equation}
+This completely characterizes the representation (together with the
+spin representation).
+
+\subsection{Verma Module}
+
+The vector space generated by all descendants:
+\begin{equation}
+  \mathcal{V}_{\Delta,\ell}
+  =\mathrm{span}\bigl\{
+    P_{\mu_1}\cdots P_{\mu_n}\ket{\Delta,\ell}
+    \;:\; n=0,1,2,\dots\bigr\} .
+  % TODO: verify formula against source image — Verma-module
+  % definition and notation as displayed.
+\end{equation}
+This is the conformal analogue of a Verma module.
+
+%=============================================================
+\section{Lecture 8: The Hermiticity Structure of the Conformal Algebra}
+
+\subsection{Radial Quantization Adjoint}
+
+One finds, in Euclidean radial quantization:
+\begin{equation}
+  P_\mu^\dagger=K_\mu,\qquad
+  K_\mu^\dagger=P_\mu,\qquad
+  D^\dagger=D,\qquad
+  M_{\mu\nu}^\dagger=-M_{\mu\nu} .
+  % TODO: verify formula against source image — adjoint relations as
+  % displayed; which generators are listed is unverified.
+\end{equation}
+This differs from ordinary Minkowski quantization.
+
+\subsection{Interpretation}
+
+$P_\mu$ creates descendants. $K_\mu$ removes descendants. They are
+adjoint operators.
+% TODO: verify formula against source image — generator labels in
+% this paragraph (images recur from Lectures 5--7).
+
+\subsection{Norms}
+
+Level-1 descendant:
+\begin{equation}
+  P_\mu\ket{\Delta}
+  \qquad\text{(scalar primary, fixed }\mu\text{)}.
+  % TODO: verify formula against source image — level-1 descendant
+  % whose norm is computed.
+\end{equation}
+Norm:
+\begin{equation}
+  \bigl\|P_\mu\ket{\Delta}\bigr\|^2
+  =\bra{\Delta}K_\mu P_\mu\ket{\Delta}
+  =2\Delta\,\braket{\Delta}{\Delta}
+  \qquad\text{(no sum on }\mu\text{)},
+  % TODO: verify formula against source image — level-1 norm;
+  % summed vs unsummed index and overall factor unverified (same
+  % image recurs in Lecture 10).
+\end{equation}
+using $[K_\mu,P_\mu]=2D$ (no sum) on the primary. Positivity of this
+norm leads directly to unitarity bounds.
+
+%=============================================================
+\section{Lecture 9: The Quadratic Casimir}
+
+\subsection{Definition}
+
+The conformal quadratic Casimir is, in Euclidean radial-quantization
+conventions,
+\begin{equation}
+  \mathcal{C}_2
+  =D(D-d)-P_\mu K^\mu-\tfrac12 M_{\mu\nu}M^{\mu\nu} ,
+  % TODO: verify formula against source image — Casimir definition;
+  % sign/coefficient conventions (in particular the $P\cdot K$ term
+  % and the spin term) depend on the generator conventions and are
+  % unverified against the source.
+\end{equation}
+which commutes with all conformal generators.
+
+\subsection{Action on Primaries}
+
+Using
+\begin{equation}
+  K_\mu\ket{\Delta,\ell}=0,\qquad
+  D\ket{\Delta,\ell}=\Delta\ket{\Delta,\ell},
+  % TODO: verify formula against source image — primary conditions
+  % invoked in the derivation as displayed.
+\end{equation}
+we derive
+\begin{equation}
+  \mathcal{C}_2\ket{\Delta,\ell}
+  =\bigl[\Delta(\Delta-d)+\ell(\ell+d-2)\bigr]\ket{\Delta,\ell} ,
+  % TODO: verify formula against source image — Casimir eigenvalue;
+  % stated here for a symmetric traceless spin-$\ell$ primary.
+\end{equation}
+and the same eigenvalue holds on every descendant in the multiplet.
+
+\subsection{Why This Matters}
+
+Conformal blocks are Casimir eigenfunctions. This formula will
+reappear constantly throughout later modules.
+
+%=============================================================
+\section{Lecture 10: Unitarity Bounds}
+
+\subsection{Positivity}
+
+Physically:
+\begin{equation}
+  \|\ket{\psi}\|^2\ge 0
+  \qquad\text{for every state }\ket{\psi},
+  % TODO: verify formula against source image — positivity statement
+  % as displayed.
+\end{equation}
+Every descendant must have positive norm (non-negative, with zero
+only for null states, Lecture 11).
+
+\subsection{Scalar Bound}
+
+Evaluate the level-1 norm
+\begin{equation}
+  \bigl\|P_\mu\ket{\Delta}\bigr\|^2=2\Delta
+  \qquad\text{(no sum, unit-normalised primary)}.
+  % TODO: verify formula against source image — level-1 norm
+  % (same image as Lecture 8); normalisation unverified.
+\end{equation}
+This gives $\Delta\ge0$. The stronger scalar bound comes from the
+level-2 descendant $P^2\ket{\Delta}\equiv P_\mu P^\mu\ket{\Delta}$,
+whose norm is proportional to $\Delta\bigl(\Delta-\frac{d-2}{2}\bigr)$
+(up to a positive factor). One obtains
+\begin{equation}
+  \Delta\ge\frac{d-2}{2}
+  \qquad\text{or}\qquad \Delta=0\ \text{(the identity)},
+  % TODO: verify formula against source image — scalar unitarity
+  % bound as displayed; whether the source derives it from level 1
+  % or level 2, and whether the identity exception is stated, is
+  % unverified. (House convention: the bound comes from level 2.)
+\end{equation}
+Hence scalar primaries (other than the identity) obey
+\begin{equation}
+  \Delta\ge\frac{d-2}{2} .
+  % TODO: verify formula against source image — concluding scalar
+  % bound as displayed.
+\end{equation}
+
+\subsection{Higher Spins}
+
+For
+\begin{equation}
+  \ell\ge1
+  % TODO: verify formula against source image — spin range as
+  % displayed.
+\end{equation}
+positivity gives
+\begin{equation}
+  \Delta\ge\ell+d-2 .
+  % TODO: verify formula against source image — spinning unitarity
+  % bound as displayed (symmetric traceless spin $\ell$).
+\end{equation}
+
+%=============================================================
+\section{Lecture 11: Short Multiplets and Conserved Currents}
+
+\subsection{Saturating the Bound}
+
+Suppose
+\begin{equation}
+  \Delta=\ell+d-2
+  \qquad(\ell\ge1),
+  % TODO: verify formula against source image — saturation condition
+  % as displayed.
+\end{equation}
+Then a descendant obtains zero norm: it is a null state, and the
+multiplet is short (the null descendant and its own descendants are
+removed).
+
+\subsection{Conserved Currents}
+
+Spin-1 current:
+\begin{equation}
+  J_\mu,\qquad \ell=1,
+  % TODO: verify formula against source image — spin-1 current as
+  % displayed.
+\end{equation}
+Dimension:
+\begin{equation}
+  \Delta_J=d-1 ,
+  % TODO: verify formula against source image — conserved-current
+  % dimension as displayed.
+\end{equation}
+Conservation:
+\begin{equation}
+  \partial^\mu J_\mu=0 .
+  % TODO: verify formula against source image — conservation equation
+  % as displayed.
+\end{equation}
+The divergence becomes a null state:
+$P^\mu\ket{J_\mu}$ has zero norm at $\Delta_J=d-1$ and is set to zero.
+
+\subsection{Stress Tensor}
+
+Spin:
+\begin{equation}
+  \ell=2 ,
+  % TODO: verify formula against source image — stress-tensor spin as
+  % displayed.
+\end{equation}
+Dimension:
+\begin{equation}
+  \Delta_T=d ,
+  % TODO: verify formula against source image — stress-tensor
+  % dimension as displayed.
+\end{equation}
+Conservation:
+\begin{equation}
+  \partial^\mu T_{\mu\nu}=0 .
+  % TODO: verify formula against source image — stress-tensor
+  % conservation as displayed.
+\end{equation}
+Again the divergence creates a null state.
+
+\subsection{Physical Meaning}
+
+Conservation laws appear as shortened multiplets. This is one of the
+deepest insights of conformal representation theory.
+
+%=============================================================
+\section{Lecture 12: Representation-Theoretic View of Correlation Functions}
+
+\subsection{Operator Spectrum}
+
+A CFT contains:
+\begin{equation}
+  \{\mathcal{O}_i\}\qquad i=1,2,\dots
+  % TODO: verify formula against source image — operator spectrum as
+  % displayed.
+\end{equation}
+Each possesses:
+\begin{equation}
+  (\Delta_i,\ \ell_i) .
+  % TODO: verify formula against source image — quantum numbers of
+  % each operator as displayed.
+\end{equation}
+
+\subsection{OPE Data}
+
+Three-point functions define
+\begin{equation}
+  \text{OPE coefficients } \lambda_{ijk}
+  \quad\text{(equivalently } C_{ijk}\text{)} .
+  % TODO: verify formula against source image — OPE-coefficient
+  % notation as displayed.
+\end{equation}
+
+\subsection{Modern Definition of a CFT}
+
+A CFT is fully specified by:
+\begin{equation}
+  \{\Delta_i,\ \ell_i,\ \lambda_{ijk}\} :
+  \quad\text{spectrum plus OPE coefficients}.
+  % TODO: verify formula against source image — CFT data as
+  % displayed.
+\end{equation}
+Everything else follows from symmetry.
+
+\subsection{Conformal Blocks}
+
+When a multiplet appears in an OPE, all descendants are automatically
+included. Their combined contribution is a conformal block.
+
+\subsection{Transition to Module 5}
+
+Module 4 has established:
+\begin{itemize}
+  \item Primaries
+  \item Descendants
+  \item Multiplets
+  \item Casimir eigenvalues
+  \item Unitarity bounds
+  \item State-operator correspondence
+\end{itemize}
+These ingredients now allow us to construct actual conformal
+correlation functions.
+
+The next module studies
+\begin{equation}
+  \langle\mathcal{O}_1(x_1)\mathcal{O}_2(x_2)\cdots
+  \mathcal{O}_n(x_n)\rangle
+  % TODO: verify formula against source image — subject of Module 5
+  % as displayed (presumably correlation functions).
+\end{equation}
+and develops the explicit machinery of conformal correlators.
+
+\end{document}

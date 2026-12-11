@@ -1,0 +1,190 @@
+%=============================================================
+%  APPENDIX C: Full Derivation of the Conformal Algebra
+%  Beyond the Poincare Algebra
+%  Source: Gmail, "module 1 - appendixes", 8 Dec 2026
+%  (first appendixes mail; also contains Appendices A and B)
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 1 --- Appendix C: Full Derivation of the Conformal Algebra}}
+\renewcommand{\cftModule}{Module 1, Appendix C}
+
+\begin{document}
+
+\title{Appendix C\\ \large Full Derivation of the Conformal Algebra Beyond the Poincar\'e Algebra}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+This appendix derives the generators $D$ and $K_\mu$ and their
+commutators with $P_\mu$ and $M_{\mu\nu}$, completing the Poincar\'e
+algebra of Lecture~3 to the full conformal algebra.
+
+%=============================================================
+\section{C.1 Differential Operator Realization}
+
+The generators act on fields as differential operators. Translations:
+\begin{equation}
+  P_\mu = i\partial_\mu.
+\end{equation}
+Lorentz transformations:
+\begin{equation}
+  M_{\mu\nu} = i\bigl(x_\mu\partial_\nu - x_\nu\partial_\mu\bigr).
+\end{equation}
+Dilatation:
+\begin{equation}
+  D = -i\,x^\mu\partial_\mu .
+\end{equation}
+Special conformal transformation:
+\begin{equation}
+  K_\mu = i\bigl(2x_\mu x^\nu\partial_\nu - x^2\partial_\mu\bigr).
+  % TODO: verify formula against source image — the differential
+  % realization of K_mu in the source is an equation image; the
+  % form above is the standard one (Di Francesco et al.).
+\end{equation}
+Together $\{P_\mu, M_{\mu\nu}, D, K_\mu\}$ generate the conformal group.
+
+%=============================================================
+\section{C.2 Derivation of $[D, P_\mu] = iP_\mu$}
+
+Act on a test function $f(x)$:
+\begin{equation}
+  D P_\mu f = -i x^\nu\partial_\nu\,(i\partial_\mu f)
+  = x^\nu\partial_\nu\partial_\mu f,
+\end{equation}
+while
+\begin{equation}
+  P_\mu D f = i\partial_\mu\,(-i x^\nu\partial_\nu f)
+  = \partial_\mu(x^\nu\partial_\nu f)
+  = \partial_\mu f + x^\nu\partial_\mu\partial_\nu f .
+\end{equation}
+Expanding and subtracting gives
+\begin{equation}
+  [D, P_\mu] f = - \partial_\mu f = i P_\mu f,
+\end{equation}
+since $P_\mu = i\partial_\mu$. Therefore
+\begin{equation}
+  [D, P_\mu] = iP_\mu .
+\end{equation}
+Dilatations raise the ``momentum'' of a state: $P_\mu$ raises the
+scaling dimension by one unit.
+
+%=============================================================
+\section{C.3 Derivation of $[D, K_\mu] = -iK_\mu$}
+
+Substitute the operator expressions and evaluate. Using
+$[x^\nu\partial_\nu, x_\mu] = x_\mu$ and
+$[x^\nu\partial_\nu, \partial_\mu] = -\partial_\mu$, one finds after
+cancellations
+\begin{equation}
+  [D, K_\mu] = -iK_\mu .
+\end{equation}
+Hence $K_\mu$ lowers the scaling dimension by one unit. This matches
+the interpretation:
+\begin{itemize}
+  \item $P_\mu$ raises dimension;
+  \item $K_\mu$ lowers dimension.
+\end{itemize}
+
+%=============================================================
+\section{C.4 Derivation of $[K_\mu, P_\nu] = 2i(\eta_{\mu\nu}D - M_{\mu\nu})$}
+
+Using the differential operators,
+\begin{equation}
+  [K_\mu, P_\nu]
+  = \bigl[i(2x_\mu x^\rho\partial_\rho - x^2\partial_\mu),\, i\partial_\nu\bigr].
+\end{equation}
+Evaluating the commutator term by term gives
+\begin{equation}
+  [K_\mu, P_\nu] = 2i\bigl(\eta_{\mu\nu}D - M_{\mu\nu}\bigr).
+\end{equation}
+This is the crucial new commutator: it mixes translations with special
+conformal transformations through the dilatation and Lorentz generators,
+and it is what makes the conformal algebra larger than the direct sum of
+its parts.
+
+%=============================================================
+\section{C.5 Derivation of $[M_{\mu\nu}, K_\rho]$}
+
+Because $K_\rho$ transforms as a vector under Lorentz transformations,
+\begin{equation}
+  [M_{\mu\nu}, K_\rho]
+  = i\bigl(\eta_{\nu\rho} K_\mu - \eta_{\mu\rho} K_\nu\bigr).
+\end{equation}
+Similarly, $[M_{\mu\nu}, P_\rho] = i(\eta_{\nu\rho}P_\mu - \eta_{\mu\rho}P_\nu)$
+from the Poincar\'e algebra.
+
+%=============================================================
+\section{C.6 Derivation of $[K_\mu, K_\nu] = 0$}
+
+Insert the differential expressions for $K_\mu$ and $K_\nu$:
+\begin{equation}
+  [K_\mu, K_\nu]
+  = -\bigl[2x_\mu x^\rho\partial_\rho - x^2\partial_\mu,\,
+           2x_\nu x^\sigma\partial_\sigma - x^2\partial_\nu\bigr].
+\end{equation}
+Computing explicitly, all terms cancel. Therefore
+\begin{equation}
+  [K_\mu, K_\nu] = 0.
+\end{equation}
+The special conformal generators form an abelian subalgebra.
+
+%=============================================================
+\section{C.7 Full Conformal Algebra}
+
+Collecting all generators $\{P_\mu, M_{\mu\nu}, D, K_\mu\}$, the
+nontrivial commutators are
+\begin{align}
+  [P_\mu, P_\nu] &= 0, \\
+  [K_\mu, K_\nu] &= 0, \\
+  [D, P_\mu] &= iP_\mu, \\
+  [D, K_\mu] &= -iK_\mu, \\
+  [D, M_{\mu\nu}] &= 0, \\
+  [M_{\mu\nu}, P_\rho] &= i\bigl(\eta_{\nu\rho} P_\mu - \eta_{\mu\rho} P_\nu\bigr), \\
+  [M_{\mu\nu}, K_\rho] &= i\bigl(\eta_{\nu\rho} K_\mu - \eta_{\mu\rho} K_\nu\bigr), \\
+  [M_{\mu\nu}, M_{\rho\sigma}] &= i\bigl(
+    \eta_{\nu\rho} M_{\mu\sigma} - \eta_{\mu\rho} M_{\nu\sigma}
+    - \eta_{\nu\sigma} M_{\mu\rho} + \eta_{\mu\sigma} M_{\nu\rho}
+  \bigr), \\
+  [K_\mu, P_\nu] &= 2i\bigl(\eta_{\mu\nu}D - M_{\mu\nu}\bigr),
+\end{align}
+with all other commutators vanishing. The algebra has
+$(d+1)(d+2)/2$ generators.
+
+%=============================================================
+\section{C.8 Isomorphism to $\mathfrak{so}(d+1,1)$}
+
+Introduce extended generators $J_{AB}$, with indices
+$A, B \in \{\mu, d, d+1\}$, by
+\begin{align}
+  J_{\mu\nu} &= M_{\mu\nu}, \\
+  J_{\mu d} &= \tfrac{1}{2}\bigl(P_\mu - K_\mu\bigr), \\
+  J_{\mu\, d+1} &= \tfrac{1}{2}\bigl(P_\mu + K_\mu\bigr), \\
+  J_{d\, d+1} &= D.
+  % TODO: verify formula against source image — the embedding
+  % generators in the source are equation images; the assignment
+  % above is the standard one, up to the convention swapping the
+  % two extra directions and overall signs.
+\end{align}
+Defining an embedding-space metric of signature $(-, +, \dots, +, -)$,
+i.e.\ $\eta_{AB} = \mathrm{diag}(\eta_{\mu\nu}, +1, -1)$ in the
+$(\mu, d, d+1)$ basis, one finds
+\begin{equation}
+  [J_{AB}, J_{CD}] = i\bigl(
+    \eta_{BC} J_{AD} - \eta_{AC} J_{BD}
+    - \eta_{BD} J_{AC} + \eta_{AD} J_{BC}
+  \bigr).
+\end{equation}
+This is precisely the Lorentz algebra in $d+2$ dimensions,
+\begin{equation}
+  \mathfrak{so}(d+1,1),
+\end{equation}
+the conformal algebra in $d$-dimensional Euclidean space (in
+Lorentzian signature, $\mathfrak{so}(d,2)$).
+
+This result is the starting point for the embedding-space formalism,
+radial quantization, conformal representation theory, conformal blocks,
+and the modern conformal bootstrap developed in subsequent modules.
+
+\end{document}

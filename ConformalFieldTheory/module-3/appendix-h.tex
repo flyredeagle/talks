@@ -1,0 +1,384 @@
+%=============================================================
+%  APPENDIX H: Operator Product Expansions: The Local
+%              Language of Conformal Field Theory
+%  Source: Gmail, "module 3 appendix H", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix H: Operator Product Expansions}}
+\renewcommand{\cftModule}{Module 3, Appendix H}
+
+\begin{document}
+
+\title{Appendix H\\ \large Operator Product Expansions: The Local Language of Conformal Field Theory}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of This Appendix}
+
+The Operator Product Expansion (OPE) is arguably the most important
+conceptual tool in conformal field theory. In ordinary quantum field
+theory, one often thinks that the fundamental ingredients are fields,
+Lagrangians, and equations of motion. In conformal field theory a
+different perspective becomes possible. One may characterize a theory
+by its operator spectrum, its scaling dimensions, and its OPE
+coefficients. The OPE is the structure that connects all three.
+
+Historically, Wilson introduced the OPE as a short-distance expansion
+in quantum field theory. In modern CFT it has become much more than an
+approximation: inside correlation functions, the OPE is an exact,
+convergent expansion. This appendix develops the physical motivation
+for OPEs, OPEs in free theories, Wilson coefficients, scaling
+arguments, OPE associativity, conformal OPEs, and the relation to the
+bootstrap.
+
+%=============================================================
+\section{H.1 Why Do We Need the OPE?}
+
+Suppose we want to compute a correlation function
+$\langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2) \cdots
+\mathcal{O}_n(x_n) \rangle$. When $x_1 \to x_2$, the operators become
+arbitrarily close. Instead of treating them separately, it is natural
+to ask: can the product of two nearby operators be replaced by a sum
+of local operators? The answer is yes.
+
+%=============================================================
+\section{H.2 The Basic Idea}
+
+Consider two operators separated by a short distance. The OPE states
+that
+\begin{equation}
+  \mathcal{O}_i(x)\, \mathcal{O}_j(0)
+  = \sum_k C_{ijk}(x)\, \mathcal{O}_k(0) ,
+\end{equation}
+where the sum runs over all local operators of the theory. The
+functions $C_{ijk}(x)$ are called Wilson coefficients, or OPE
+coefficients.
+
+%=============================================================
+\section{H.3 Historical Origins}
+
+Wilson originally introduced the OPE to describe the short-distance
+limit $x \to 0$. The idea is analogous to a Taylor series. Ordinary
+calculus gives
+\begin{equation}
+  f(x) = \sum_{n=0}^{\infty} \frac{x^n}{n!}\, f^{(n)}(0) .
+\end{equation}
+Quantum field theory gives
+\begin{equation}
+  \mathcal{O}_i(x)\, \mathcal{O}_j(0)
+  = \sum_k C_{ijk}(x)\, \mathcal{O}_k(0) .
+\end{equation}
+The OPE is essentially a generalized operator-valued Taylor expansion.
+
+%=============================================================
+\section{H.4 First Example: Free Scalar Theory}
+
+Consider a free massless scalar field. The two-point function is
+\begin{equation}
+  \langle \phi(x) \phi(0) \rangle = G(x) .
+\end{equation}
+Using Wick's theorem,
+\begin{equation}
+  \phi(x)\phi(0) = G(x) + :\!\phi(x)\phi(0)\!: \, .
+\end{equation}
+Therefore
+\begin{equation}
+  \phi(x)\phi(0) \sim G(x) + :\!\phi^2(0)\!: + \cdots ,
+  \qquad x \to 0 .
+\end{equation}
+
+%=============================================================
+\section{H.5 Expanding the Normal Ordered Product}
+
+Expand $:\!\phi(x)\phi(0)\!:$ around the origin:
+\begin{equation}
+  :\!\phi(x)\phi(0)\!:
+  = :\!\phi^2(0)\!:
+  + x^\mu :\!\phi\, \partial_\mu\phi(0)\!:
+  + \frac{1}{2} x^\mu x^\nu
+    :\!\phi\, \partial_\mu\partial_\nu\phi(0)\!:
+  + \cdots .
+\end{equation}
+Substituting gives
+\begin{equation}
+  \phi(x)\phi(0) = G(x) + :\!\phi^2(0)\!:
+  + x^\mu :\!\phi\, \partial_\mu\phi(0)\!: + \cdots .
+\end{equation}
+This is the simplest OPE in QFT.
+
+%=============================================================
+\section{H.6 Interpretation}
+
+Notice what happened. Two operators became a sum over local operators.
+Symbolically, the product of two operators is replaced by a sum of
+single operators with coefficient functions. This resembles
+representation-theoretic multiplication rules. Indeed that is exactly
+how modern CFT interprets the OPE.
+
+%=============================================================
+\section{H.7 Scaling Constraints on the OPE}
+
+Suppose $\mathcal{O}_i$ and $\mathcal{O}_j$ have dimensions
+$\Delta_i$ and $\Delta_j$, and let $\mathcal{O}_k$ have dimension
+$\Delta_k$. Dimensional analysis requires
+\begin{equation}
+  C_{ijk}(x) \sim |x|^{\Delta_k - \Delta_i - \Delta_j} .
+\end{equation}
+Therefore the most singular terms in the OPE come from the operators
+of lowest dimension.
+
+%=============================================================
+\section{H.8 Example: Determining the Powers}
+
+For the free scalar, $\Delta_\phi = (d-2)/2$. The identity operator
+has $\Delta = 0$. Therefore its Wilson coefficient scales as
+\begin{equation}
+  C_{\phi\phi\mathbf{1}}(x) \sim |x|^{-2\Delta_\phi} ,
+\end{equation}
+which is exactly the propagator $G(x) \sim |x|^{-(d-2)}$, as observed
+in Section~H.4.
+
+%=============================================================
+\section{H.9 The Identity Operator}
+
+Every OPE contains the identity operator:
+\begin{equation}
+  \mathcal{O}_i(x)\, \mathcal{O}_j(0)
+  \supset C_{ij\mathbf{1}}(x)\, \mathbf{1} .
+\end{equation}
+For example,
+\begin{equation}
+  \phi(x)\phi(0) \supset G(x)\, \mathbf{1} .
+\end{equation}
+Its coefficient reproduces the two-point function. Thus the OPE
+contains the two-point function as its most singular term.
+
+%=============================================================
+\section{H.10 Conformal Primaries and Descendants}
+
+Later we will learn that every local operator belongs to a conformal
+multiplet built on a primary operator $\mathcal{O}_k$. The OPE
+therefore naturally organizes into a sum over conformal families,
+\begin{equation}
+  \mathcal{O}_i \times \mathcal{O}_j
+  = \sum_k C_{ijk}\, [\mathcal{O}_k] ,
+\end{equation}
+where $[\mathcal{O}_k]$ denotes the entire multiplet of the primary
+$\mathcal{O}_k$, including all its descendants. Instead of summing
+over every operator individually, we may sum over conformal families.
+
+%=============================================================
+\section{H.11 Three-Point Functions Determine OPE Coefficients}
+
+Consider the three-point function
+$\langle \mathcal{O}_i(x_1) \mathcal{O}_j(x_2)
+\mathcal{O}_k(x_3) \rangle$. The coefficient appearing in the
+three-point function is precisely the OPE coefficient $C_{ijk}$. Thus
+\begin{equation}
+  C_{ijk} = \text{coefficient of }
+  \langle \mathcal{O}_i \mathcal{O}_j \mathcal{O}_k \rangle .
+\end{equation}
+This is one of the deepest facts in CFT: the OPE coefficients and the
+three-point-function coefficients are the same data.
+
+%=============================================================
+\section{H.12 Example: Scalar Three-Point Function}
+
+Conformal symmetry determines the scalar three-point function to be
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2)
+    \mathcal{O}_3(x_3) \rangle
+  = \frac{C_{123}}
+    {|x_{12}|^{\Delta_1 + \Delta_2 - \Delta_3}\,
+     |x_{23}|^{\Delta_2 + \Delta_3 - \Delta_1}\,
+     |x_{31}|^{\Delta_3 + \Delta_1 - \Delta_2}} .
+\end{equation}
+The coefficient $C_{123}$ is exactly the OPE coefficient of
+$\mathcal{O}_1 \times \mathcal{O}_2 \supset \mathcal{O}_3$.
+
+%=============================================================
+\section{H.13 OPE Inside Correlation Functions}
+
+Insert the OPE into an $n$-point function:
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \mathcal{O}_2(x_2)
+    \mathcal{O}_3(x_3) \cdots \mathcal{O}_n(x_n) \rangle .
+\end{equation}
+Using the OPE for the first two operators gives
+\begin{equation}
+  \sum_k C_{12k}(x_{12})\,
+    \langle \mathcal{O}_k(x_2) \mathcal{O}_3(x_3) \cdots
+    \mathcal{O}_n(x_n) \rangle .
+\end{equation}
+Thus the OPE reduces higher-point functions to lower-point functions.
+
+%=============================================================
+\section{H.14 Why the OPE Is Powerful}
+
+Given the operator dimensions and the OPE coefficients, every
+correlation function can in principle be reconstructed. In this sense,
+the CFT data
+\begin{equation}
+  \{\Delta_i, C_{ijk}\}
+\end{equation}
+completely determines the theory.
+
+%=============================================================
+\section{H.15 OPE and the Renormalization Group}
+
+Wilson originally introduced the OPE because short-distance physics
+dominates UV behaviour. Suppose $x \to 0$. Then only operators with
+the smallest dimensions contribute significantly, because their
+coefficients $|x|^{\Delta_k - \Delta_i - \Delta_j}$ are the most
+singular. Therefore the OPE organizes the UV physics of the theory.
+This is closely related to RG flows.
+
+%=============================================================
+\section{H.16 OPE as an Exact Statement in CFT}
+
+In a generic QFT, the OPE is an asymptotic expansion, valid as
+$x \to 0$. In a conformal field theory, the OPE converges inside
+correlation functions with a finite radius of convergence (up to the
+nearest other operator insertion). This remarkable property is one
+reason CFTs are mathematically controlled.
+
+%=============================================================
+\section{H.17 Associativity of the OPE}
+
+Consider four operators. We may expand the first pair,
+\begin{equation}
+  (\mathcal{O}_1 \mathcal{O}_2)\, \mathcal{O}_3 \mathcal{O}_4 ,
+\end{equation}
+or instead expand a different pair,
+\begin{equation}
+  \mathcal{O}_1 \mathcal{O}_2\, (\mathcal{O}_3 \mathcal{O}_4) .
+\end{equation}
+The result must be identical. Therefore the OPE is associative: the
+order in which operator products are expanded does not matter. This
+property is called OPE associativity.
+
+%=============================================================
+\section{H.18 Four-Point Functions and Different Channels}
+
+For a four-point function
+$\langle \mathcal{O}_1 \mathcal{O}_2 \mathcal{O}_3 \mathcal{O}_4
+\rangle$, there are several possible OPE expansions. In the
+s-channel, one expands $\mathcal{O}_1 \times \mathcal{O}_2$ and
+$\mathcal{O}_3 \times \mathcal{O}_4$; in the t-channel, one expands
+$\mathcal{O}_2 \times \mathcal{O}_3$ and $\mathcal{O}_1 \times
+\mathcal{O}_4$; in the u-channel, one expands
+$\mathcal{O}_1 \times \mathcal{O}_3$ and $\mathcal{O}_2 \times
+\mathcal{O}_4$. Each expansion must produce the same answer.
+
+%=============================================================
+\section{H.19 Crossing Symmetry}
+
+The equality of different OPE decompositions gives the crossing
+symmetry equation,
+\begin{equation}
+  \sum_k C_{12k} C_{34k}\, g_k(u, v)
+  = \sum_k C_{23k} C_{14k}\, g_k(v, u) ,
+  % TODO: verify formula against source image — the precise form of
+  % the crossing equation as stated in the source.
+\end{equation}
+where $g_k$ are conformal blocks and $u, v$ are cross ratios. Crossing
+symmetry is simply OPE associativity written in terms of correlation
+functions.
+
+%=============================================================
+\section{H.20 Birth of the Bootstrap}
+
+The bootstrap philosophy is: assume conformal symmetry, the OPE,
+crossing symmetry, and unitarity, then solve for the scaling
+dimensions $\{\Delta_i\}$ and the OPE coefficients $\{C_{ijk}\}$. No
+Lagrangian is required. This is the modern conformal bootstrap
+program.
+
+%=============================================================
+\section{H.21 A Simple Free-Theory Example}
+
+For the free scalar, the four-point function
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle
+  = G_{12} G_{34} + G_{13} G_{24} + G_{14} G_{23}
+\end{equation}
+automatically satisfies crossing symmetry. Thus free scalar theory
+furnishes one of the simplest exact bootstrap solutions.
+
+%=============================================================
+\section{H.22 Fusion Rules}
+
+The OPE may be schematically written as
+\begin{equation}
+  \mathcal{O}_i \times \mathcal{O}_j
+  = \sum_k N_{ij}{}^{k}\, \mathcal{O}_k ,
+\end{equation}
+where the symbolic rules are called fusion rules. For example,
+\begin{equation}
+  \phi \times \phi = \mathbf{1} + :\!\phi^2\!: + \cdots .
+\end{equation}
+In 2D rational CFTs fusion rules become a central organizing
+principle.
+
+%=============================================================
+\section{H.23 Conformal Block Decomposition}
+
+Instead of summing over individual descendants, one sums over entire
+multiplets:
+\begin{equation}
+  \langle \mathcal{O}_1 \mathcal{O}_2 \mathcal{O}_3 \mathcal{O}_4 \rangle
+  = \sum_k C_{12k} C_{34k}\,
+    g_{\Delta_k, \ell_k}(u, v) ,
+  % TODO: verify formula against source image — prefactors and
+  % normalisation of the conformal block decomposition.
+\end{equation}
+where $g_{\Delta_k, \ell_k}(u, v)$ is the conformal block for the
+exchange of a primary of dimension $\Delta_k$ and spin $\ell_k$. The
+resulting contributions are called conformal blocks. This viewpoint
+dominates modern CFT research.
+
+%=============================================================
+\section{H.24 Why the OPE Is Fundamental}
+
+The OPE simultaneously encodes short-distance physics, operator
+algebra, RG information, and conformal representation theory. From a
+modern perspective, a CFT is defined by its OPE: the spectrum of
+operators, their dimensions, and the OPE coefficients determine
+everything else. Everything else follows from repeated application of
+the OPE.
+
+%=============================================================
+\section{H.25 Summary}
+
+The Operator Product Expansion states
+\begin{equation}
+  \mathcal{O}_i(x)\, \mathcal{O}_j(0)
+  = \sum_k C_{ijk}(x)\, \mathcal{O}_k(0) .
+\end{equation}
+Key consequences:
+\begin{enumerate}
+  \item Local products can be expanded into local operators.
+  \item OPE coefficients are identical to three-point-function
+    coefficients.
+  \item The OPE organizes UV physics.
+  \item In CFT the OPE is exact inside correlators.
+  \item Associativity implies crossing symmetry.
+  \item Crossing symmetry forms the foundation of the conformal
+    bootstrap.
+\end{enumerate}
+Perhaps the most important conceptual lesson of the entire module is
+that the Lagrangian description can be replaced by CFT data: a theory
+is specified by its operators, their dimensions, and their OPE
+coefficients. This transition marks the shift from ordinary quantum
+field theory to modern conformal field theory.
+
+The final appendix, Appendix~I, will complete the bridge by explaining
+why CFT is usually formulated in Euclidean signature and how Euclidean
+and Lorentzian quantum field theories are related through Wick
+rotation, reflection positivity, and radial quantization.
+
+\end{document}

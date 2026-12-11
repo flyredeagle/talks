@@ -1,0 +1,487 @@
+%=============================================================
+%  MODULE 1: Symmetries in Classical and Quantum Physics
+%  Graduate Course on Conformal Field Theory (CFT)
+%  Source: Gmail, "Module 1", 8 Dec 2026, Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 1 --- Symmetries in Classical and Quantum Physics}}
+\renewcommand{\cftModule}{Module 1}
+
+\begin{document}
+
+\title{Module 1: Symmetries in Classical and Quantum Physics\\
+\large Graduate Course on Conformal Field Theory (CFT)}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={Prerequisites}]
+Classical mechanics, electrodynamics, special relativity, basic quantum
+mechanics.
+\end{tcolorbox}
+\end{center}
+
+\section{Learning Objectives}
+
+By the end of this module, students should be able to:
+\begin{enumerate}
+  \item Understand symmetry as an organizing principle in physics.
+  \item Derive conserved quantities using Noether's theorem.
+  \item Distinguish Poincar\'e, scale, and conformal symmetries.
+  \item Construct generators of spacetime symmetry groups.
+  \item Understand why conformal symmetry extends scale symmetry.
+  \item Appreciate the role of symmetry in quantum field theory and
+    critical phenomena.
+\end{enumerate}
+
+%=============================================================
+\section{Lecture 1: Why Symmetry Matters}
+
+\subsection{What is a Symmetry?}
+
+A symmetry is a transformation that leaves the physical content of a
+system unchanged.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Symmetry} & \textbf{Physical statement} \\
+\midrule
+Spatial Translation & Experiments performed in Brussels and Tokyo give the same result. \\
+Time Translation & Physical laws today are the same tomorrow. \\
+Rotation & No preferred direction exists in empty space. \\
+Lorentz Transformation & No preferred inertial frame exists. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Passive versus Active Transformations}
+
+\begin{itemize}
+  \item \textbf{Passive:} change the coordinates while keeping the
+    physical object fixed.
+  \item \textbf{Active:} move the physical configuration while keeping
+    coordinates fixed.
+\end{itemize}
+Both descriptions are mathematically equivalent.
+
+\subsection{Continuous and Discrete Symmetries}
+
+\begin{itemize}
+  \item \textbf{Continuous:} depend continuously on parameters, e.g.\
+    rotations by an angle $\theta$. They admit infinitesimal versions
+    and generators.
+  \item \textbf{Discrete:} no infinitesimal version exists, e.g.\
+    parity, time reversal, lattice translations.
+\end{itemize}
+
+\subsection{Symmetry and Conservation Laws}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Symmetry} & \textbf{Conserved Quantity} \\
+\midrule
+Time translation & Energy \\
+Spatial translation & Momentum \\
+Rotation & Angular momentum \\
+Internal $U(1)$ phase & Electric charge / particle number \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This relationship is made precise by Noether's theorem (Lecture 4).
+
+%=============================================================
+\section{Lecture 2: Lie Groups and Lie Algebras}
+
+\subsection{Lie Groups}
+
+A Lie group is simultaneously a group and a differentiable manifold:
+group multiplication and inversion are smooth maps. Examples:
+
+\begin{itemize}
+  \item \textbf{$U(1)$:} phases $e^{i\theta}$, $\theta \in [0, 2\pi)$.
+  \item \textbf{$SO(3)$:} rotations in three dimensions.
+  \item \textbf{Lorentz Group:} linear transformations preserving the
+    Minkowski metric.
+  \item \textbf{Conformal Group:} transformations preserving angles
+    (Lecture 6).
+\end{itemize}
+
+\subsection{Infinitesimal Transformations}
+
+Near the identity, a group element can be written as
+\begin{equation}
+  U(\epsilon) = \mathbf{1} + i\epsilon^a T_a + O(\epsilon^2),
+\end{equation}
+where $T_a$ are the generators. Finite transformations arise from
+exponentiation:
+\begin{equation}
+  U(\theta) = e^{i\theta^a T_a}.
+\end{equation}
+
+\subsection{Lie Algebra}
+
+The generators close under commutation,
+\begin{equation}
+  [T_a, T_b] = i f_{ab}{}^{c} T_c,
+\end{equation}
+where $f_{ab}{}^{c}$ are structure constants. The commutator measures
+the failure of two infinitesimal transformations to commute.
+
+\subsection{Example: $SO(2)$}
+
+A rotation in two dimensions acts on a vector $\mathbf{x} = (x, y)$ by
+\begin{equation}
+  R(\theta) =
+  \begin{pmatrix}
+    \cos\theta & -\sin\theta \\
+    \sin\theta & \cos\theta
+  \end{pmatrix},
+  \qquad
+  R(\theta) = e^{\theta G},
+  \quad
+  G =
+  \begin{pmatrix}
+    0 & -1 \\ 1 & 0
+  \end{pmatrix}.
+\end{equation}
+In quantum mechanics the generator is $\hat{J} = -i\partial_\phi$ in
+polar coordinates, and $U(\theta) = e^{i\theta\hat{J}}$ rotates a
+wavefunction by $\theta$. See Appendix~A, Problem~1, for the proof that
+these matrices form the group $SO(2)$.
+
+%=============================================================
+\section{Lecture 3: Poincar\'e Symmetry}
+
+\subsection{Minkowski Space}
+
+Spacetime is equipped with the metric
+\begin{equation}
+  \eta_{\mu\nu} = \mathrm{diag}(-1, +1, +1, +1),
+  \qquad
+  ds^2 = \eta_{\mu\nu}\, dx^\mu dx^\nu = -dt^2 + d\mathbf{x}^2,
+\end{equation}
+with $c = 1$. The invariant interval between two events is
+$I = \eta_{\mu\nu} x^\mu x^\nu$.
+
+\subsection{Lorentz Transformations}
+
+Lorentz transformations $\Lambda$ are the linear maps preserving the
+metric,
+\begin{equation}
+  \Lambda^\rho{}_{\mu}\, \eta_{\rho\sigma}\, \Lambda^\sigma{}_{\nu}
+  = \eta_{\mu\nu},
+  \qquad\text{i.e.}\qquad
+  \Lambda^T \eta\, \Lambda = \eta .
+\end{equation}
+Examples:
+\begin{itemize}
+  \item \textbf{Rotations:} $\Lambda$ acts only on spatial components.
+  \item \textbf{Boosts:} mix time and one spatial direction, e.g.\
+    \begin{equation}
+      \begin{pmatrix} t' \\ x' \end{pmatrix}
+      =
+      \begin{pmatrix}
+        \cosh\eta & -\sinh\eta \\
+        -\sinh\eta & \cosh\eta
+      \end{pmatrix}
+      \begin{pmatrix} t \\ x \end{pmatrix},
+    \end{equation}
+    where $\eta$ is the rapidity, $\tanh\eta = v$.
+\end{itemize}
+
+\subsection{Poincar\'e Group}
+
+Adding translations, the Poincar\'e group acts as
+\begin{equation}
+  x'^\mu = \Lambda^\mu{}_{\nu}\, x^\nu + a^\mu .
+\end{equation}
+It is the symmetry group of special relativity, with ten generators in
+four dimensions: four translations, three rotations, three boosts.
+
+\subsection{Generators}
+
+The differential realization of the generators acting on fields is
+\begin{align}
+  P_\mu &= i\partial_\mu, \\
+  M_{\mu\nu} &= i\bigl(x_\mu\partial_\nu - x_\nu\partial_\mu\bigr).
+\end{align}
+A scalar field transforms as
+\begin{equation}
+  [P_\mu, \phi(x)] = -i\partial_\mu \phi(x),
+  \qquad
+  [M_{\mu\nu}, \phi(x)] = -i\bigl(x_\mu\partial_\nu - x_\nu\partial_\mu\bigr)\phi(x).
+\end{equation}
+
+\subsection{Poincar\'e Algebra}
+
+\begin{align}
+  [P_\mu, P_\nu] &= 0, \\
+  [M_{\mu\nu}, P_\rho] &= i\bigl(\eta_{\nu\rho} P_\mu - \eta_{\mu\rho} P_\nu\bigr), \\
+  [M_{\mu\nu}, M_{\rho\sigma}] &= i\bigl(
+    \eta_{\nu\rho} M_{\mu\sigma} - \eta_{\mu\rho} M_{\nu\sigma}
+    - \eta_{\nu\sigma} M_{\mu\rho} + \eta_{\mu\sigma} M_{\nu\rho}
+  \bigr).
+\end{align}
+The full derivation is given in Appendix~A, Problem~7.
+
+%=============================================================
+\section{Lecture 4: Noether's Theorem}
+
+\subsection{Statement}
+
+\begin{theorem}[Noether]
+Every continuous symmetry of the action produces a conserved current.
+\end{theorem}
+More precisely, if the action $S = \int d^d x\,\mathcal{L}(\phi, \partial\phi)$
+is invariant under a continuous transformation
+$\delta\phi$, then the current
+\begin{equation}
+  j^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\,\delta\phi
+  - K^\mu
+\end{equation}
+satisfies $\partial_\mu j^\mu = 0$ on shell, where $K^\mu$ accounts for
+a possible total-derivative change of $\mathcal{L}$.
+
+\subsection{Conserved Charge}
+
+The conserved charge is
+\begin{equation}
+  Q = \int d^{d-1}x\, j^0, \qquad \frac{dQ}{dt} = 0.
+\end{equation}
+
+\subsection{Example: Complex Scalar Field}
+
+For a complex scalar with global $U(1)$ symmetry
+$\phi \to e^{i\alpha}\phi$, the Noether current is
+\begin{equation}
+  j^\mu = i\bigl(\phi^* \partial^\mu\phi - \phi\,\partial^\mu\phi^*\bigr),
+\end{equation}
+and $Q$ represents particle number.
+
+\subsection{Energy-Momentum Tensor}
+
+Translation symmetry gives the canonical energy-momentum tensor
+\begin{equation}
+  T^\mu{}_{\nu} =
+  \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi)}\,\partial_\nu\phi
+  - \delta^\mu{}_{\nu}\,\mathcal{L},
+  \qquad \partial_\mu T^\mu{}_{\nu} = 0.
+\end{equation}
+This object becomes central in CFT. See Appendix~A, Problem~4.
+
+%=============================================================
+\section{Lecture 5: Scale Symmetry}
+
+\subsection{Dilatations}
+
+A dilatation rescales coordinates,
+\begin{equation}
+  x'^\mu = \lambda x^\mu, \qquad \lambda > 0,
+\end{equation}
+and a field transforms according to its scaling dimension $\Delta$,
+\begin{equation}
+  \phi'(x') = \lambda^{-\Delta}\phi(x),
+  \qquad\text{i.e.}\qquad
+  \phi'(\lambda x) = \lambda^{-\Delta}\phi(x).
+\end{equation}
+
+\subsection{Scaling Dimensions}
+
+The number $\Delta$, called the scaling dimension, measures how a field
+responds to a change of scale. Under a dilatation the volume element
+scales as $d^d x \to \lambda^d d^d x$ and derivatives as
+$\partial_\mu \to \lambda^{-1}\partial_\mu$.
+
+\subsection{Free Massless Scalar}
+
+The action
+\begin{equation}
+  S = \int d^d x\,\frac{1}{2}(\partial_\mu\phi)(\partial^\mu\phi)
+\end{equation}
+is scale invariant precisely when
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2}.
+\end{equation}
+Indeed, $S \to \lambda^{d - 2 - 2\Delta_\phi} S$, so invariance requires
+$d - 2 - 2\Delta_\phi = 0$. See Appendix~A, Problem~5, and Appendix~E
+for what happens when a mass is added.
+
+\subsection{Critical Phenomena}
+
+Scale invariance serves as a stepping stone toward conformal invariance.
+Near a critical point the correlation length $\xi$ diverges,
+\begin{equation}
+  \xi \sim |T - T_c|^{-\nu},
+\end{equation}
+and physics becomes approximately scale invariant. Examples:
+\begin{itemize}
+  \item Ising model at the critical temperature;
+  \item Wilson-Fisher fixed point.
+\end{itemize}
+
+%=============================================================
+\section{Lecture 6: Conformal Symmetry}
+
+\subsection{Definition}
+
+A conformal transformation preserves angles. The metric changes only by
+a local scale factor:
+\begin{equation}
+  g'_{\mu\nu}(x') = \Omega(x)^2\, g_{\mu\nu}(x),
+  \qquad\text{or in flat space}\qquad
+  ds'^2 = \Omega(x)^2\, ds^2.
+\end{equation}
+An infinitesimal transformation $x'^\mu = x^\mu + \epsilon^\mu(x)$ is
+conformal when $\epsilon$ satisfies the conformal Killing equation
+\begin{equation}
+  \partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu
+  = \frac{2}{d}\,\eta_{\mu\nu}\,(\partial\cdot\epsilon).
+\end{equation}
+
+\subsection{Why Conformal?}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Symmetry} & \textbf{What it preserves} \\
+\midrule
+Poincar\'e & Distances \\
+Scale & Shapes globally \\
+Conformal & Shapes locally \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Example in Two Dimensions}
+
+In two dimensions the conformal group is infinite-dimensional: any
+holomorphic map $z \mapsto f(z)$ is conformal. This leads to the
+infinite-dimensional symmetry of 2D CFT (Virasoro algebra, Module 7).
+
+\subsection{Special Conformal Transformation}
+
+Besides translations, rotations, and dilatations, the conformal group
+contains special conformal transformations,
+\begin{equation}
+  x'^\mu = \frac{x^\mu - b^\mu x^2}{1 - 2\,b\cdot x + b^2 x^2},
+  \qquad x^2 \equiv \eta_{\mu\nu}x^\mu x^\nu .
+\end{equation}
+This transformation is much less intuitive than translations or
+rotations, but it is essential for constructing the conformal group. It
+can be understood as an inversion, followed by a translation, followed
+by another inversion (Appendix~A, Problem~9).
+
+\subsection{Conformal Group}
+
+The conformal group in $d$-dimensional Euclidean space is $SO(d+1,1)$;
+in Lorentzian signature it is $SO(d,2)$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Generator} & \textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+Translations & $P_\mu$ & $x^\mu \to x^\mu + a^\mu$ \\
+Lorentz & $M_{\mu\nu}$ & Rotations and boosts \\
+Dilatation & $D$ & $x^\mu \to \lambda x^\mu$ \\
+Special conformal & $K_\mu$ & Inversion--translation--inversion \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The full conformal algebra has $(d+1)(d+2)/2$ generators. It is derived
+in Appendix~C.
+
+%=============================================================
+\section{Lecture 7: From Symmetries to CFT}
+
+Now all ingredients are available. Poincar\'e, scale, and conformal
+transformations together form the full conformal algebra.
+
+At a scale-invariant fixed point, correlators are power laws. At a
+conformal fixed point, symmetry is far more restrictive:
+\begin{itemize}
+  \item Two-point functions are completely fixed,
+    \begin{equation}
+      \langle \phi(x_1)\phi(x_2) \rangle
+      = \frac{1}{|x_1 - x_2|^{2\Delta}}.
+    \end{equation}
+  \item Three-point functions are almost completely fixed, up to one
+    OPE coefficient.
+  \item OPE coefficients and scaling dimensions encode all dynamics.
+  \item Quantum field theory becomes a representation theory problem.
+\end{itemize}
+This is the key insight underlying modern conformal field theory, the
+conformal bootstrap, AdS/CFT, and many applications to statistical
+mechanics and quantum gravity.
+
+%=============================================================
+\section{Exercises}
+
+\subsection{Basic}
+\begin{enumerate}
+  \item Show that rotations in two dimensions form $SO(2)$.
+  \item Derive the generators of spatial translations.
+  \item Verify the commutation relations of the $\mathfrak{so}(3)$ algebra.
+\end{enumerate}
+
+\subsection{Intermediate}
+\begin{enumerate}
+  \item Derive the Noether current for a real scalar field under translations.
+  \item Compute the scaling dimension of a free scalar field.
+  \item Show that Lorentz transformations preserve the interval
+    $\eta_{\mu\nu}x^\mu x^\nu$.
+\end{enumerate}
+
+\subsection{Advanced}
+\begin{enumerate}
+  \item Derive the full Poincar\'e algebra.
+  \item Show that inversion $x^\mu \to x^\mu / x^2$ is conformal.
+  \item Prove that a special conformal transformation is an inversion,
+    followed by a translation, followed by another inversion.
+\end{enumerate}
+
+\subsection{Research-Level Challenge}
+\begin{enumerate}
+  \item Investigate the obstructions to enhancing scale invariance to
+    conformal invariance in a theory of your choice, and identify the
+    role of the virial current (see Appendices~E and~F).
+\end{enumerate}
+
+Full solutions to the Basic, Intermediate, and Advanced exercises are
+given in Appendix~A.
+
+%=============================================================
+\section{Recommended Reading}
+
+\subsection{Introductory}
+\begin{itemize}
+  \item Goldstein, Poole \& Safko, \textit{Classical Mechanics} (symmetries, Noether).
+  \item Ryder, \textit{Quantum Field Theory} (Lie groups, Poincar\'e).
+\end{itemize}
+
+\subsection{Standard CFT References}
+\begin{itemize}
+  \item Di Francesco, Mathieu \& S\'en\'echal, \textit{Conformal Field Theory}.
+  \item Ginsparg, \textit{Applied Conformal Field Theory}.
+\end{itemize}
+
+\subsection{Modern CFT}
+\begin{itemize}
+  \item Simmons-Duffin, \textit{TASI Lectures on the Conformal Bootstrap}.
+  \item Rychkov, \textit{EPFL Lectures on Conformal Field Theory}.
+\end{itemize}
+
+\subsection{Mathematical Background}
+\begin{itemize}
+  \item Hall, \textit{Lie Groups, Lie Algebras, and Representations}.
+  \item Fulton \& Harris, \textit{Representation Theory}.
+\end{itemize}
+
+\end{document}

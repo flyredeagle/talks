@@ -1,0 +1,405 @@
+%=============================================================
+%  APPENDIX F: Critical Phenomena, Universality, and the
+%              Emergence of CFT
+%  Source: Gmail, "module 3 appendix F", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix F: Critical Phenomena, Universality, and the Emergence of CFT}}
+\renewcommand{\cftModule}{Module 3, Appendix F}
+
+\begin{document}
+
+\title{Appendix F\\ \large Critical Phenomena, Universality, and the Emergence of CFT}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of This Appendix}
+
+One of the deepest ideas in modern theoretical physics is that an
+apparently microscopic theory can lose all memory of its microscopic
+details near a critical point. Water near its critical point, a
+ferromagnet near its Curie temperature, and a binary alloy near a phase
+transition may have completely different microscopic constituents, yet
+exhibit exactly the same long-distance behaviour. This phenomenon is
+called universality, and its explanation is the renormalization group.
+
+The purpose of this appendix is to explain what critical phenomena
+are, how critical exponents emerge, why scale invariance appears at
+continuous phase transitions, why RG fixed points describe critical
+systems, and why conformal field theories naturally arise. This
+appendix provides the physical motivation for much of the remainder of
+the course.
+
+%=============================================================
+\section{F.1 What Is a Phase Transition?}
+
+A phase transition occurs when the qualitative behaviour of a system
+changes as some external parameter is varied.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{System} & \textbf{Control Parameter} & \textbf{Transition} \\
+\midrule
+Water & Temperature & Liquid $\leftrightarrow$ Gas \\
+Iron & Temperature & Ferromagnetic $\leftrightarrow$ Paramagnetic \\
+Superconductor & Temperature & Superconducting $\leftrightarrow$ Normal \\
+Binary Alloy & Composition & Mixed $\leftrightarrow$ Separated \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{First-Order Transitions}
+
+Examples are water boiling and ice melting. Features: latent heat,
+discontinuous order parameter, coexistence of phases. Correlation
+lengths remain finite.
+
+\subsection{Continuous (Second-Order) Transitions}
+
+Examples are the Curie transition in a magnet, the critical point of
+liquid-gas systems, and many quantum phase transitions. Features: no
+latent heat, divergent correlation length, scale invariance. These are
+the transitions relevant for CFT.
+
+%=============================================================
+\section{F.2 Order Parameters}
+
+The central concept of Landau theory is the order parameter, which
+distinguishes phases.
+
+\subsection{Ferromagnet}
+
+The magnetization is
+\begin{equation}
+  M = \frac{1}{N} \sum_i s_i ,
+\end{equation}
+where $s_i$ denotes a spin. Above the critical temperature,
+$\langle M \rangle = 0$; below it, $\langle M \rangle \neq 0$.
+
+\subsection{Liquid-Gas System}
+
+The order parameter is
+\begin{equation}
+  \phi = \rho - \rho_c ,
+\end{equation}
+where $\rho_c$ is the critical density.
+
+%=============================================================
+\section{F.3 Landau Theory}
+
+Landau proposed expanding the free energy in powers of the order
+parameter. For a scalar order parameter,
+\begin{equation}
+  F(M) = F_0 + a\,(T - T_c)\, M^2 + b\, M^4 + \cdots ,
+  \qquad b > 0 .
+\end{equation}
+Assume $a > 0$ and $b > 0$.
+
+\subsection{Above the Critical Temperature}
+
+When $T > T_c$, the coefficient of $M^2$ is positive. The minimum is
+at
+\begin{equation}
+  M = 0 ,
+\end{equation}
+and the symmetry remains unbroken.
+
+\subsection{Below the Critical Temperature}
+
+When $T < T_c$, the coefficient of $M^2$ becomes negative. The minimum
+occurs at
+\begin{equation}
+  M = \pm\sqrt{\frac{a\,(T_c - T)}{2b}} ,
+  % TODO: verify formula against source image — the Landau-theory
+  % minimum and its numerical factors.
+\end{equation}
+and the symmetry is spontaneously broken.
+
+%=============================================================
+\section{F.4 Mean-Field Critical Exponents}
+
+Near the critical point, the order parameter behaves as
+\begin{equation}
+  M \sim (T_c - T)^\beta .
+\end{equation}
+Landau theory predicts
+\begin{equation}
+  \beta = \frac{1}{2} .
+\end{equation}
+Similarly, the susceptibility diverges as
+$\chi \sim |T - T_c|^{-\gamma}$ with
+\begin{equation}
+  \gamma = 1 ,
+\end{equation}
+and the correlation length diverges as $\xi \sim |T - T_c|^{-\nu}$
+with
+\begin{equation}
+  \nu = \frac{1}{2} .
+\end{equation}
+These are the mean-field exponents.
+
+%=============================================================
+\section{F.5 Experimental Failure of Mean-Field Theory}
+
+Measured exponents differ. For the 3D Ising universality class, mean
+field predicts $\beta = 1/2$, $\gamma = 1$, $\nu = 1/2$, whereas
+experiment and simulations give
+\begin{equation}
+  \beta \approx 0.33, \qquad
+  \gamma \approx 1.24, \qquad
+  \nu \approx 0.63 .
+  % TODO: verify formula against source image — the precise measured
+  % 3D Ising exponents quoted in the source.
+\end{equation}
+Therefore fluctuations matter. Landau theory is incomplete.
+
+%=============================================================
+\section{F.6 Correlation Functions}
+
+Define the connected correlation function
+\begin{equation}
+  G(r) = \langle \sigma(x)\, \sigma(0) \rangle
+    - \langle \sigma \rangle^2 ,
+  \qquad r = |x| .
+\end{equation}
+This measures how strongly distant parts of the system communicate.
+
+\subsection{Away from Criticality}
+
+Typically,
+\begin{equation}
+  G(r) \sim \frac{e^{-r/\xi}}{r^{d-2}} ,
+\end{equation}
+where $\xi$ is the correlation length. Information propagates only
+over finite distances.
+
+%=============================================================
+\section{F.7 Correlation Length}
+
+The quantity $\xi$ is one of the most important observables. Physically
+it is the typical size of correlated regions, or clusters, in the
+system. Near criticality,
+\begin{equation}
+  \xi \sim |T - T_c|^{-\nu} \longrightarrow \infty .
+\end{equation}
+The exponent $\nu$ is universal.
+
+%=============================================================
+\section{F.8 Why Scale Invariance Appears}
+
+Suppose $\xi$ is finite. One can distinguish distances much smaller
+than $\xi$ from distances much larger than $\xi$: there exists a
+preferred scale. At the critical point, $\xi \to \infty$ and no
+characteristic length remains. The system cannot distinguish one scale
+from another. Therefore scale invariance emerges at criticality.
+
+%=============================================================
+\section{F.9 Power Laws}
+
+Because no length scale exists, correlators cannot decay
+exponentially. Instead,
+\begin{equation}
+  G(r) \sim \frac{1}{r^{d-2+\eta}} ,
+\end{equation}
+where $\eta$ is another critical exponent. Power-law decay replaces
+exponential decay. In summary, away from criticality,
+$G(r) \sim e^{-r/\xi}$, while at criticality, $G(r) \sim r^{-(d-2+\eta)}$.
+Power laws are the hallmark of criticality.
+
+%=============================================================
+\section{F.10 Universality}
+
+A remarkable experimental observation is that different microscopic
+systems exhibit identical critical exponents. Examples are the fluid
+critical point, the uniaxial magnet, and the binary alloy, which all
+share the same exponents within experimental accuracy. The
+long-distance theory forgets microscopic details. Only a few properties
+matter: the dimension $d$, the symmetry group, and the number of
+order-parameter components.
+
+%=============================================================
+\section{F.11 Universality Classes}
+
+\subsection{Ising Class}
+
+Symmetry: $\mathbb{Z}_2$. Examples: magnetic spins $s_i = \pm 1$ and
+lattice gas models.
+
+\subsection{XY Class}
+
+Symmetry: $O(2)$. Examples: superfluids and thin superconductors.
+
+\subsection{Heisenberg Class}
+
+Symmetry: $O(3)$. Examples: isotropic magnets.
+
+%=============================================================
+\section{F.12 The Renormalization Group Picture}
+
+Recall that coupling constants flow with scale. A theory corresponds
+to a point in coupling space. As we change resolution, the couplings
+change. The evolution is described by the beta functions,
+\begin{equation}
+  \mu \frac{dg_i}{d\mu} = \beta_i(g) .
+\end{equation}
+
+%=============================================================
+\section{F.13 Fixed Points}
+
+A fixed point satisfies
+\begin{equation}
+  \beta_i(g_*) = 0 .
+\end{equation}
+At such a point, the couplings no longer run, no running remains, and
+no characteristic scale survives. Fixed points are scale invariant.
+
+%=============================================================
+\section{F.14 Relevant, Irrelevant and Marginal Operators}
+
+Consider perturbing a fixed point by an operator $\mathcal{O}$ of
+dimension $\Delta$,
+\begin{equation}
+  S \;\longrightarrow\; S + g \int d^d x\, \mathcal{O}(x) .
+\end{equation}
+Under a change of scale, the coupling flows as
+$g(\mu) \sim \mu^{d-\Delta}$. If $\Delta < d$, the coupling grows and
+the operator is called \textbf{relevant}. If $\Delta > d$, the
+coupling shrinks and the operator is \textbf{irrelevant}. If
+$\Delta = d$, the operator is \textbf{marginal}.
+
+%=============================================================
+\section{F.15 Wilson-Fisher Fixed Point}
+
+The most famous example. Start with $\phi^4$ theory,
+\begin{equation}
+  S = \int d^d x\,
+    \left[
+      \frac{1}{2}(\partial_\mu\phi)(\partial^\mu\phi)
+      + \frac{1}{2} m^2 \phi^2 + \frac{g}{4!}\, \phi^4
+    \right].
+\end{equation}
+Near $d = 4 - \epsilon$ dimensions, one finds a nontrivial fixed
+point at
+\begin{equation}
+  g_* = \frac{16\pi^2}{3}\,\epsilon + O(\epsilon^2) .
+  % TODO: verify formula against source image — coefficient of the
+  % Wilson-Fisher fixed point coupling.
+\end{equation}
+This fixed point describes Ising magnets, binary mixtures, and
+numerous experiments, and is an interacting conformal field theory.
+
+%=============================================================
+\section{F.16 Scaling Operators}
+
+Near a fixed point we diagonalize the RG flow. Operators satisfy
+\begin{equation}
+  \mathcal{O}_i(\lambda x) = \lambda^{-\Delta_i}\, \mathcal{O}_i(x) .
+\end{equation}
+The numbers $\Delta_i$ are scaling dimensions. These become the basic
+observables of a CFT. The corresponding RG eigenvalues are
+$y_i = d - \Delta_i$: positive for relevant operators, negative for
+irrelevant ones.
+
+%=============================================================
+\section{F.17 Emergence of Conformal Symmetry}
+
+Scale invariance appears automatically at fixed points. Why conformal
+symmetry? In many theories the trace of the stress tensor takes the
+form
+\begin{equation}
+  T^\mu{}_\mu = \partial_\mu V^\mu ,
+\end{equation}
+where $V^\mu$ is the virial current. If the virial current can be
+improved away, i.e.\ if $V^\mu = \partial_\nu L^{\nu\mu}$ for some
+local tensor $L^{\nu\mu}$, then the stress tensor can be made
+traceless and special conformal symmetry emerges. The fixed point
+becomes a CFT.
+
+%=============================================================
+\section{F.18 Zamolodchikov and Polchinski}
+
+In two dimensions, Zamolodchikov's $c$-theorem states that there
+exists a function $c(g)$ of the couplings that decreases monotonically
+along RG flows,
+\begin{equation}
+  \mu \frac{dc}{d\mu} \leq 0 ,
+\end{equation}
+and equals the central charge at fixed points. Polchinski showed that
+in two dimensions, scale invariance implies conformal invariance under
+broad conditions. This theorem explains why virtually every critical
+2D system becomes a 2D CFT.
+
+%=============================================================
+\section{F.19 Modern Bootstrap Viewpoint}
+
+The conformal bootstrap abandons microscopic details entirely. One
+starts with scaling dimensions $\Delta_i$, OPE coefficients
+$C_{ijk}$, and conformal symmetry. Nothing else is needed. Critical
+phenomena become equivalent to solving a conformal field theory.
+
+\subsection{The Ising Model Example}
+
+The modern bootstrap determines the 3D Ising dimensions
+\begin{equation}
+  \Delta_\sigma \approx 0.5181489, \qquad
+  \Delta_\epsilon \approx 1.412625 ,
+  % TODO: verify formula against source image — the precise bootstrap
+  % values quoted in the source.
+\end{equation}
+to extraordinarily high precision. These correspond to critical
+exponents measured experimentally.
+
+%=============================================================
+\section{F.20 Critical Exponents and Scaling Dimensions}
+
+The relation between RG and CFT can be made explicit. For the Ising
+model, the order parameter operator $\sigma$ has scaling dimension
+$\Delta_\sigma$, and the energy operator $\epsilon$ has scaling
+dimension $\Delta_\epsilon$. Critical exponents can be expressed
+entirely in terms of these dimensions. For example,
+\begin{equation}
+  \eta = 2\Delta_\sigma - d + 2, \qquad
+  \nu = \frac{1}{d - \Delta_\epsilon}, \qquad
+  \beta = \nu\, \Delta_\sigma .
+  % TODO: verify formula against source image — the exponent--dimension
+  % relations as stated in the source.
+\end{equation}
+Thus the language of statistical mechanics becomes the language of
+CFT.
+
+%=============================================================
+\section{F.21 Summary}
+
+Critical phenomena provide the most important physical realization of
+conformal field theory. The logical chain is
+\begin{equation}
+  \text{critical point}
+  \;\longrightarrow\;
+  \xi \to \infty
+  \;\longrightarrow\;
+  \text{scale invariance}
+  \;\longrightarrow\;
+  \text{RG fixed point}
+  \;\longrightarrow\;
+  \text{CFT}.
+  % TODO: verify formula against source image — the summary chain is
+  % an equation image in the source.
+\end{equation}
+Key concepts introduced: order parameters, Landau theory, correlation
+functions, correlation length, critical exponents, universality, RG
+fixed points, scaling operators, and conformal symmetry. The central
+lesson is that a critical point is described by a conformal field
+theory: the long-distance physics of a continuous phase transition is
+a CFT.
+
+This viewpoint historically motivated much of conformal field theory
+and remains one of its most important modern applications, connecting
+quantum field theory, statistical mechanics, condensed matter physics,
+and the conformal bootstrap program.
+
+\end{document}

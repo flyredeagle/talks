@@ -1,0 +1,423 @@
+%=============================================================
+%  APPENDIX E: The Conformal Algebra: From Symmetry
+%              Generators to Operator Relations
+%  Source: Gmail, "module 3 appendix E", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix E: The Conformal Algebra: From Symmetry Generators to Operator Relations}}
+\renewcommand{\cftModule}{Module 3, Appendix E}
+
+\begin{document}
+
+\title{Appendix E\\ \large The Conformal Algebra: From Symmetry Generators to Operator Relations}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of This Appendix}
+
+Modules 1 and 2 introduced conformal symmetry geometrically and
+derived the generators $\{P_\mu, M_{\mu\nu}, D, K_\mu\}$. Before
+beginning the representation theory of Module 4, it is useful to
+revisit the conformal algebra from a quantum-field-theoretic
+perspective. This appendix serves three purposes: derive the conformal
+generators as differential operators acting on fields, derive the full
+conformal algebra explicitly, and interpret the algebra in a way that
+directly leads to primary operators and conformal multiplets.
+
+This appendix is deliberately placed at the end of Module 3 because it
+unifies spacetime symmetries (Module 1), geometry (Module 2), and Ward
+identities (Appendix~D) into a single operator framework.
+
+We use the conventions $\eta_{\mu\nu} = \mathrm{diag}(-,+,+,+)$,
+$P_\mu = i\partial_\mu$,
+$M_{\mu\nu} = i(x_\mu\partial_\nu - x_\nu\partial_\mu)$,
+$D = -ix\cdot\partial$, and
+$K_\mu = i(2x_\mu x\cdot\partial - x^2\partial_\mu)$.
+
+%=============================================================
+\section{E.1 Symmetry Generators in Quantum Field Theory}
+
+Recall that every continuous symmetry possesses a conserved charge
+\begin{equation}
+  Q = \int d^{d-1}x\, j^0(x) .
+\end{equation}
+The action of the symmetry on an operator is given by the commutator,
+\begin{equation}
+  \delta \mathcal{O}(x) = i\,[Q, \mathcal{O}(x)] ,
+  % TODO: verify formula against source image — the factor of $i$ in
+  % the charge--operator commutator depends on convention; Module 1
+  % uses $[P_\mu, \phi(x)] = -i\partial_\mu\phi(x)$.
+\end{equation}
+so spacetime symmetries are realized through the operators
+$\{P_\mu, M_{\mu\nu}, D, K_\mu\}$, which act on local fields.
+
+%=============================================================
+\section{E.2 Differential Operator Representation}
+
+Consider a scalar field $\phi(x)$. The symmetry generators can be
+represented as differential operators acting on functions of
+spacetime.
+
+\subsection{Translations}
+
+Infinitesimal translation: $x^\mu \to x^\mu + a^\mu$. A scalar field
+transforms as $\phi(x) \to \phi(x - a)$, so
+\begin{equation}
+  \delta\phi(x) = -a^\mu \partial_\mu \phi(x) .
+\end{equation}
+Comparing with $\delta\phi = i a^\mu [P_\mu, \phi]$ gives the
+differential operator
+\begin{equation}
+  P_\mu = i\partial_\mu .
+\end{equation}
+
+\subsection{Rotations}
+
+Infinitesimal rotation:
+$x^\mu \to x^\mu + \omega^\mu{}_\nu x^\nu$ with
+$\omega_{\mu\nu} = -\omega_{\nu\mu}$. The generator becomes
+\begin{equation}
+  M_{\mu\nu} = i\bigl(x_\mu\partial_\nu - x_\nu\partial_\mu\bigr) .
+\end{equation}
+
+\subsection{Dilatations}
+
+Scale transformation: $x^\mu \to \lambda x^\mu$. Infinitesimally,
+with $\lambda = 1 + \epsilon$,
+\begin{equation}
+  \delta x^\mu = \epsilon\, x^\mu .
+\end{equation}
+The generator is
+\begin{equation}
+  D = -i\, x^\mu \partial_\mu = -i\, x\cdot\partial .
+\end{equation}
+For now we ignore intrinsic scaling dimensions and focus on geometry.
+
+\subsection{Special Conformal Transformations}
+
+Infinitesimally, a special conformal transformation acts as
+\begin{equation}
+  \delta x^\mu = 2(b\cdot x)\, x^\mu - b^\mu x^2 .
+\end{equation}
+The generator is
+\begin{equation}
+  K_\mu = i\bigl(2x_\mu\, x\cdot\partial - x^2 \partial_\mu\bigr) .
+\end{equation}
+
+%=============================================================
+\section{E.3 The Structure of the Conformal Group}
+
+The complete set of generators is
+$\{P_\mu, M_{\mu\nu}, D, K_\mu\}$. Counting dimensions: translations
+contribute $d$ generators, rotations $d(d-1)/2$, dilatation $1$, and
+special conformal transformations $d$. The total is
+\begin{equation}
+  d + \frac{d(d-1)}{2} + 1 + d = \frac{(d+1)(d+2)}{2} .
+\end{equation}
+In $d = 4$ dimensions this gives $15$ generators.
+
+%=============================================================
+\section{E.4 Review of the Poincar\'e Algebra}
+
+The translation generators satisfy
+\begin{equation}
+  [P_\mu, P_\nu] = 0 .
+\end{equation}
+The Lorentz algebra is
+\begin{equation}
+  [M_{\mu\nu}, M_{\rho\sigma}] = i\bigl(
+    \eta_{\nu\rho} M_{\mu\sigma} - \eta_{\mu\rho} M_{\nu\sigma}
+    - \eta_{\nu\sigma} M_{\mu\rho} + \eta_{\mu\sigma} M_{\nu\rho}
+  \bigr) .
+\end{equation}
+The mixed commutator is
+\begin{equation}
+  [M_{\mu\nu}, P_\rho]
+  = i\bigl(\eta_{\nu\rho} P_\mu - \eta_{\mu\rho} P_\nu\bigr) .
+\end{equation}
+These relations appear in every relativistic quantum field theory.
+
+%=============================================================
+\section{E.5 Derivation of $[D, P_\mu] = iP_\mu$}
+
+Let the operators act on a test function $f(x)$. Compute
+\begin{equation}
+  D P_\mu f = -i\, x\cdot\partial\,(i\partial_\mu f)
+  = x^\nu \partial_\nu \partial_\mu f ,
+\end{equation}
+and
+\begin{equation}
+  P_\mu D f = i\partial_\mu(-i\, x^\nu \partial_\nu f)
+  = \partial_\mu f + x^\nu \partial_\mu \partial_\nu f .
+\end{equation}
+Subtracting,
+\begin{equation}
+  [D, P_\mu]\, f = -\, \partial_\mu f = i P_\mu f ,
+\end{equation}
+since $P_\mu = i\partial_\mu$. Hence
+\begin{equation}
+  [D, P_\mu] = iP_\mu .
+\end{equation}
+
+\subsection{Physical Meaning}
+
+Translations increase scaling dimension by one unit. Later this
+implies that $P_\mu$ creates descendants from primaries: acting with
+$P_\mu$ on a primary operator of dimension $\Delta$ produces an
+operator of dimension $\Delta + 1$.
+
+%=============================================================
+\section{E.6 Derivation of $[D, K_\mu] = -iK_\mu$}
+
+Use $D = -ix\cdot\partial$ and
+$K_\mu = i(2x_\mu x\cdot\partial - x^2\partial_\mu)$. Evaluating the
+commutator on a test function, the terms with two derivatives cancel
+except for the contribution of $\partial$ acting on the explicit
+factors of $x$, and one obtains
+\begin{equation}
+  [D, K_\mu] = -iK_\mu .
+\end{equation}
+
+\subsection{Interpretation}
+
+Whereas $P_\mu$ raises dimension, $K_\mu$ lowers dimension by one
+unit.
+
+%=============================================================
+\section{E.7 Derivation of $[K_\mu, P_\nu]$}
+
+This is the crucial conformal commutator. Using the differential
+operators $K_\mu = i(2x_\mu x\cdot\partial - x^2\partial_\mu)$ and
+$P_\nu = i\partial_\nu$, one finds
+\begin{equation}
+  [K_\mu, P_\nu] = 2i\bigl(\eta_{\mu\nu} D - M_{\mu\nu}\bigr) .
+\end{equation}
+This relation closes the algebra and distinguishes conformal symmetry
+from ordinary scale symmetry.
+
+%=============================================================
+\section{E.8 Lorentz Transformation of $K_\mu$}
+
+Since $K_\mu$ carries one spacetime index, it transforms as a vector
+under Lorentz transformations:
+\begin{equation}
+  [M_{\mu\nu}, K_\rho]
+  = i\bigl(\eta_{\nu\rho} K_\mu - \eta_{\mu\rho} K_\nu\bigr) .
+\end{equation}
+Similarly, $P_\mu$ transforms as a vector,
+$[M_{\mu\nu}, P_\rho] = i(\eta_{\nu\rho} P_\mu - \eta_{\mu\rho}
+P_\nu)$.
+
+%=============================================================
+\section{E.9 Commutators Among Special Conformal Generators}
+
+Using explicit differential operators, all terms cancel. Thus
+\begin{equation}
+  [K_\mu, K_\nu] = 0 .
+\end{equation}
+The $K_\mu$ generate an Abelian subalgebra. Similarly,
+$[P_\mu, P_\nu] = 0$.
+
+%=============================================================
+\section{E.10 The Full Conformal Algebra}
+
+Collecting everything, the conformal algebra is
+\begin{align}
+  [P_\mu, P_\nu] &= 0, \\
+  [K_\mu, K_\nu] &= 0, \\
+  [D, P_\mu] &= iP_\mu, \\
+  [D, K_\mu] &= -iK_\mu, \\
+  [D, M_{\mu\nu}] &= 0, \\
+  [M_{\mu\nu}, P_\rho]
+    &= i\bigl(\eta_{\nu\rho} P_\mu - \eta_{\mu\rho} P_\nu\bigr), \\
+  [M_{\mu\nu}, K_\rho]
+    &= i\bigl(\eta_{\nu\rho} K_\mu - \eta_{\mu\rho} K_\nu\bigr), \\
+  [M_{\mu\nu}, M_{\rho\sigma}] &= i\bigl(
+    \eta_{\nu\rho} M_{\mu\sigma} - \eta_{\mu\rho} M_{\nu\sigma}
+    - \eta_{\nu\sigma} M_{\mu\rho} + \eta_{\mu\sigma} M_{\nu\rho}
+  \bigr), \\
+  [K_\mu, P_\nu] &= 2i\bigl(\eta_{\mu\nu} D - M_{\mu\nu}\bigr),
+\end{align}
+with $M_{\mu\nu} = -M_{\nu\mu}$.
+
+%=============================================================
+\section{E.11 Action on Primary Operators}
+
+Consider a scalar operator $\mathcal{O}(x)$ of scaling dimension
+$\Delta$. A primary operator satisfies
+\begin{equation}
+  [K_\mu, \mathcal{O}(0)] = 0
+\end{equation}
+and
+\begin{equation}
+  [D, \mathcal{O}(0)] = -i\Delta\, \mathcal{O}(0) .
+  % TODO: verify formula against source image — sign convention of the
+  % dilatation commutator at the origin.
+\end{equation}
+The number $\Delta$ is the scaling dimension.
+
+%=============================================================
+\section{E.12 Descendant Operators}
+
+Act on the primary using $P_\mu$. The first descendant is
+\begin{equation}
+  P_\mu \mathcal{O}(0), \qquad \Delta + 1,
+\end{equation}
+the second descendant is
+\begin{equation}
+  P_\mu P_\nu \mathcal{O}(0), \qquad \Delta + 2,
+\end{equation}
+the third descendant is
+\begin{equation}
+  P_\mu P_\nu P_\rho \mathcal{O}(0), \qquad \Delta + 3,
+\end{equation}
+and so forth. All descendants are generated by repeated action of
+translations.
+
+%=============================================================
+\section{E.13 Analogy with Angular Momentum}
+
+There is a deep analogy between the conformal algebra and angular
+momentum:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Angular Momentum} & \textbf{Conformal Algebra} \\
+\midrule
+$J_+$ (raising) & $P_\mu$ \\
+$J_-$ (lowering) & $K_\mu$ \\
+$J_3$ & $D$ \\
+Highest-weight state & Primary operator \\
+Descendants & Multiplet states \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This analogy is the foundation of conformal representation theory.
+
+%=============================================================
+\section{E.14 The $\mathfrak{sl}(2,\mathbb{R})$ Subalgebra}
+
+Choose a fixed direction with unit vector $n^\mu$, $n^2 = 1$, and
+define
+\begin{equation}
+  L_{-1} = n\cdot P, \qquad L_0 = D, \qquad L_1 = n\cdot K .
+\end{equation}
+These satisfy
+\begin{align}
+  [L_0, L_{-1}] &= iL_{-1}, \\
+  [L_0, L_1] &= -iL_1, \\
+  [L_1, L_{-1}] &= 2iL_0,
+  % TODO: verify formula against source image — the precise
+  % normalisation of the $\mathfrak{sl}(2,\mathbb{R})$ generators and
+  % their commutators.
+\end{align}
+i.e.\ $[L_m, L_n] = i(m-n) L_{m+n}$ for $m, n \in \{-1, 0, 1\}$.
+These are precisely the commutation relations of
+$\mathfrak{sl}(2,\mathbb{R})$. Much of conformal representation theory
+can be understood through this subalgebra.
+
+%=============================================================
+\section{E.15 Quadratic Casimir}
+
+A Lie algebra possesses Casimir operators that commute with
+everything. For the conformal algebra, the quadratic Casimir may be
+written in terms of the generators as
+\begin{equation}
+  C_2 = D(D - d) + \tfrac{1}{2} M_{\mu\nu}M^{\mu\nu}
+    - \tfrac{1}{2}\{P_\mu, K^\mu\} ,
+  % TODO: verify formula against source image — the explicit form of
+  % the quadratic Casimir operator.
+\end{equation}
+up to conventions. Casimir eigenvalues classify representations. For a
+primary operator of dimension $\Delta$ and spin $\ell$,
+\begin{equation}
+  C_2 = \Delta(\Delta - d) + \ell(\ell + d - 2) .
+  % TODO: verify formula against source image — the Casimir eigenvalue
+  % for a spinning primary.
+\end{equation}
+This formula later becomes the basis of conformal blocks.
+
+%=============================================================
+\section{E.16 Relation to the Embedding Space}
+
+Module 2 showed that the conformal group in $d$-dimensional Euclidean
+space is $SO(d+1,1)$. We can combine the generators into the
+antisymmetric generators $J_{AB}$, $A, B = -1, 0, 1, \dots, d$, of
+$SO(d+1,1)$. The conformal algebra then becomes
+\begin{equation}
+  [J_{AB}, J_{CD}] = i\bigl(
+    \eta_{AC} J_{BD} - \eta_{AD} J_{BC}
+    - \eta_{BC} J_{AD} + \eta_{BD} J_{AC}
+  \bigr) ,
+\end{equation}
+which is simply the Lorentz algebra in $d+2$ dimensions.
+
+%=============================================================
+\section{E.17 Highest-Weight Structure of the Vacuum}
+
+The vacuum satisfies
+\begin{equation}
+  P_\mu |0\rangle = 0, \qquad
+  M_{\mu\nu} |0\rangle = 0, \qquad
+  D |0\rangle = 0, \qquad
+  K_\mu |0\rangle = 0 .
+\end{equation}
+Primary states are constructed above the vacuum, and the entire
+Hilbert space decomposes into conformal multiplets. This is the
+fundamental viewpoint of modern CFT.
+
+%=============================================================
+\section{E.18 Why the Algebra Matters}
+
+Once the conformal algebra is known, two-point functions are fixed,
+three-point functions are fixed, descendant operators are determined,
+conformal blocks can be computed, and bootstrap equations can be
+formulated. In many respects, the conformal algebra is the theory:
+\begin{equation}
+  \text{conformal algebra}
+  \;\Longrightarrow\;
+  \text{all correlators}.
+  % TODO: verify formula against source image — the source states this
+  % implication as an equation image.
+\end{equation}
+
+%=============================================================
+\section{E.19 Exercises}
+
+\begin{enumerate}
+  \item Verify explicitly that $[P_\mu, P_\nu] = 0$.
+  \item Derive $[D, P_\mu] = iP_\mu$ using the differential operators.
+  \item Show that $[K_\mu, K_\nu] = 0$.
+  \item Compute the number of conformal generators in $d = 2$,
+    $d = 3$, and $d = 4$ dimensions.
+  \item Show that $P_\mu$ raises the scaling dimension by one unit.
+  \item Show that $K_\mu$ lowers the scaling dimension by one unit.
+  \item Derive the $\mathfrak{sl}(2,\mathbb{R})$ subalgebra from the
+    conformal algebra.
+  \item Compute the quadratic Casimir eigenvalue for a scalar primary.
+\end{enumerate}
+
+%=============================================================
+\section{Summary}
+
+The conformal algebra is generated by $\{P_\mu, M_{\mu\nu}, D,
+K_\mu\}$. Its defining structure is the commutator
+$[K_\mu, P_\nu] = 2i(\eta_{\mu\nu} D - M_{\mu\nu})$. Primary operators
+satisfy $[K_\mu, \mathcal{O}(0)] = 0$ and
+$[D, \mathcal{O}(0)] = -i\Delta\, \mathcal{O}(0)$, while descendants
+are generated through repeated action of $P_\mu$.
+
+This algebraic structure transforms conformal field theory from a
+study of correlation functions into a problem in representation theory
+and provides the direct bridge into \textbf{Module 4: Conformal
+Algebra and Representation Theory}, where the concepts of primaries,
+descendants, conformal multiplets, radial quantization, and
+highest-weight representations are developed rigorously.
+
+\end{document}

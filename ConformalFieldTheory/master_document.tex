@@ -1,0 +1,171 @@
+%=============================================================
+%  MASTER DOCUMENT — Graduate Course on Conformal Field Theory
+%  Compiles the syllabus, Modules 1–4 with their appendices, and the
+%  advanced deep dives (Modules 1–3 deep dives + Module 4 preparation)
+%  as one PDF
+%  Usage: pdflatex master_document.tex  (twice for ToC)
+%
+%  Adapted from QuantumMechanics/paradigm-systems/master_document.tex.
+%  The chapter files are standalone documents; the `standalone'
+%  package (default options) makes \input skip their preambles
+%  when included here. Do NOT use subpreambles=true: the chapter
+%  preambles all \input the same shared preamble.tex, and loading
+%  it again would raise duplicate-\newcommand errors.
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{preamble.tex}
+\renewcommand{\cftModule}{Modules 1--4}
+\usepackage{standalone}
+
+\begin{document}
+
+%--- Title page
+\begin{titlepage}
+\pagecolor{darkblue}
+\color{white}
+\vspace*{2cm}
+\begin{center}
+  {\fontsize{28}{34}\selectfont\bfseries Conformal Field Theory}\\[0.4cm]
+  {\fontsize{18}{24}\selectfont\bfseries Graduate Course}\\[0.6cm]
+  {\color{accentgold}\rule{10cm}{2pt}}\\[0.6cm]
+  {\large\bfseries Foundations, Two-Dimensional CFT, Bootstrap and Holography}\\[0.3cm]
+  {\LARGE\bfseries Modules 1--4}\\[0.3cm]
+  {\large\itshape Symmetries, Geometry of Conformal Transformations,\\[0.1cm]
+  Quantum Field Theory Background,\\[0.1cm]
+  and Conformal Algebra and Representation Theory}\\[0.4cm]
+  {\color{accentgold}\rule{10cm}{1pt}}\\[0.8cm]
+  {\normalsize 7 + 12 + 12 + 12 Lectures}\\[0.2cm]
+  {\normalsize Appendices A--F (Module 1), A--E (Module 2), A--I (Module 3),\\[0.1cm]
+  Summary + A--F incl.\ A Extensions (Module 4)}\\[0.2cm]
+  {\normalsize Advanced Deep Dives and Module 4 Preparation}\\[0.2cm]
+  {\normalsize From Lie Groups to the Conformal Algebra}\\[1.6cm]
+  \begin{tabular}{@{}cl@{}}
+    \toprule
+    \textbf{Part} & \textbf{Title} \\
+    \midrule
+    Syllabus & Course syllabus --- Modules 1--30 \\
+    Module 1 & Symmetries in Classical and Quantum Physics \\
+    Appendix A & Complete Solutions to Module 1 Exercises \\
+    Appendix B & Noether Derivation of Dilatation and Conformal Currents \\
+    Appendix C & Full Derivation of the Conformal Algebra \\
+    Appendix D & Worked Examples and Exercises on the Conformal Algebra \\
+    Appendix E & Why Mass Breaks Scale Invariance in Free Field Theory \\
+    Appendix F & When Scale Invariance Does Not Imply Conformal Invariance \\
+    Module 2 & Geometry of Conformal Transformations \\
+    Appendix A & Complete Derivation of the Conformal Killing Equation \\
+    Appendix B & Solution of the Conformal Killing Equation and Liouville's Theorem \\
+    Appendix C & Worked Geometry of Inversions and Special Conformal Transformations \\
+    Appendix D & Full Derivation of the Embedding Space Formalism \\
+    Appendix E & Exercises and Complete Solutions \\
+    Module 3 & Quantum Field Theory Background for Conformal Field Theory \\
+    Appendix A & Gaussian Path Integrals and Functional Determinants \\
+    Appendix B & Green Functions and Propagators in Position Space \\
+    Appendix C & Wick's Theorem and Correlation Functions \\
+    Appendix D & Ward Identities: The Quantum Implementation of Symmetry \\
+    Appendix E & The Conformal Algebra: From Symmetry Generators to Operator Relations \\
+    Appendix F & Critical Phenomena, Universality, and the Emergence of CFT \\
+    Appendix G & Free Massless Fields as Proto-Conformal Field Theories \\
+    Appendix H & Operator Product Expansions \\
+    Appendix I & Euclidean vs Lorentzian QFT: Wick Rotation, Reflection Positivity \\
+    Module 4 & Conformal Algebra and Representation Theory \\
+    App. Summary & Module 4 Appendix Summary and Roadmap (A--P / A--L) \\
+    Appendix A & Full Derivation of Radial Quantization \\
+    Appendix A Ext. & Radial Quantization: Worked Examples and Problems \\
+    Appendix B & Complete Proof of the State-Operator Correspondence \\
+    Appendix C & Highest-Weight Representations and Verma Modules \\
+    Appendix D & Descendant Counting, Multiplet Structure, Characters, Null States \\
+    Appendix E & Hermiticity, Radial Conjugation, Reflection Positivity \\
+    Appendix F & Unitarity Bounds in Conformal Field Theory \\
+    Deep Dives & Advanced Deep-Dive Topics, Modules 1--3 \\
+    M4 Prep. & Module 4 Preparation: Representation Theory and Bootstrap \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+\vfill
+{\color{accentgold}\rule{10cm}{0.8pt}}\\[0.3cm]
+{\small\itshape Prerequisites: Classical mechanics, electrodynamics,
+special relativity, basic quantum mechanics}
+\end{titlepage}
+
+\nopagecolor
+\color{black}
+
+\tableofcontents
+\newpage
+
+%=============================================================
+\input{syllabus/cft_syllabus.tex}
+\newpage
+\input{module-1/module1.tex}
+\newpage
+\input{module-1/appendix-a.tex}
+\newpage
+\input{module-1/appendix-b.tex}
+\newpage
+\input{module-1/appendix-c.tex}
+\newpage
+\input{module-1/appendix-d.tex}
+\newpage
+\input{module-1/appendix-e.tex}
+\newpage
+\input{module-1/appendix-f.tex}
+\newpage
+\input{module-2/module2.tex}
+\newpage
+\input{module-2/appendix-a.tex}
+\newpage
+\input{module-2/appendix-b.tex}
+\newpage
+\input{module-2/appendix-c.tex}
+\newpage
+\input{module-2/appendix-d.tex}
+\newpage
+\input{module-2/appendix-e.tex}
+\newpage
+\input{module-3/module3.tex}
+\newpage
+\input{module-3/appendix-a.tex}
+\newpage
+\input{module-3/appendix-b.tex}
+\newpage
+\input{module-3/appendix-c.tex}
+\newpage
+\input{module-3/appendix-d.tex}
+\newpage
+\input{module-3/appendix-e.tex}
+\newpage
+\input{module-3/appendix-f.tex}
+\newpage
+\input{module-3/appendix-g.tex}
+\newpage
+\input{module-3/appendix-h.tex}
+\newpage
+\input{module-3/appendix-i.tex}
+\newpage
+\input{module-4/module4.tex}
+\newpage
+\input{module-4/appendix-summary.tex}
+\newpage
+\input{module-4/appendix-a.tex}
+\newpage
+\input{module-4/appendix-a-extensions.tex}
+\newpage
+\input{module-4/appendix-b.tex}
+\newpage
+\input{module-4/appendix-c.tex}
+\newpage
+\input{module-4/appendix-d.tex}
+\newpage
+\input{module-4/appendix-e.tex}
+\newpage
+\input{module-4/appendix-f.tex}
+\newpage
+\input{deep-dives/m1-deep-dives.tex}
+\newpage
+\input{deep-dives/m2-deep-dives.tex}
+\newpage
+\input{deep-dives/m3-deep-dives.tex}
+\newpage
+\input{deep-dives/m4-preparation.tex}
+
+\end{document}

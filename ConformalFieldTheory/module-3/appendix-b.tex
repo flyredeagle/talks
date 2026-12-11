@@ -1,0 +1,403 @@
+%=============================================================
+%  APPENDIX B: Green Functions and Propagators in
+%              Position Space
+%  Source: Gmail, "module 3 appendix B", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix B: Green Functions and Propagators in Position Space}}
+\renewcommand{\cftModule}{Module 3, Appendix B}
+
+\begin{document}
+
+\title{Appendix B\\ \large Green Functions and Propagators in Position Space}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of This Appendix}
+
+In conformal field theory, essentially every calculation begins with a
+Green function. Two-point functions, propagators, and later conformal
+correlators are all manifestations of the same object. This appendix
+develops Green functions from first principles, fundamental solutions
+of the Laplacian, massless and massive propagators, Fourier-space
+methods, dimension-dependent behaviour, scale invariance and power
+laws, and the connection between propagators and CFT correlators.
+
+This material is foundational for Wick's theorem (Appendix~C), OPEs
+(Appendix~H), conformal correlators (Module 5), radial quantization,
+and the conformal bootstrap.
+
+%=============================================================
+\section{B.1 What is a Green Function?}
+
+Consider a linear differential equation
+\begin{equation}
+  \mathcal{L}\, \phi(x) = f(x) ,
+\end{equation}
+where $\mathcal{L}$ is some differential operator. Examples include
+the Laplacian, $\mathcal{L} = \nabla^2$, or the Klein--Gordon
+operator, $\mathcal{L} = -\Box + m^2$.
+
+\subsection{Definition}
+
+A Green function is a solution of
+\begin{equation}
+  \mathcal{L}_x\, G(x, y) = \delta^{(d)}(x - y) .
+\end{equation}
+Once $G(x,y)$ is known, the solution of $\mathcal{L}\phi = f$ can be
+written as
+\begin{equation}
+  \phi(x) = \int d^d y\, G(x, y)\, f(y) .
+\end{equation}
+Thus Green functions are inverses of differential operators.
+
+%=============================================================
+\section{B.2 Electrostatics as the First Example}
+
+Students often know Green functions already without realizing it.
+Poisson's equation reads
+\begin{equation}
+  \nabla^2 \phi = -\frac{\rho}{\epsilon_0} .
+\end{equation}
+The Green function solves
+\begin{equation}
+  \nabla^2 G(\mathbf{x}, \mathbf{y}) = -\delta^{(3)}(\mathbf{x} - \mathbf{y}) .
+\end{equation}
+In three dimensions
+\begin{equation}
+  G(\mathbf{x}, \mathbf{y}) = \frac{1}{4\pi |\mathbf{x} - \mathbf{y}|} .
+\end{equation}
+Therefore
+\begin{equation}
+  \phi(\mathbf{x})
+  = \frac{1}{4\pi\epsilon_0} \int d^3 y\,
+    \frac{\rho(\mathbf{y})}{|\mathbf{x} - \mathbf{y}|} .
+\end{equation}
+The same idea reappears in quantum field theory.
+
+%=============================================================
+\section{B.3 The Propagator as a Green Function}
+
+For a free scalar field with action
+\begin{equation}
+  S = \int d^d x\,
+    \frac{1}{2}\bigl[(\partial_\mu\phi)(\partial^\mu\phi)
+    + m^2 \phi^2\bigr],
+\end{equation}
+the kinetic operator is $K = -\Box + m^2$. The propagator is its
+inverse,
+\begin{equation}
+  G(x, y) = \langle \phi(x) \phi(y) \rangle ,
+\end{equation}
+so that
+\begin{equation}
+  (-\Box_x + m^2)\, G(x, y) = \delta^{(d)}(x - y) .
+\end{equation}
+
+%=============================================================
+\section{B.4 Translation Invariance}
+
+In flat space the propagator only depends on the separation. Define
+\begin{equation}
+  r = x - y .
+\end{equation}
+Then
+\begin{equation}
+  G(x, y) = G(x - y) .
+\end{equation}
+This simplification makes explicit calculations possible.
+
+%=============================================================
+\section{B.5 Fourier Transform Method}
+
+The most powerful technique. Define
+\begin{equation}
+  G(x) = \int \frac{d^d p}{(2\pi)^d}\, e^{ip\cdot x}\, \tilde{G}(p) .
+\end{equation}
+Substitute into $(-\Box + m^2) G(x) = \delta^{(d)}(x)$. Using
+$-\Box e^{ip\cdot x} = p^2 e^{ip\cdot x}$ gives
+\begin{equation}
+  (p^2 + m^2)\, \tilde{G}(p) = 1 .
+\end{equation}
+Therefore
+\begin{equation}
+  \tilde{G}(p) = \frac{1}{p^2 + m^2} .
+\end{equation}
+This is the momentum-space propagator (Euclidean signature).
+
+%=============================================================
+\section{B.6 Physical Interpretation}
+
+The denominator $p^2 + m^2$ contains the dispersion relation. Poles
+occur when
+\begin{equation}
+  p^2 = -m^2
+\end{equation}
+in Euclidean signature, i.e.\ $p^2 = m^2$ in Lorentzian signature.
+These poles correspond to physical particles. Thus the analytic
+structure of the propagator encodes the particle spectrum.
+
+%=============================================================
+\section{B.7 The Massless Green Function}
+
+Set $m = 0$. Then
+\begin{equation}
+  \tilde{G}(p) = \frac{1}{p^2} .
+\end{equation}
+Transforming back to position space gives
+\begin{equation}
+  G(x) = \int \frac{d^d p}{(2\pi)^d}\, \frac{e^{ip\cdot x}}{p^2} .
+\end{equation}
+This integral appears everywhere in CFT.
+
+%=============================================================
+\section{B.8 Rotational Symmetry}
+
+The answer can only depend on $r = |x|$. Thus
+\begin{equation}
+  G(x) = G(r) .
+\end{equation}
+For radial functions the Laplacian is
+\begin{equation}
+  \nabla^2 f(r) = f''(r) + \frac{d-1}{r}\, f'(r) .
+\end{equation}
+Away from the origin the Green function satisfies
+\begin{equation}
+  \nabla^2 G(r) = 0, \qquad r > 0 .
+\end{equation}
+
+%=============================================================
+\section{B.9 Solving Laplace's Equation}
+
+We solve $\nabla^2 G = 0$ for $r > 0$. Try a power law,
+$G(r) = A\, r^\alpha$. Then
+\begin{equation}
+  \nabla^2 r^\alpha = \alpha(\alpha + d - 2)\, r^{\alpha - 2} .
+\end{equation}
+Thus $\alpha = 2 - d$ (the other root, $\alpha = 0$, is a constant).
+Integrating, the solution is
+\begin{equation}
+  G(r) = \frac{A}{r^{d-2}} ,
+\end{equation}
+for $d \neq 2$. This power law is one of the most important formulas
+in CFT.
+
+%=============================================================
+\section{B.10 Determining the Normalization}
+
+The normalization is fixed by the defining equation
+$\nabla^2 G = -\delta^{(d)}(x)$. Integrating over a ball and using
+Gauss' theorem gives
+\begin{equation}
+  G(x) = \frac{\Gamma\!\left(\frac{d}{2} - 1\right)}
+    {4\pi^{d/2}\, |x|^{d-2}} ,
+  % TODO: verify formula against source image — normalisation of the
+  % massless propagator in $d$ dimensions.
+\end{equation}
+where $\Gamma$ is the Euler gamma function. This is the exact massless
+scalar propagator.
+
+%=============================================================
+\section{B.11 Important Special Cases}
+
+In three dimensions,
+\begin{equation}
+  G(x) = \frac{1}{4\pi |x|} ,
+\end{equation}
+the familiar Coulomb potential. In four dimensions,
+\begin{equation}
+  G(x) = \frac{1}{4\pi^2 x^2} ,
+\end{equation}
+the most common propagator in four-dimensional QFT. In six
+dimensions,
+\begin{equation}
+  G(x) = \frac{1}{4\pi^3 |x|^4} .
+  % TODO: verify formula against source image — six-dimensional
+  % propagator normalisation.
+\end{equation}
+
+%=============================================================
+\section{B.12 The Exceptional Case $d = 2$}
+
+The previous formula fails because $\Gamma(d/2 - 1)$ diverges at
+$d = 2$. We must solve separately. Starting from
+$\nabla^2 G = -\delta^{(2)}(x)$, the radial equation gives
+\begin{equation}
+  \frac{1}{r}\frac{d}{dr}\!\left(r \frac{dG}{dr}\right) = 0,
+  \qquad r > 0,
+\end{equation}
+so $G'(r) = A/r$. Integrating,
+\begin{equation}
+  G(r) = A \ln r + B .
+\end{equation}
+Normalization yields
+\begin{equation}
+  G(x) = -\frac{1}{2\pi} \ln(\mu |x|) ,
+  % TODO: verify formula against source image — the additive constant
+  % / scale $\mu$ in the two-dimensional propagator.
+\end{equation}
+where $\mu$ is an arbitrary mass scale. This logarithm is one of the
+signatures of two-dimensional CFT.
+
+%=============================================================
+\section{B.13 Why Two Dimensions Are Special}
+
+In higher dimensions the propagator is a power law,
+\begin{equation}
+  G(x) \sim \frac{1}{|x|^{d-2}} ,
+\end{equation}
+while in $d = 2$,
+\begin{equation}
+  G(x) \sim -\ln|x| .
+\end{equation}
+This logarithm generates vertex operators, bosonization, Kac--Moody
+algebras, and Virasoro representations later in the course.
+
+%=============================================================
+\section{B.14 Massive Propagators}
+
+Now solve $(-\Box + m^2) G(x) = \delta^{(d)}(x)$. The
+momentum-space answer is
+\begin{equation}
+  \tilde{G}(p) = \frac{1}{p^2 + m^2} .
+\end{equation}
+Fourier transformation gives
+\begin{equation}
+  G(x) = \frac{1}{(2\pi)^{d/2}}
+    \left(\frac{m}{r}\right)^{\frac{d}{2}-1}
+    K_{\frac{d}{2}-1}(m r) ,
+  % TODO: verify formula against source image — prefactor of the
+  % massive propagator in terms of the Bessel function.
+\end{equation}
+where $r = |x|$ and $K_\nu$ is a modified Bessel function of the
+second kind.
+
+%=============================================================
+\section{B.15 Large-Distance Behavior}
+
+For large arguments,
+\begin{equation}
+  K_\nu(z) \sim \sqrt{\frac{\pi}{2z}}\, e^{-z},
+  \qquad z \to \infty .
+\end{equation}
+Therefore
+\begin{equation}
+  G(x) \sim \frac{e^{-m r}}{r^{(d-1)/2}} ,
+  \qquad r \to \infty .
+  % TODO: verify formula against source image — prefactor of the
+  % large-distance asymptotics.
+\end{equation}
+Thus massive theories have exponential decay.
+
+%=============================================================
+\section{B.16 Massless vs Massive}
+
+Massless theories have power-law behaviour,
+\begin{equation}
+  G(x) \sim \frac{1}{|x|^{d-2}} ,
+\end{equation}
+while massive theories decay exponentially,
+\begin{equation}
+  G(x) \sim e^{-m r} .
+\end{equation}
+This distinction is fundamental. Massless theories exhibit long-range
+correlations; massive theories have finite correlation lengths.
+
+%=============================================================
+\section{B.17 Correlation Length}
+
+The exponential decay $G(x) \sim e^{-r/\xi}$ defines the correlation
+length
+\begin{equation}
+  \xi = \frac{1}{m} .
+\end{equation}
+Thus
+\begin{equation}
+  G(x) \sim e^{-|x|/\xi} .
+\end{equation}
+At criticality, $m \to 0$ and therefore $\xi \to \infty$. This
+explains why critical systems become scale invariant.
+
+%=============================================================
+\section{B.18 Scale Invariance of the Massless Propagator}
+
+Recall $G(x) \propto |x|^{2-d}$. Scale coordinates, $x \to \lambda x$.
+Then
+\begin{equation}
+  G(\lambda x) = \lambda^{2-d}\, G(x) .
+\end{equation}
+Therefore $G$ is homogeneous: no intrinsic scale appears.
+
+%=============================================================
+\section{B.19 Extracting the Scaling Dimension}
+
+For a scalar field, conformal symmetry requires
+\begin{equation}
+  \langle \phi(x) \phi(0) \rangle = \frac{1}{|x|^{2\Delta_\phi}} ,
+\end{equation}
+up to normalization. Comparing with
+$G(x) \propto |x|^{2-d}$ gives
+\begin{equation}
+  2\Delta_\phi = d - 2 .
+\end{equation}
+Hence
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2} .
+\end{equation}
+This is the canonical scaling dimension obtained earlier from
+dimensional analysis. Here we derive it from the propagator itself.
+
+%=============================================================
+\section{B.20 Momentum Space vs Position Space}
+
+Two complementary viewpoints. Momentum space,
+\begin{equation}
+  \tilde{G}(p) = \frac{1}{p^2 + m^2} ,
+\end{equation}
+emphasizes particles. Position space,
+\begin{equation}
+  G(x) = \frac{\Gamma\!\left(\frac{d}{2}-1\right)}
+    {4\pi^{d/2}\, |x|^{d-2}} ,
+\end{equation}
+emphasizes scaling. Since CFT is fundamentally a theory of scaling,
+position-space methods become dominant.
+
+%=============================================================
+\section{B.21 The Propagator as the First CFT Correlator}
+
+The free scalar correlator
+\begin{equation}
+  \langle \phi(x) \phi(0) \rangle
+  = \frac{\Gamma\!\left(\frac{d}{2}-1\right)}
+    {4\pi^{d/2}\, |x|^{d-2}}
+\end{equation}
+already has the form of a conformal two-point function. Indeed later
+we will show that conformal symmetry fixes
+\begin{equation}
+  \langle \mathcal{O}(x) \mathcal{O}(0) \rangle
+  = \frac{1}{|x|^{2\Delta}} .
+\end{equation}
+The free scalar simply realizes this structure with
+$\Delta = (d-2)/2$. Thus the free propagator is the first and simplest
+example of a conformal correlator.
+
+%=============================================================
+\section{B.22 Summary}
+
+The Green function of the free scalar field satisfies
+$(-\Box + m^2) G(x) = \delta^{(d)}(x)$. In momentum space,
+$\tilde{G}(p) = 1/(p^2 + m^2)$. For the massless theory,
+$G(x) = \Gamma(d/2 - 1)/(4\pi^{d/2} |x|^{d-2})$. Special cases are
+$1/(4\pi|x|)$ in $d = 3$, $1/(4\pi^2 x^2)$ in $d = 4$, and
+$-\ln(\mu|x|)/(2\pi)$ in $d = 2$. The power-law behaviour reveals
+scale invariance and allows us to identify
+$\Delta_\phi = (d-2)/2$. This appendix provides the propagators that
+will be used throughout the remainder of the course, particularly in
+Appendix~C (Wick's theorem), Appendix~G (free fields as proto-CFTs),
+and Module 5 (conformally invariant correlation functions).
+
+\end{document}

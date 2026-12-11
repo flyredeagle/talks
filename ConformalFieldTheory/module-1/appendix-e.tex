@@ -1,0 +1,303 @@
+%=============================================================
+%  APPENDIX E: Why Mass Breaks Scale Invariance
+%  in Free Field Theory
+%  Source: Gmail, "module 1 appendix E", 8 Dec 2026
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 1 --- Appendix E: Why Mass Breaks Scale Invariance in Free Field Theory}}
+\renewcommand{\cftModule}{Module 1, Appendix E}
+
+\begin{document}
+
+\title{Appendix E\\ \large Why Mass Breaks Scale Invariance in Free Field Theory}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+%=============================================================
+\section{E.1 Motivation}
+
+One of the first surprises encountered in Conformal Field Theory is
+that not every free field theory is scale invariant. Students are often
+tempted to think: ``Free theories have no interactions, therefore they
+should possess maximum symmetry.'' The reality is more subtle. The
+crucial question is not whether a theory is interacting, but whether it
+contains an intrinsic scale.
+
+A mass $m$ introduces a fundamental length scale, called the
+\textbf{Compton wavelength},
+\begin{equation}
+  \lambda_C = \frac{\hbar}{mc} \;\xrightarrow[\hbar=c=1]{}\; \frac{1}{m}.
+\end{equation}
+Once a distinguished length exists, the theory can distinguish between
+large and small distances, and scale invariance is generally lost.
+
+The purpose of this appendix is to explain this statement from four
+complementary viewpoints:
+\begin{enumerate}
+  \item Dimensional analysis of the action.
+  \item Transformation of the mass term.
+  \item Noether's theorem and the dilatation current.
+  \item The trace of the energy-momentum tensor.
+\end{enumerate}
+These four viewpoints reappear repeatedly throughout conformal field
+theory, renormalization group theory, and critical phenomena.
+
+%=============================================================
+\section{E.2 What Does Scale Invariance Mean?}
+
+Consider the scaling transformation
+\begin{equation}
+  x'^\mu = \lambda x^\mu, \qquad \lambda > 0.
+\end{equation}
+Fields transform according to their scaling dimensions:
+\begin{equation}
+  \phi'(x') = \lambda^{-\Delta}\phi(x).
+\end{equation}
+A classical field theory is scale invariant if its action remains
+unchanged:
+\begin{equation}
+  S[\phi'] = S[\phi].
+\end{equation}
+We seek a scaling dimension $\Delta$ such that the action is invariant.
+
+%=============================================================
+\section{E.3 Warm-Up: Free Massless Scalar Field}
+
+The action is
+\begin{equation}
+  S = \int d^d x\,\frac{1}{2}(\partial_\mu\phi)(\partial^\mu\phi).
+\end{equation}
+
+\textbf{Step 1: Scale the measure.}
+\begin{equation}
+  d^d x' = \lambda^d\, d^d x.
+\end{equation}
+
+\textbf{Step 2: Scale the derivatives.}
+\begin{equation}
+  \partial'_\mu = \lambda^{-1}\partial_\mu,
+\end{equation}
+so the derivative transforms oppositely to the coordinate.
+
+\textbf{Step 3: Scale the field.}
+\begin{equation}
+  \phi'(x') = \lambda^{-\Delta}\phi(x).
+\end{equation}
+
+\textbf{Step 4: Scale the entire action.}
+\begin{equation}
+  S' = \lambda^{d - 2 - 2\Delta}\, S.
+\end{equation}
+The massless scalar theory is therefore scale invariant when
+\begin{equation}
+  \Delta = \frac{d-2}{2},
+\end{equation}
+the kinetic term being invariant for exactly this value of $\Delta$.
+
+%=============================================================
+\section{E.4 Adding a Mass}
+
+Add a mass term,
+\begin{equation}
+  S = \int d^d x\,
+  \left[ \frac{1}{2}(\partial_\mu\phi)(\partial^\mu\phi)
+  - \frac{1}{2}m^2\phi^2 \right].
+\end{equation}
+
+\subsection{Scaling of the Mass Term}
+
+Under the same rescaling, the mass term transforms as
+\begin{equation}
+  \int d^d x'\,\frac{1}{2}m^2\phi'(x')^2
+  = \lambda^{d - 2\Delta}\int d^d x\,\frac{1}{2}m^2\phi(x)^2.
+\end{equation}
+With $\Delta = (d-2)/2$ fixed by the kinetic term, the mass term scales
+as $\lambda^2$: it is not invariant. The question is whether the mass
+term is also invariant --- and the answer is no. The theory is not
+scale invariant.
+
+Notice that the failure comes entirely from the mass: $m$ has physical
+dimension of mass (inverse length), and under scale transformations
+distances are rescaled but the numerical value of $m$ is held fixed.
+Consequently the dimensionless combination $m|x|$ changes, and the
+theory can distinguish different scales.
+
+%=============================================================
+\section{E.5 Where Exactly Does the Symmetry Fail?}
+
+The mass term is the only term that fails to scale correctly. The
+kinetic term is invariant with $\Delta = (d-2)/2$; the mass term would
+require $\Delta = d/2$ to be invariant. No single $\Delta$ makes both
+terms invariant simultaneously (except the trivial $m = 0$). The
+symmetry fails precisely at the term that carries a dimensionful
+parameter.
+
+%=============================================================
+\section{E.6 Physical Interpretation}
+
+A massless theory contains no intrinsic length. Lengths can only be
+compared to each other, and the correlator is a pure power law,
+\begin{equation}
+  \langle \phi(x)\phi(0) \rangle = \frac{1}{|x|^{2\Delta}},
+\end{equation}
+with no preferred distance. A mass introduces the Compton wavelength
+$\lambda_C = 1/m$, and the theory distinguishes:
+\begin{itemize}
+  \item distances much smaller than $\lambda_C$, where the theory looks
+    approximately massless;
+  \item distances much larger than $\lambda_C$, where correlations decay
+    exponentially, $\sim e^{-m|x|}$.
+\end{itemize}
+The presence of these physically different regimes signals the loss of
+scale invariance.
+
+%=============================================================
+\section{E.7 Compton Wavelength as the Obstruction}
+
+The characteristic length scale is
+\begin{equation}
+  \lambda_C = \frac{1}{m}.
+\end{equation}
+Because this length is built into the theory, a rescaling
+$x \to \lambda x$ changes physics: it changes all distances relative to
+$\lambda_C$. Physics therefore changes under dilatations, and scale
+invariance is impossible. Any dimensionful parameter --- mass, or a
+dimensionful coupling --- plays the same obstructing role.
+
+%=============================================================
+\section{E.8 Noether Analysis}
+
+The dilatation current is $j_D^\mu = x^\nu T^\mu{}_{\nu} + V^\mu$
+(Appendix~B). Its divergence is
+\begin{equation}
+  \partial_\mu j_D^\mu = T^\mu{}_{\mu},
+\end{equation}
+up to improvement terms. For a free massive scalar, after improving the
+stress tensor and using the equations of motion, one finds
+\begin{equation}
+  T^\mu{}_{\mu} = m^2\phi^2 \ne 0,
+  % TODO: verify formula against source image — the trace in the
+  % source is an equation image; T^mu_mu = m^2 phi^2 (on shell, up
+  % to improvement terms) is the standard result.
+\end{equation}
+so the dilatation current is not conserved. The corresponding Noether
+symmetry is broken. In the massless limit $m \to 0$ the offending term
+disappears: the dilatation current becomes conserved and the action
+regains scale invariance. For a free scalar, this symmetry can be
+further enhanced to full conformal invariance after improvement of the
+stress tensor.
+
+%=============================================================
+\section{E.9 Trace of the Stress Tensor}
+
+Scale invariance therefore requires a traceless stress tensor (up to a
+total divergence, $T^\mu{}_{\mu} = \partial_\mu V^\mu$). The trace
+measures the failure of scale invariance: it is the response of the
+action to a Weyl rescaling of the metric,
+\begin{equation}
+  T^\mu{}_{\mu} = -\frac{2}{\sqrt{-g}}\,
+  g_{\mu\nu}\frac{\delta S}{\delta g_{\mu\nu}}\Big|_{g = \eta}.
+\end{equation}
+A non-vanishing trace is the local, operator statement that the theory
+possesses an intrinsic scale.
+
+%=============================================================
+\section{E.10 The Massless Limit}
+
+Taking $m \to 0$ removes the offending term: the dilatation current
+becomes conserved, the trace vanishes (after improvement), and the
+action regains scale invariance. For a free scalar this symmetry can be
+further enhanced to full conformal invariance after improvement of the
+stress tensor --- the subject of Appendix~F.
+
+%=============================================================
+\section{E.11 Massive Fermions}
+
+For a Dirac fermion,
+\begin{equation}
+  S = \int d^d x\,\bar\psi\,(i\slashed{\partial} - m)\psi,
+  \qquad \Delta_\psi = \frac{d-1}{2}.
+\end{equation}
+The kinetic term is scale invariant with $\Delta_\psi = (d-1)/2$, but
+the mass term $m\bar\psi\psi$ scales differently and breaks the
+symmetry, exactly as for the scalar. The Compton wavelength $1/m$ is
+again the obstruction.
+
+%=============================================================
+\section{E.12 Massive Vector Fields}
+
+The Maxwell term is scale invariant in any dimension and conformally
+invariant specifically in $d = 4$. The Proca mass term introduces a
+characteristic length,
+\begin{equation}
+  S_{\text{Proca}} = \int d^d x\,
+  \left[ -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{1}{2}m^2 A_\mu A^\mu \right],
+\end{equation}
+and again a characteristic length $\lambda_C = 1/m$ appears. Scale
+invariance is destroyed by the mass term, while the massless Maxwell
+theory in $d = 4$ is the exceptional case that is fully conformal (see
+Appendix~F).
+
+%=============================================================
+\section{E.13 Correlation-Function Viewpoint}
+
+A scale-invariant two-point function satisfies
+\begin{equation}
+  \langle \phi(\lambda x)\phi(0) \rangle
+  = \lambda^{-2\Delta}\,\langle \phi(x)\phi(0) \rangle .
+\end{equation}
+The massless scalar propagator obeys precisely this law:
+\begin{equation}
+  \langle \phi(x)\phi(0) \rangle = \frac{1}{|x|^{2\Delta}},
+  \qquad \Delta = \frac{d-2}{2}.
+\end{equation}
+The massive propagator instead decays exponentially at large distances,
+$\sim e^{-m|x|}/|x|^{(d-1)/2}$, violating the power law and exhibiting
+the scale $1/m$ explicitly.
+
+%=============================================================
+\section{E.14 The Renormalization Group Perspective}
+
+Under the renormalization group, a mass is a relevant perturbation: it
+grows towards the infrared and drives the theory away from the
+scale-invariant fixed point. The dimensionless ratio $m/\mu$, where
+$\mu$ is the RG scale, measures the distance from criticality. At
+energies $E \gg m$ the mass is negligible and the theory looks
+approximately scale invariant; at $E \ll m$ the massive degrees of
+freedom decouple.
+
+%=============================================================
+\section{E.15 Why High Energies Look Approximately Scale Invariant}
+
+At energies far above the mass, $E \gg m$, the Compton wavelength is
+irrelevant: all probed distances are much smaller than $\lambda_C$, the
+exponential suppression is invisible, and correlators are approximately
+power laws. This is why high-energy physics can be approximately
+scale-invariant even though the full theory, with its masses, is not.
+
+%=============================================================
+\section{Summary}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Theory} & \textbf{Scale Invariant?} & \textbf{Reason} \\
+\midrule
+Free massless scalar & Yes & No intrinsic scale; $\Delta = (d-2)/2$ \\
+Free massive scalar & No & Mass introduces $\lambda_C = 1/m$ \\
+Free massless fermion & Yes & No intrinsic scale; $\Delta = (d-1)/2$ \\
+Free massive fermion & No & Mass term breaks scaling \\
+Maxwell ($d = 4$) & Yes & No dimensionful coupling \\
+Proca (massive vector) & No & Mass term breaks scaling \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lesson: it is not interactions but intrinsic scales that break
+scale invariance. A free theory with a mass is not scale invariant,
+while an interacting theory at a fixed point can be.
+
+\end{document}

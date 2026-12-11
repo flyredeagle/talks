@@ -1,0 +1,555 @@
+%=============================================================
+%  MODULE 2: Geometry of Conformal Transformations
+%  Graduate Course on Conformal Field Theory (CFT)
+%  Source: Gmail, "Module 2 lecture notes", 9 Dec 2026, Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 2 --- Geometry of Conformal Transformations}}
+\renewcommand{\cftModule}{Module 2}
+
+\begin{document}
+
+\title{Module 2: Geometry of Conformal Transformations\\
+\large Graduate Course on Conformal Field Theory (CFT)}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={Prerequisites}]
+Module 1: symmetries, Noether theory, Poincar\'e symmetry, scale
+symmetry, and conformal symmetry. Basic Euclidean and Minkowski
+geometry, Lie groups and Lie algebras.
+\end{tcolorbox}
+\end{center}
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={Course Position}]
+\textbf{Previous Module:} Symmetries, Noether theory, Poincar\'e
+symmetry, scale symmetry, conformal symmetry.\\
+\textbf{Current Module:} Understanding conformal transformations as
+geometric objects.\\
+\textbf{Next Modules:} Conformal algebra, primary operators, radial
+quantization, representation theory.
+\end{tcolorbox}
+\end{center}
+
+\section{Learning Objectives}
+
+After completing this module students should be able to:
+\begin{enumerate}
+  \item Define conformal mappings geometrically.
+  \item Derive the conformal Killing equation.
+  \item Classify all conformal transformations in dimensions $d \geq 3$.
+  \item Understand the role of inversion.
+  \item Construct special conformal transformations from inversions and
+    translations.
+  \item Derive the finite conformal group.
+  \item Understand conformal compactification.
+  \item Derive the embedding-space picture.
+  \item Understand why the conformal group is $SO(d+1,1)$.
+\end{enumerate}
+
+%=============================================================
+\section{Lecture 1: Geometry of Angle Preservation}
+
+\subsection{Euclidean Geometry Refresher}
+
+Consider Euclidean space $\mathbb{R}^d$ with metric
+\begin{equation}
+  ds^2 = \delta_{\mu\nu}\, dx^\mu dx^\nu .
+\end{equation}
+Ordinary isometries preserve distances:
+\begin{equation}
+  ds'^2 = ds^2 .
+\end{equation}
+These include:
+\begin{itemize}
+  \item translations,
+  \item rotations,
+  \item reflections,
+\end{itemize}
+and form the Euclidean group $E(d)$ (also written $ISO(d)$).
+
+\subsection{What Does Conformal Mean?}
+
+Instead of requiring $ds'^2 = ds^2$ we only require
+\begin{equation}
+  ds'^2 = \Omega(x)^2\, ds^2
+\end{equation}
+for some positive function $\Omega(x)$. Therefore:
+\begin{equation}
+  g'_{\mu\nu}(x') = \Omega(x)^2\, g_{\mu\nu}(x).
+\end{equation}
+The metric is preserved up to a local, position-dependent scale factor.
+
+\subsection{Why Angles Survive}
+
+Take two infinitesimal vectors $v$ and $w$. The angle between them
+satisfies
+\begin{equation}
+  \cos\theta = \frac{v \cdot w}{|v|\,|w|}.
+\end{equation}
+A conformal transformation multiplies every inner product by
+$\Omega(x)^2$. The factor cancels. Therefore
+\begin{equation}
+  \cos\theta' = \cos\theta .
+\end{equation}
+Angles are preserved.
+
+\subsection{Physical Interpretation}
+
+Conformal transformations preserve
+\begin{itemize}
+  \item local shapes,
+  \item infinitesimal circles,
+  \item causal structure (Lorentzian),
+\end{itemize}
+but not
+\begin{itemize}
+  \item global sizes,
+  \item lengths,
+  \item volumes.
+\end{itemize}
+This is why CFTs possess no intrinsic scale.
+
+%=============================================================
+\section{Lecture 2: Conformal Maps in Two Dimensions}
+
+\subsection{Complex Coordinates}
+
+Introduce
+\begin{equation}
+  z = x^1 + i x^2,
+  \qquad
+  \bar{z} = x^1 - i x^2 .
+\end{equation}
+Metric:
+\begin{equation}
+  ds^2 = dz\, d\bar{z}.
+\end{equation}
+
+\subsection{Holomorphic Functions}
+
+Consider $w = f(z)$. Then
+\begin{equation}
+  dw = f'(z)\, dz .
+\end{equation}
+Metric becomes
+\begin{equation}
+  ds^2 = |f'(z)|^2\, dz\, d\bar{z}.
+\end{equation}
+Thus
+\begin{equation}
+  \Omega(z) = |f'(z)|,
+\end{equation}
+and every holomorphic map is conformal.
+
+\subsection{Infinite-Dimensional Symmetry}
+
+Examples:
+\begin{equation}
+  f(z) = z^2,
+  \qquad
+  f(z) = e^z,
+  \qquad
+  f(z) = \frac{1}{z}.
+\end{equation}
+All are conformal. Therefore in two dimensions the conformal group is
+infinite-dimensional. This fact ultimately leads to the Virasoro
+algebra.
+
+\subsection{Example}
+
+For $f(z) = z^2$ an infinitesimal square becomes a locally stretched
+square. Angles remain $90^\circ$. Lengths change.
+
+%=============================================================
+\section{Lecture 3: Conformal Killing Vectors}
+
+The central mathematical object.
+
+\subsection{Infinitesimal Transformations}
+
+Let
+\begin{equation}
+  x'^\mu = x^\mu + \epsilon^\mu(x).
+\end{equation}
+The metric becomes, to first order in $\epsilon$,
+\begin{equation}
+  g'_{\mu\nu}(x') = g_{\mu\nu}(x)
+  - \bigl(\partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu\bigr)
+  + O(\epsilon^2).
+  % TODO: verify formula against source image — the source states the
+  % infinitesimal metric transformation as an equation image; the sign
+  % follows the Lie-derivative convention used in Appendix~A.
+\end{equation}
+
+\subsection{Conformal Requirement}
+
+Require
+\begin{equation}
+  \delta g_{\mu\nu} = 2\sigma(x)\, g_{\mu\nu}.
+\end{equation}
+Hence
+\begin{equation}
+  \partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu
+  = 2\sigma(x)\, \eta_{\mu\nu}.
+\end{equation}
+
+\subsection{Taking the Trace}
+
+Contract indices:
+\begin{equation}
+  2\,(\partial\cdot\epsilon) = 2d\,\sigma(x).
+\end{equation}
+Therefore
+\begin{equation}
+  \sigma(x) = \frac{1}{d}\,(\partial\cdot\epsilon).
+\end{equation}
+Substitute back.
+
+\subsection{Conformal Killing Equation}
+
+\begin{equation}
+  \partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu
+  = \frac{2}{d}\,\eta_{\mu\nu}\,(\partial\cdot\epsilon).
+\end{equation}
+This equation generates every conformal transformation. The full
+derivation is given in Appendix~A.
+
+%=============================================================
+\section{Lecture 4: Solving the Conformal Killing Equation}
+
+For flat space the conformal Killing equation reads
+\begin{equation}
+  \partial_\mu\epsilon_\nu + \partial_\nu\epsilon_\mu
+  = \frac{2}{d}\,\eta_{\mu\nu}\,(\partial\cdot\epsilon).
+\end{equation}
+Solutions are exactly
+\begin{equation}
+  \epsilon^\mu = a^\mu + \omega^\mu{}_{\nu}\, x^\nu + \lambda x^\mu
+  + 2(b\cdot x)\, x^\mu - b^\mu x^2 .
+\end{equation}
+
+\subsection{Interpretation}
+
+\textbf{Translation}
+\begin{equation}
+  \epsilon^\mu = a^\mu .
+\end{equation}
+
+\textbf{Rotation}
+\begin{equation}
+  \epsilon^\mu = \omega^\mu{}_{\nu}\, x^\nu,
+  \qquad \omega_{\mu\nu} = -\omega_{\nu\mu}.
+\end{equation}
+
+\textbf{Dilatation}
+\begin{equation}
+  \epsilon^\mu = \lambda x^\mu .
+\end{equation}
+
+\textbf{Special Conformal}
+\begin{equation}
+  \epsilon^\mu = 2(b\cdot x)\, x^\mu - b^\mu x^2 .
+\end{equation}
+
+These are all possible solutions for $d \geq 3$. The complete proof
+is given in Appendix~B.
+
+%=============================================================
+\section{Lecture 5: Inversion}
+
+The most important geometric operation.
+
+\subsection{Definition}
+
+\begin{equation}
+  x'^\mu = \frac{x^\mu}{x^2},
+  \qquad x^2 \equiv \eta_{\mu\nu} x^\mu x^\nu .
+\end{equation}
+
+\subsection{Geometric Meaning}
+
+Points near the origin become distant. Points at infinity come near
+the origin. Spheres become spheres. Lines become circles.
+
+\subsection{Derivative Matrix}
+
+\begin{equation}
+  \frac{\partial x'^\mu}{\partial x^\nu}
+  = \frac{1}{x^2}\left(\delta^\mu{}_{\nu}
+  - 2\,\frac{x^\mu x_\nu}{x^2}\right).
+\end{equation}
+
+\subsection{Metric Transformation}
+
+Direct computation gives
+\begin{equation}
+  ds'^2 = \frac{ds^2}{(x^2)^2}.
+\end{equation}
+Thus inversion is conformal, with $\Omega(x) = 1/x^2$. See
+Appendix~C for worked examples.
+
+%=============================================================
+\section{Lecture 6: Building Special Conformal Transformations}
+
+\subsection{Construction}
+
+Apply:
+\begin{enumerate}
+  \item inversion,
+  \item translation,
+  \item inversion.
+\end{enumerate}
+That is,
+\begin{equation}
+  x'^\mu = \frac{x^\mu - b^\mu x^2}{1 - 2\,b\cdot x + b^2 x^2}.
+\end{equation}
+
+\subsection{Computation}
+
+Starting with
+\begin{equation}
+  x_1^\mu = \frac{x^\mu}{x^2},
+\end{equation}
+one obtains, after translating by $-b^\mu$ and inverting again,
+\begin{equation}
+  x'^\mu = \frac{x^\mu - b^\mu x^2}{1 - 2\,b\cdot x + b^2 x^2}.
+\end{equation}
+The full computation is given in Appendix~C.
+
+\subsection{Geometrical Interpretation}
+
+Special conformal transformations move points nonlinearly:
+\begin{equation}
+  x'^\mu = \frac{x^\mu - b^\mu x^2}{1 - 2\,b\cdot x + b^2 x^2}.
+\end{equation}
+They are naturally understood only through inversion.
+
+%=============================================================
+\section{Lecture 7: Finite Conformal Group}
+
+The generators are
+\begin{align}
+  P_\mu &= i\partial_\mu, \\
+  M_{\mu\nu} &= i\bigl(x_\mu\partial_\nu - x_\nu\partial_\mu\bigr), \\
+  D &= -i\, x\cdot\partial, \\
+  K_\mu &= i\bigl(2 x_\mu\, x\cdot\partial - x^2 \partial_\mu\bigr).
+\end{align}
+Counting dimensions:
+\begin{equation}
+  \dim = \frac{(d+1)(d+2)}{2}.
+\end{equation}
+For $d = 4$,
+\begin{equation}
+  \dim = \frac{5 \cdot 6}{2} = 15.
+\end{equation}
+
+\subsection{Liouville's Theorem}
+
+For $d > 2$ every conformal transformation is generated by:
+\begin{itemize}
+  \item translation,
+  \item rotation,
+  \item dilatation,
+  \item special conformal transformation.
+\end{itemize}
+No additional transformations exist. This theorem explains why
+higher-dimensional conformal symmetry is finite-dimensional. The
+proof is given in Appendix~B.
+
+%=============================================================
+\section{Lecture 8: Compactification of Euclidean Space}
+
+\subsection{Problem}
+
+Special conformal transformations can produce infinities. Example:
+the transformed point goes to infinity when the denominator vanishes,
+\begin{equation}
+  1 - 2\,b\cdot x + b^2 x^2 = 0.
+\end{equation}
+
+\subsection{Solution}
+
+Add a point at infinity.
+\begin{equation}
+  \mathbb{R}^d \cup \{\infty\} \cong S^d .
+\end{equation}
+This is conformal compactification.
+
+\subsection{Example}
+
+Complex plane:
+\begin{equation}
+  \mathbb{C} \cup \{\infty\} \cong S^2,
+\end{equation}
+the Riemann sphere.
+
+%=============================================================
+\section{Lecture 9: Conformal Compactification of Minkowski Space}
+
+Minkowski space itself is not stable under conformal transformations.
+One extends it by adjoining null infinity. The compactified space has
+topology
+\begin{equation}
+  \frac{S^1 \times S^{d-1}}{\mathbb{Z}_2}.
+  % TODO: verify formula against source image — the source states the
+  % topology of compactified Minkowski space as an equation image; the
+  % quotient $(S^1 \times S^{d-1})/\mathbb{Z}_2$ is the standard result.
+\end{equation}
+This becomes important later for:
+\begin{itemize}
+  \item radial quantization,
+  \item AdS/CFT,
+  \item celestial CFT.
+\end{itemize}
+
+%=============================================================
+\section{Lecture 10: Embedding Space}
+
+This is the modern CFT language.
+
+\subsection{New Space}
+
+Introduce coordinates $X^M$, $M = 0, \ldots, d+1$, in
+$\mathbb{R}^{d+1,1}$. Metric:
+\begin{equation}
+  \eta_{MN} = \mathrm{diag}(-1, +1, \ldots, +1, -1).
+  % TODO: verify formula against source image — the source states the
+  % embedding-space metric as an equation image; the signature
+  % $(d+1,1)$ with two timelike directions is the standard convention
+  % used here, but the ordering of the minus signs is not visible in
+  % the placeholder.
+\end{equation}
+
+\subsection{Null Cone}
+
+Restrict to
+\begin{equation}
+  X^2 \equiv \eta_{MN} X^M X^N = 0.
+\end{equation}
+Every physical point corresponds to a ray
+\begin{equation}
+  X^M \sim \lambda X^M, \qquad \lambda > 0.
+\end{equation}
+
+\subsection{Projective Light Cone}
+
+\begin{equation}
+  \{\, X^M \in \mathbb{R}^{d+1,1} \mid X^2 = 0, \; X \neq 0 \,\} / \sim \; .
+\end{equation}
+This space reproduces compactified physical spacetime. The full
+derivation is given in Appendix~D.
+
+%=============================================================
+\section{Lecture 11: Why $SO(d+1,1)$?}
+
+Rotations in embedding space preserve
+\begin{equation}
+  X^2 = 0.
+\end{equation}
+Therefore $SO(d+1,1)$ acts naturally.
+
+\subsection{Restriction to Physical Space}
+
+When projected back onto spacetime, these rotations become:
+\begin{itemize}
+  \item translations,
+  \item rotations,
+  \item dilatations,
+  \item special conformal transformations.
+\end{itemize}
+Thus
+\begin{equation}
+  SO(d+1,1) \text{ is the conformal group (Euclidean signature).}
+\end{equation}
+This geometrically explains the result from Module 1. In Lorentzian
+signature the conformal group is $SO(d,2)$.
+
+%=============================================================
+\section{Lecture 12: Geometric View of Primary Fields}
+
+Under a conformal transformation $x \mapsto x'$ a primary field
+transforms as
+\begin{equation}
+  \phi'(x') = \Omega(x)^{-\Delta}\, \phi(x),
+\end{equation}
+or equivalently, with the Jacobian of the transformation,
+\begin{equation}
+  \phi'(x') = \left|\det\frac{\partial x'}{\partial x}\right|^{-\Delta/d}
+  \phi(x).
+\end{equation}
+The Jacobian factor compensates for local stretching. This geometric
+definition eventually becomes the representation-theoretic definition
+in later modules.
+
+%=============================================================
+\section{Module 2 Summary}
+
+At the end of this module students should understand the chain
+\begin{equation}
+  \text{Poincar\'e} \;\subset\; \text{scale} \;\subset\;
+  \text{conformal} \;\cong\; SO(d+1,1).
+  % TODO: verify formula against source image — the source states the
+  % summary chain as an equation image; the chain above is the natural
+  % reading of the module's narrative.
+\end{equation}
+This module provides the geometric foundation for \textbf{Module 3
+(QFT Background)} and especially \textbf{Module 4 (Conformal Algebra
+and Representation Theory)}, where the conformal generators derived
+geometrically here are promoted to operators acting on states and
+local operators.
+
+%=============================================================
+\section{Exercises}
+
+The exercises for this module, with complete solutions, are given in
+Appendix~E. They cover:
+\begin{enumerate}
+  \item Showing that a dilatation is conformal.
+  \item Showing that a rotation is conformal.
+  \item Verifying that inversion is conformal.
+  \item Counting the generators of the conformal group in four
+    dimensions.
+  \item Showing that special conformal transformations have $d$
+    generators.
+  \item Verifying that $SO(d+1,1)$ and the conformal group have equal
+    dimension.
+  \item Deriving, from the embedding-space section, that a boost in
+    the embedding space induces a spacetime dilatation (advanced).
+  \item Proving that the projective null cone is topologically the
+    conformal compactification (research level).
+\end{enumerate}
+
+%=============================================================
+\section{Recommended Reading}
+
+\subsection{Introductory}
+\begin{itemize}
+  \item Goldstein, Poole \& Safko, \textit{Classical Mechanics} (symmetries, Noether).
+  \item Ryder, \textit{Quantum Field Theory} (Lie groups, Poincar\'e).
+\end{itemize}
+
+\subsection{Standard CFT References}
+\begin{itemize}
+  \item Di Francesco, Mathieu \& S\'en\'echal, \textit{Conformal Field Theory}.
+  \item Ginsparg, \textit{Applied Conformal Field Theory}.
+\end{itemize}
+
+\subsection{Modern CFT}
+\begin{itemize}
+  \item Simmons-Duffin, \textit{TASI Lectures on the Conformal Bootstrap}.
+  \item Rychkov, \textit{EPFL Lectures on Conformal Field Theory}.
+\end{itemize}
+
+\subsection{Mathematical Background}
+\begin{itemize}
+  \item Hall, \textit{Lie Groups, Lie Algebras, and Representations}.
+  \item Fulton \& Harris, \textit{Representation Theory}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,380 @@
+%=============================================================
+%  APPENDIX C: Wick's Theorem and Correlation Functions
+%  Source: Gmail, "module 3 appendix C", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix C: Wick's Theorem and Correlation Functions}}
+\renewcommand{\cftModule}{Module 3, Appendix C}
+
+\begin{document}
+
+\title{Appendix C\\ \large Wick's Theorem and Correlation Functions}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of This Appendix}
+
+Wick's theorem is one of the most important computational tools in
+quantum field theory. It provides the bridge between the two-point
+function and all higher correlation functions. For free theories,
+Wick's theorem completely determines every $n$-point function from the
+two-point function. For interacting theories, it provides the
+foundation of perturbation theory and Feynman diagrams.
+
+For conformal field theory, Wick's theorem is especially important
+because free fields provide the simplest examples of CFTs, many OPEs
+can first be derived using Wick contractions, free-field correlators
+furnish exact bootstrap solutions, and radial quantization
+calculations often reduce to Wick contractions.
+
+This appendix develops Wick's theorem from first principles and shows
+how all correlators in a Gaussian theory emerge from the propagator.
+
+%=============================================================
+\section{C.1 The Fundamental Question}
+
+Suppose we know the two-point function
+$\langle \phi(x_1) \phi(x_2) \rangle$. Can we determine the
+four-point function
+$\langle \phi(x_1) \phi(x_2) \phi(x_3) \phi(x_4) \rangle$, or the
+six-point function? For a general interacting theory: no. For a
+Gaussian theory: yes. This remarkable fact is Wick's theorem.
+
+%=============================================================
+\section{C.2 Free Scalar Review}
+
+Consider a free Euclidean scalar field with action
+\begin{equation}
+  S[\phi] = \int d^d x\,
+    \frac{1}{2}\bigl[(\partial_\mu\phi)(\partial^\mu\phi)
+    + m^2 \phi^2\bigr],
+\end{equation}
+and propagator
+\begin{equation}
+  G(x, y) = \langle \phi(x) \phi(y) \rangle .
+\end{equation}
+The generating functional is
+\begin{equation}
+  Z[J] = Z[0]\,
+    \exp\!\left(
+      \frac{1}{2} \int d^d x\, d^d y\,
+      J(x)\, G(x,y)\, J(y)
+    \right).
+\end{equation}
+Everything follows from repeated differentiation of this expression.
+
+%=============================================================
+\section{C.3 One-Point Function}
+
+By definition,
+\begin{equation}
+  \langle \phi(x) \rangle
+  = \frac{1}{Z[0]} \frac{\delta Z[J]}{\delta J(x)} \Big|_{J=0} .
+\end{equation}
+Differentiating gives a factor of $\int d^d y\, G(x,y) J(y)$, so
+setting $J = 0$ gives
+\begin{equation}
+  \langle \phi(x) \rangle = 0 .
+\end{equation}
+The vacuum carries no expectation value in the free theory.
+
+%=============================================================
+\section{C.4 Two-Point Function}
+
+Differentiate twice:
+\begin{equation}
+  \langle \phi(x_1) \phi(x_2) \rangle
+  = \frac{1}{Z[0]}
+    \frac{\delta^2 Z[J]}{\delta J(x_1)\, \delta J(x_2)}
+    \Big|_{J=0}
+  = G(x_1, x_2) .
+\end{equation}
+The propagator is the fundamental building block.
+
+%=============================================================
+\section{C.5 Three-Point Function}
+
+Differentiate three times. Every term contains at least one factor of
+$J$, so after setting $J = 0$ all terms vanish. Thus
+\begin{equation}
+  \langle \phi(x_1) \phi(x_2) \phi(x_3) \rangle = 0 .
+\end{equation}
+More generally, all odd-point functions vanish in the free theory.
+
+%=============================================================
+\section{C.6 Four-Point Function}
+
+Now differentiate four times. After some algebra,
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle
+  = G_{12} G_{34} + G_{13} G_{24} + G_{14} G_{23} ,
+\end{equation}
+where $\phi_i \equiv \phi(x_i)$ and $G_{ij} \equiv G(x_i, x_j)$.
+Therefore
+\begin{equation}
+  \langle \phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4) \rangle
+  = \langle \phi_1\phi_2 \rangle \langle \phi_3\phi_4 \rangle
+  + \langle \phi_1\phi_3 \rangle \langle \phi_2\phi_4 \rangle
+  + \langle \phi_1\phi_4 \rangle \langle \phi_2\phi_3 \rangle .
+\end{equation}
+This is the first nontrivial example of Wick's theorem.
+
+%=============================================================
+\section{C.7 Pairings}
+
+Observe what happened. We grouped the four fields into pairs:
+$(12)(34)$, $(13)(24)$, and $(14)(23)$. Each pairing contributes one
+term. Thus a free four-point function becomes a sum over pairings.
+
+%=============================================================
+\section{C.8 Six-Point Function}
+
+Consider
+$\langle \phi_1 \phi_2 \phi_3 \phi_4 \phi_5 \phi_6 \rangle$.
+The allowed pairings include $(12)(34)(56)$, $(12)(35)(46)$, and so
+on. The result is the sum over all pairings of products of three
+propagators. There are $15$ such pairings.
+
+%=============================================================
+\section{C.9 General Wick Theorem}
+
+For a free scalar field, for an odd number of fields,
+\begin{equation}
+  \langle \phi(x_1) \cdots \phi(x_{2n+1}) \rangle = 0 ,
+\end{equation}
+and for an even number of fields,
+\begin{equation}
+  \langle \phi(x_1) \cdots \phi(x_{2n}) \rangle
+  = \sum_{\text{pairings } P}
+    \prod_{(i,j) \in P} G(x_i, x_j) .
+\end{equation}
+This is Wick's theorem. The proof follows from repeated
+differentiation of the Gaussian generating functional.
+
+%=============================================================
+\section{C.10 Contractions}
+
+A contraction of two fields is the pairing that replaces them by
+their two-point function,
+\begin{equation}
+  \langle \phi(x)\, \phi(y) \rangle_{\text{contracted}}
+  = \langle \phi(x) \phi(y) \rangle
+  = G(x, y) .
+  % TODO: verify formula against source image — the source defines
+  % contractions as equation images; the identification with the
+  % propagator is standard.
+\end{equation}
+Contractions are bookkeeping devices for Wick's theorem.
+
+%=============================================================
+\section{C.11 Examples of Contractions}
+
+For four fields, Wick's theorem becomes the sum over the three
+pairings,
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle
+  = G_{12} G_{34} + G_{13} G_{24} + G_{14} G_{23} ,
+\end{equation}
+one term per pairing. Graphically these become the first Feynman
+diagrams: every contraction corresponds to a propagator line.
+
+%=============================================================
+\section{C.12 Counting Pairings}
+
+For $2n$ fields, the number of pairings is
+\begin{equation}
+  (2n-1)!! = \frac{(2n)!}{2^n n!} .
+\end{equation}
+Examples:
+
+\begin{center}
+\begin{tabular}{@{}rr@{}}
+\toprule
+\textbf{Points} & \textbf{Pairings} \\
+\midrule
+2 & 1 \\
+4 & 3 \\
+6 & 15 \\
+8 & 105 \\
+10 & 945 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Therefore complexity grows rapidly.
+
+%=============================================================
+\section{C.13 Example: Four-Point Function in a Massless CFT}
+
+For a free massless scalar in four dimensions,
+\begin{equation}
+  G(x, y) = \frac{1}{4\pi^2 (x-y)^2} .
+\end{equation}
+Then the four-point function becomes
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle
+  = \frac{1}{(4\pi^2)^2}
+    \left(
+      \frac{1}{x_{12}^2 x_{34}^2}
+      + \frac{1}{x_{13}^2 x_{24}^2}
+      + \frac{1}{x_{14}^2 x_{23}^2}
+    \right),
+\end{equation}
+with $x_{ij}^2 = (x_i - x_j)^2$. This expression will later serve as
+the simplest solution of crossing symmetry.
+
+%=============================================================
+\section{C.14 Connected Correlators}
+
+Define the connected generating functional
+\begin{equation}
+  W[J] = \ln Z[J] .
+\end{equation}
+Connected correlators are produced by differentiating $W[J]$. For
+example, the four-point function decomposes as
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle
+  = \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle_c
+  + \langle \phi_1 \phi_2 \rangle \langle \phi_3 \phi_4 \rangle
+  + \langle \phi_1 \phi_3 \rangle \langle \phi_2 \phi_4 \rangle
+  + \langle \phi_1 \phi_4 \rangle \langle \phi_2 \phi_3 \rangle .
+\end{equation}
+For a Gaussian theory, the connected part vanishes,
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle_c = 0 ,
+\end{equation}
+and in fact all connected correlators above two points vanish. This is
+another characterization of a free field theory.
+
+%=============================================================
+\section{C.15 Wick's Theorem and Normal Ordering}
+
+Products of fields at the same point are singular. Define normal
+ordering by subtracting all self-contractions, for example
+\begin{equation}
+  :\!\phi^2(x)\!: \; = \phi^2(x) - \langle \phi^2(x) \rangle .
+\end{equation}
+More generally, $:\!\phi^n(x)\!:$ means subtracting all
+self-contractions from $\phi^n(x)$.
+
+%=============================================================
+\section{C.16 Example}
+
+Evaluate $\langle :\!\phi^2(x)\!: \rangle$. Wick's theorem gives
+\begin{equation}
+  \langle :\!\phi^2(x)\!: \rangle
+  = \langle \phi^2(x) \rangle - \langle \phi^2(x) \rangle = 0 .
+\end{equation}
+The divergent self-contraction is absent.
+
+%=============================================================
+\section{C.17 Composite Operators}
+
+Consider the composite operator $\mathcal{O}(x) = :\!\phi^2(x)\!:$. Then
+\begin{equation}
+  \langle \mathcal{O}(x)\, \mathcal{O}(0) \rangle
+  = 2\, G(x, 0)^2 ,
+\end{equation}
+since the two Wick contractions between the two pairs of fields give
+identical contributions. Thus, for a massless scalar,
+\begin{equation}
+  \langle :\!\phi^2(x)\!:\, :\!\phi^2(0)\!: \rangle
+  \propto \frac{1}{|x|^{2(d-2)}} .
+\end{equation}
+Comparing with the conformal form $|x|^{-2\Delta_{\mathcal{O}}}$
+gives
+\begin{equation}
+  \Delta_{\phi^2} = d - 2 = 2\Delta_\phi .
+\end{equation}
+This is our first composite operator dimension.
+
+%=============================================================
+\section{C.18 Wick's Theorem for Fermions}
+
+For fermions, fields anticommute, so each permutation contributes a
+sign. For example,
+\begin{equation}
+  \langle \psi_1 \psi_2 \bar{\psi}_3 \bar{\psi}_4 \rangle
+  = \langle \psi_1 \bar{\psi}_4 \rangle
+    \langle \psi_2 \bar{\psi}_3 \rangle
+  - \langle \psi_1 \bar{\psi}_3 \rangle
+    \langle \psi_2 \bar{\psi}_4 \rangle .
+  % TODO: verify formula against source image — the source gives a
+  % fermionic four-point example as an equation image; the minus sign
+  % originates from Fermi statistics.
+\end{equation}
+The minus sign originates from Fermi statistics.
+
+%=============================================================
+\section{C.19 Wick's Theorem and Feynman Diagrams}
+
+Every contraction corresponds to a propagator. For example, the
+four-point function of Section~C.13 contains three diagrams, one per
+pairing. Each pairing can be drawn graphically. Thus Wick contractions
+are the origin of Feynman diagrams.
+
+%=============================================================
+\section{C.20 Wick's Theorem and the OPE}
+
+Later we shall study the product $\phi(x)\phi(0)$. Using Wick's
+theorem,
+\begin{equation}
+  \phi(x)\phi(0) = G(x, 0) + :\!\phi(x)\phi(0)\!: \, .
+\end{equation}
+As $x \to 0$,
+\begin{equation}
+  :\!\phi(x)\phi(0)\!: \; = \; :\!\phi^2(0)\!: \; + \; O(x) ,
+\end{equation}
+so that
+\begin{equation}
+  \phi(x)\phi(0) \sim G(x, 0) + :\!\phi^2(0)\!: + \cdots .
+\end{equation}
+This is the simplest operator product expansion. Thus Wick's theorem
+naturally leads to the OPE.
+
+%=============================================================
+\section{C.21 Example: Exact Four-Point Function of a Free Scalar}
+
+Using Wick's theorem,
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle
+  = G_{12} G_{34} + G_{13} G_{24} + G_{14} G_{23} .
+\end{equation}
+Substituting the massless propagator
+$G_{ij} = 1/(4\pi^2 x_{ij}^2)$ gives
+\begin{equation}
+  \langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle
+  = \frac{1}{(4\pi^2)^2}
+    \left(
+      \frac{1}{x_{12}^2 x_{34}^2}
+      + \frac{1}{x_{13}^2 x_{24}^2}
+      + \frac{1}{x_{14}^2 x_{23}^2}
+    \right).
+\end{equation}
+This correlator satisfies crossing symmetry exactly and becomes the
+prototype for bootstrap calculations later in the course.
+
+%=============================================================
+\section{C.22 Summary}
+
+Wick's theorem states that odd-point functions vanish and even-point
+functions are sums over pairings of propagators. Key consequences:
+\begin{enumerate}
+  \item Every free-field correlator is determined by the propagator.
+  \item Connected correlators above two points vanish.
+  \item Feynman diagrams arise from contractions.
+  \item Composite operator correlators are computable exactly.
+  \item OPEs emerge naturally from contractions.
+  \item Free-field four-point functions provide the first exact solution
+    of conformal crossing symmetry.
+\end{enumerate}
+This appendix provides the computational engine underlying free
+conformal field theories and prepares the way for Appendix~D (Ward
+Identities), Appendix~G (Free Fields as Proto-CFTs), and Appendix~H
+(Operator Product Expansions).
+
+\end{document}

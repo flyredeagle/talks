@@ -1,0 +1,299 @@
+%=============================================================
+%  MODULE 3 DEEP DIVES: Advanced Appendices beyond Module 3
+%  M3-X1 Functional Methods in QFT
+%  M3-X2 Conformal Anomalies
+%  M3-X3 Callan-Symanzik Equation
+%  M3-X4 Universality and the epsilon-Expansion
+%  M3-X5 Free Theories as Exact Bootstrap Solutions
+%  Source: Gmail, "Advanced deep dive topics Module 1 to 3
+%  and module 4 preparation", 9 Dec 2026, Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 Deep Dives --- Advanced Appendices beyond Modules 1--3}}
+\renewcommand{\cftModule}{Deep Dives, Module 3}
+
+\begin{document}
+
+\title{Module 3 Deep Dives\\ \large Advanced Appendices beyond Modules 1--3}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={About these deep dives}]
+These notes are advanced appendices to Modules 1--3 of the graduate
+Conformal Field Theory course. They collect a second layer of material
+that is normally omitted even in graduate CFT courses, and they are
+aimed at a full PhD-level curriculum progressing toward the conformal
+bootstrap, AdS/CFT, celestial CFT, modular forms, and modern research
+topics. This file goes beyond the Gaussian integrals of Module 3: it
+develops the functional methods of quantum field theory, the conformal
+anomaly, the renormalization group, and the epsilon-expansion --- the
+bridge between renormalization-group physics and conformal field
+theory.
+\end{tcolorbox}
+\end{center}
+
+%=============================================================
+\section{M3-X1: Functional Methods in QFT}
+
+\subsection{Beyond Gaussian integrals}
+
+Module 3 developed the path integral for free theories, where the
+Gaussian integral can be done exactly. Interacting theories need the
+full functional machinery: the generating functional
+\begin{equation}
+  Z[J] = \int \mathcal{D}\phi\,
+    e^{iS[\phi] + i\int d^dx\, J(x)\phi(x)},
+\end{equation}
+and its logarithm $W[J] = -i\log Z[J]$, the generator of connected
+correlation functions.
+
+\subsection{The effective action and Legendre transforms}
+
+The classical field is $\phi_c(x) = \delta W[J]/\delta J(x)$. The
+\emph{effective action} $\Gamma[\phi_c]$ is the Legendre transform
+of $W[J]$,
+\begin{equation}
+  \Gamma[\phi_c] = W[J] - \int d^dx\, J(x)\phi_c(x),
+  \qquad
+  \frac{\delta\Gamma[\phi_c]}{\delta\phi_c(x)} = -J(x).
+\end{equation}
+$\Gamma[\phi_c]$ is the quantum-corrected action: its stationary
+points are the exact vacuum expectation values, and its expansion
+around a background generates all one-particle-irreducible (1PI)
+diagrams. At tree level $\Gamma = S$; loop corrections are organized
+by the loop expansion of $\Gamma$.
+
+\subsection{1PI functions}
+
+The $n$-th functional derivative of $\Gamma$ is the 1PI $n$-point
+function,
+\begin{equation}
+  \Gamma^{(n)}(x_1,\ldots,x_n)
+  = \frac{\delta^n\Gamma[\phi_c]}
+         {\delta\phi_c(x_1)\cdots\delta\phi_c(x_n)}
+    \Big|_{\phi_c = 0},
+\end{equation}
+the amputated, one-particle-irreducible core of the full $n$-point
+function. Connected correlators are built from 1PI functions by
+joining them with full propagators; this is the content of the
+skeleton expansion. In a CFT, the 1PI functions at a fixed point are
+constrained by conformal symmetry just as the correlators are.
+
+\subsection{Schwinger--Dyson equations}
+
+The identity $\int \mathcal{D}\phi\,
+\frac{\delta}{\delta\phi(x)} e^{iS[\phi] + i\int J\phi} = 0$
+gives the Schwinger--Dyson equations,
+\begin{equation}
+  \left\langle \frac{\delta S}{\delta\phi(x)}\,
+    \phi(x_1)\cdots\phi(x_n)\right\rangle
+  = \sum_{i=1}^n i\,\delta^{(d)}(x - x_i)\,
+    \langle \phi(x_1)\cdots\widehat{\phi(x_i)}\cdots
+    \phi(x_n)\rangle,
+\end{equation}
+an infinite tower of exact relations between correlation functions.
+They are the quantum equations of motion, and they become important
+for the renormalization group and the bootstrap, where they constrain
+the operator product expansion and provide non-perturbative checks
+on perturbative results.
+
+%=============================================================
+\section{M3-X2: Conformal Anomalies}
+
+\subsection{Classical scale invariance, quantum breaking}
+
+A classically scale-invariant theory can lose its scale invariance
+upon quantization: the regulator needed to define the theory
+introduces a scale, and the symmetry is anomalously broken. The
+trace of the stress tensor, which vanishes classically, acquires a
+vacuum expectation value.
+
+\subsection{The trace anomaly}
+
+In four dimensions the trace anomaly takes the form
+\begin{equation}
+  \langle T^\mu{}_{\mu}\rangle
+  = \frac{c}{16\pi^2}\,C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}
+  - \frac{a}{16\pi^2}\,E_4
+  + \frac{b}{16\pi^2}\,\Box R,
+  % TODO: verify formula against source image — the source states the
+  % trace-anomaly formula as an equation image; the four-dimensional
+  % form above (Weyl-squared with coefficient c, Euler density E_4
+  % with coefficient a, and the scheme-dependent Box R term) is the
+  % standard result.
+\end{equation}
+where $C_{\mu\nu\rho\sigma}$ is the Weyl tensor, $E_4$ is the Euler
+density, and $a$ and $c$ are the central charges of the theory.
+For a free real scalar, $a = 1/360$ and $c = 1/120$; for a free
+Dirac fermion, $a = 11/360$ and $c = 1/20$; for a free vector,
+$a = 31/180$ and $c = 1/10$.
+
+\subsection{The Weyl anomaly and the $a$-theorem}
+
+The coefficients $a$ and $c$ are not arbitrary: $a$ decreases along
+renormalization-group flows (the $a$-theorem of Cardy, proved by
+Komargodski and Schwimmer), making it a measure of the number of
+degrees of freedom, in the spirit of Zamolodchikov's $c$-theorem in
+two dimensions. In two dimensions the anomaly collapses to the
+familiar $\langle T^\mu{}_{\mu}\rangle = -\frac{c}{12}\,R$, with a
+single central charge $c$.
+
+\begin{remark}
+The $\Box R$ term is scheme-dependent: it can be removed by adding
+a local counterterm $\int d^4x\,\sqrt{-g}\,R^2$ to the action. The
+$a$ and $c$ coefficients are physical and scheme-independent.
+\end{remark}
+
+%=============================================================
+\section{M3-X3: Callan--Symanzik Equation}
+
+\subsection{The equation}
+
+The Callan--Symanzik equation governs how renormalized correlation
+functions change with the renormalization scale $\mu$. For the
+connected $n$-point function $G^{(n)}$ of a scalar field,
+\begin{equation}
+  \left[
+    \mu\frac{\partial}{\partial\mu}
+    + \beta(g)\,\frac{\partial}{\partial g}
+    + n\,\gamma(g)
+  \right] G^{(n)}(x_1,\ldots,x_n; g, \mu) = 0,
+  % TODO: verify formula against source image — the source states the
+  % Callan-Symanzik equation as an equation image; the form above
+  % (scale derivative, beta function, and n anomalous dimensions) is
+  % the standard result for a scalar n-point function.
+\end{equation}
+where $\beta(g) = \mu\,dg/d\mu$ is the beta function and $\gamma(g)$
+is the anomalous dimension of the field. This is the bridge between
+RG and CFT: at a fixed point, $\beta(g_*) = 0$, and the equation
+reduces to the dilatation Ward identity with the full scaling
+dimension $\Delta = \Delta_0 + \gamma(g_*)$.
+
+\subsection{Anomalous dimensions and scaling}
+
+Away from a fixed point the Callan--Symanzik equation resums the
+logarithms of perturbation theory: solving it with the running
+coupling $g(\mu)$ gives correlation functions that scale with
+$\mu$-dependent effective dimensions. At a fixed point the running
+stops, the logarithms organize into exact power laws, and the theory
+is a CFT whose operator dimensions are the anomalous dimensions at
+the fixed point.
+
+\subsection{Fixed points and critical exponents}
+
+The zeros of the beta function are the fixed points of the RG flow.
+A zero with $\beta'(g_*) > 0$ is IR-stable: flows from the
+neighbourhood end there, and the long-distance physics is governed
+by the CFT at $g_*$. The critical exponents of a second-order phase
+transition are the anomalous dimensions at the Wilson--Fisher fixed
+point (M3-X4). The Callan--Symanzik equation is thus the tool that
+turns perturbative RG calculations into exact statements about
+critical phenomena.
+
+%=============================================================
+\section{M3-X4: Universality and the $\epsilon$-Expansion}
+
+\subsection{The epsilon-expansion}
+
+The Wilson--Fisher fixed point is found by working in
+\begin{equation}
+  d = 4 - \epsilon
+  % TODO: verify formula against source image — the source states the
+  % epsilon-expansion dimension as an equation image; d = 4 - eps is
+  % the standard dimensional-regularization setup for the
+  % Wilson-Fisher fixed point.
+\end{equation}
+dimensions and treating $\epsilon$ as a small parameter. In
+$d = 4 - \epsilon$, the quartic coupling of $\phi^4$ theory has a
+non-trivial zero of the beta function at $g_* \sim \epsilon$, and
+critical exponents can be computed as power series in $\epsilon$,
+then extrapolated to $\epsilon = 1$ (three dimensions).
+
+\subsection{The Wilson--Fisher fixed point}
+
+At one loop, the beta function of the $O(N)$ model is
+\begin{equation}
+  \beta(g) = -\epsilon g + \frac{N+8}{6}\,g^2 + O(g^3),
+\end{equation}
+in suitable normalization, with the non-trivial zero
+$g_* = \frac{6\epsilon}{N+8} + O(\epsilon^2)$. This is the
+Wilson--Fisher fixed point: the IR fixed point that describes the
+critical point of the $O(N)$ model, including the Ising model
+($N = 1$) and the Heisenberg model ($N = 3$).
+
+\subsection{Critical exponents and anomalous dimensions}
+
+The anomalous dimension at the fixed point gives the exponent $\eta$,
+\begin{equation}
+  \eta = \gamma(g_*) = \frac{N+2}{2(N+8)^2}\,\epsilon^2 + O(\epsilon^3),
+\end{equation}
+and the correlation-length exponent $\nu$ follows from the dimension
+of the mass operator. To order $\epsilon^2$,
+\begin{equation}
+  \nu = \frac{1}{2} + \frac{N+2}{4(N+8)}\,\epsilon
+  + O(\epsilon^2).
+\end{equation}
+The remarkable fact is that these exponents depend only on $N$ and
+$d$, not on microscopic details: this is universality. The
+epsilon-expansion is one of the most beautiful applications of QFT,
+because it computes numbers measured in real magnets and fluids from
+a perturbative expansion around four dimensions.
+
+%=============================================================
+\section{M3-X5: Free Theories as Exact Bootstrap Solutions}
+
+\subsection{The free scalar}
+
+The free massless scalar is the simplest exact solution of the
+bootstrap equations. Its four-point function is a sum of Wick
+contractions,
+\begin{equation}
+  \langle \phi(x_1)\phi(x_2)\phi(x_3)\phi(x_4)\rangle
+  = \frac{1}{x_{12}^{2\Delta_\phi}x_{34}^{2\Delta_\phi}}
+  + \frac{1}{x_{13}^{2\Delta_\phi}x_{24}^{2\Delta_\phi}}
+  + \frac{1}{x_{14}^{2\Delta_\phi}x_{23}^{2\Delta_\phi}},
+\end{equation}
+with $\Delta_\phi = (d-2)/2$. Crossing symmetry is manifest: the
+three terms are permuted by crossing. Decomposing into conformal
+blocks gives the spectrum of double-trace operators
+$[\phi\phi]_{n,\ell}$ with dimensions $2\Delta_\phi + 2n + \ell$,
+and their OPE coefficients are fixed by Wick's theorem. The free
+theory is the seed from which the analytic bootstrap perturbs.
+
+\subsection{The free fermion}
+
+The free Dirac fermion is similarly exact. Its two-point function
+is fixed by conformal invariance, and its four-point function is a
+sum of Wick contractions with the appropriate minus signs. The
+spectrum contains the conserved current $J_\mu = \bar\psi
+\gamma_\mu\psi$ and the stress tensor, and the OPE coefficients are
+again fixed. The free fermion is the simplest theory with a
+continuous global symmetry, and its bootstrap solution is the
+prototype for theories with flavour.
+
+\subsection{The generalized free field}
+
+A \emph{generalized free field} is defined by its two-point function
+alone: all higher-point functions are given by Wick contractions,
+but the dimension $\Delta$ is an arbitrary parameter, not
+$(d-2)/2$. Generalized free fields are the mean-field-theory
+solutions of crossing: they satisfy crossing symmetry for any
+$\Delta$, and they are the leading term of the large-$N$ expansion
+of many theories. In the analytic bootstrap, the double-twist
+families of an interacting theory are deformations of the
+generalized-free-field spectrum, and the inversion formula
+quantifies the deformation.
+
+\begin{remark}
+Free theories are exact bootstrap solutions, but they are also the
+trivial ones: their OPE data is fixed by Wick's theorem, and they
+contain no genuinely new dynamical information. The power of the
+bootstrap is that it constrains the theories that are \emph{not}
+free.
+\end{remark}
+
+\end{document}

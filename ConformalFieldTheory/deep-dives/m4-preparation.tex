@@ -1,0 +1,361 @@
+%=============================================================
+%  MODULE 4 PREPARATION: Advanced Material Preparing for
+%  Module 4 and for the Bootstrap
+%  M4-X1 Highest Weight Representations
+%  M4-X2 Radial Quantization
+%  M4-X3 State-Operator Correspondence
+%  M4-X4 Unitarity Bounds
+%  Plus: Advanced Material Preparing for Bootstrap
+%  (B1-B5, Math-X1-X5, R1-R5, and the six-subject backbone)
+%  Source: Gmail, "Advanced deep dive topics Module 1 to 3
+%  and module 4 preparation", 9 Dec 2026, Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 4 Preparation --- Advanced Material Preparing for Module 4 and the Bootstrap}}
+\renewcommand{\cftModule}{Deep Dives, Module 4 Preparation}
+
+\begin{document}
+
+\title{Module 4 Preparation\\ \large Advanced Material Preparing for Module 4 and the Bootstrap}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={About this file}]
+These notes are advanced appendices to Modules 1--3 of the graduate
+Conformal Field Theory course. They collect a second layer of material
+that is normally omitted even in graduate CFT courses, and they are
+aimed at a full PhD-level curriculum progressing toward the conformal
+bootstrap, AdS/CFT, celestial CFT, modular forms, and modern research
+topics. This file prepares Module 4 (representation theory) and the
+bootstrap programme: radial quantization, the state-operator
+correspondence, highest-weight representations, and unitarity bounds,
+followed by the advanced bootstrap, mathematical, and research-level
+topics that complete the curriculum.
+\end{tcolorbox}
+\end{center}
+
+%=============================================================
+\section{M4-X1: Highest Weight Representations}
+
+\subsection{Verma modules}
+
+A representation of the conformal algebra is built from a
+\emph{highest-weight state} (also called a primary state)
+$|\Delta, \ell\rangle$, annihilated by the special conformal
+generators,
+\begin{equation}
+  K_\mu\,|\Delta, \ell\rangle = 0,
+  \qquad
+  D\,|\Delta, \ell\rangle = \Delta\,|\Delta, \ell\rangle,
+\end{equation}
+and carrying an irreducible representation of the rotation group
+labelled by the spin $\ell$. Acting with the momentum generators
+$P_\mu$ produces the \emph{descendant} states; the full module
+generated this way is the \emph{Verma module}
+$V(\Delta, \ell)$. Every local operator in a CFT is the highest
+weight of such a module, and the module is the representation-theoretic
+incarnation of the operator and all its derivatives.
+
+\subsection{Highest-weight states and descendant towers}
+
+The descendant tower is graded by level: at level $n$ sit the states
+$P_{\mu_1}\cdots P_{\mu_n}|\Delta, \ell\rangle$, with dimension
+$\Delta + n$. The conformal algebra determines all matrix elements
+within the module from the quantum numbers $(\Delta, \ell)$ of the
+primary; this is why conformal symmetry fixes two- and three-point
+functions and constrains four-point functions to functions of cross
+ratios. The tower is the Hilbert-space version of the Taylor
+expansion of an operator around a point.
+
+\subsection{Analogy with angular momentum}
+
+The structure is exactly analogous to angular momentum in quantum
+mechanics: a highest-weight state $|j, j\rangle$ annihilated by
+$J_+$ generates the whole spin-$j$ multiplet by repeated action of
+$J_-$. Here $K_\mu$ plays the role of $J_+$, $P_\mu$ the role of
+$J_-$, and $D$ the role of $J_z$. The differences are that the
+conformal tower is infinite (there is no lowest state in the $P_\mu$
+direction) and that null states --- descendants of zero norm ---
+appear at special values of $\Delta$, signalling shortening of the
+multiplet and the presence of conserved currents or free fields.
+
+%=============================================================
+\section{M4-X2: Radial Quantization}
+
+\subsection{The cylinder map}
+
+Radial quantization foliates Euclidean space by spheres centred at
+the origin, rather than by planes of constant time. Writing
+$r = e^\tau$, i.e.
+\begin{equation}
+  \tau = \log r,
+  % TODO: verify formula against source image — the source states a
+  % radial-quantization formula as an equation image; tau = log r is
+  % the standard cylinder (radial-time) coordinate.
+\end{equation}
+the flat metric becomes
+\begin{equation}
+  ds^2 = dr^2 + r^2\,d\Omega_{d-1}^2
+  = e^{2\tau}\bigl(d\tau^2 + d\Omega_{d-1}^2\bigr),
+\end{equation}
+so $\mathbb{R}^d \setminus \{0\}$ is conformally equivalent to the
+cylinder $\mathbb{R} \times S^{d-1}$. Radial ``time'' is $\tau$,
+and equal-$\tau$ slices are spheres. The origin $r = 0$ is
+$\tau \to -\infty$ (the infinite past) and infinity is
+$\tau \to +\infty$ (the infinite future).
+
+\subsection{The Hamiltonian is the dilatation operator}
+
+On the cylinder, time translations are $\tau \to \tau + a$, which
+in flat coordinates is the dilatation $r \to e^a r$. Hence the
+radial Hamiltonian is the dilatation operator:
+\begin{equation}
+  H = D.
+  % TODO: verify formula against source image — the source states a
+  % radial-quantization formula as an equation image; H = D, the
+  % identification of the radial Hamiltonian with the dilatation
+  % generator, is the standard result.
+\end{equation}
+This is the key insight of radial quantization: energy on the
+cylinder is scaling dimension in flat space. The spectrum of $D$ is
+the spectrum of operator dimensions, and the Hilbert space on
+$S^{d-1}$ is the space of states created by local operators at the
+origin --- the state-operator correspondence of M4-X3.
+
+%=============================================================
+\section{M4-X3: State-Operator Correspondence}
+
+\subsection{Statement}
+
+In radial quantization there is a one-to-one correspondence between
+states on the sphere $S^{d-1}$ and local operators inserted at the
+origin:
+\begin{equation}
+  |\mathcal{O}\rangle = \mathcal{O}(0)\,|0\rangle,
+  \qquad
+  \mathcal{O}(0) \longleftrightarrow |\mathcal{O}\rangle.
+\end{equation}
+Every state of the theory on $S^{d-1}$ is created by some local
+operator at the origin, and every local operator creates a state.
+This is one of the most important ideas in all of CFT.
+
+\subsection{Proof sketch}
+
+The proof uses the path integral on the ball. The state on a sphere
+of radius $r$ is defined by the path integral over the interior of
+the ball with specified boundary conditions; shrinking the ball to a
+point, the boundary condition becomes a local operator insertion at
+the origin. Conversely, the path integral over the ball with an
+operator inserted at the origin defines a state on the boundary
+sphere. Conformal invariance guarantees that the construction is
+independent of the radius, and unitarity guarantees that the map is
+an isometry onto the Hilbert space.
+
+\subsection{Consequences}
+
+The correspondence is what turns the abstract representation theory
+of M4-X1 into physics: the spectrum of dimensions is the energy
+spectrum on the cylinder; the operator product expansion is the
+statement that the product of two operators at nearby points can be
+expanded in the basis of states; and the conformal blocks of the
+bootstrap are the contributions of a single conformal family ---
+one primary and all its descendants --- to a four-point function.
+Without the state-operator correspondence there would be no
+bootstrap.
+
+%=============================================================
+\section{M4-X4: Unitarity Bounds}
+
+\subsection{Derivation}
+
+Unitarity bounds follow from positivity of the norms of descendant
+states in the Verma module. The first-level descendant
+$P_\mu|\Delta, \ell\rangle$ has norm proportional to $\Delta$
+minus a spin-dependent constant; requiring it to be non-negative
+gives the bound. At higher levels further constraints appear, but
+the strongest bounds come from level one.
+
+\subsection{Scalar bound}
+
+For a scalar primary,
+\begin{equation}
+  \Delta \geq \frac{d-2}{2}.
+  % TODO: verify formula against source image — the source states the
+  % scalar unitarity bound as an equation image; Delta >= (d-2)/2 is
+  % the standard scalar bound, saturated by a free scalar.
+\end{equation}
+The bound is saturated by a free scalar field, for which the
+level-one descendant is null (the equation of motion
+$\Box\phi = 0$). A scalar with dimension below the bound cannot
+exist in a unitary theory.
+
+\subsection{Higher-spin bound}
+
+For a primary of spin $\ell > 0$,
+\begin{equation}
+  \Delta \geq \ell + d - 2.
+  % TODO: verify formula against source image — the source states the
+  % higher-spin unitarity bound as an equation image; Delta >= l + d
+  % - 2 is the standard bound, saturated by a conserved current.
+\end{equation}
+The bound is saturated by conserved currents: a spin-1 current has
+$\Delta = d - 1$, and the stress tensor ($\ell = 2$) has
+$\Delta = d$. Saturation means the multiplet shortens --- a null
+descendant appears, which is precisely the conservation law
+$\partial^\mu J_\mu = 0$ or $\partial^\mu T_{\mu\nu} = 0$. Operators
+that saturate unitarity bounds are therefore protected, and their
+dimensions do not receive quantum corrections.
+
+%=============================================================
+\section{Advanced Material Preparing for Bootstrap}
+
+Once the course reaches representation theory, the following
+appendices prepare the conformal bootstrap proper. They are listed
+here as a roadmap; each is a substantial topic in its own right and
+is developed as a separate appendix in the full course.
+
+\subsection{B1: Conformal Casimir Methods}
+
+Topics: Casimir differential equations; conformal blocks; global
+blocks. The conformal Casimir operator $C_2$ acts on a four-point
+function as a differential operator in the cross ratios, and
+conformal blocks are its eigenfunctions. Solving the Casimir
+equation is the classical route to conformal blocks, and the
+eigenvalue $C_2(\Delta, \ell) = \Delta(\Delta - d) + \ell(\ell +
+d - 2)$ labels the exchanged representation.
+
+\subsection{B2: Shadow Formalism}
+
+Topics: shadow operators; integral transforms; harmonic analysis.
+Every operator $\mathcal{O}_{\Delta,\ell}$ has a shadow
+$\widetilde{\mathcal{O}}_{d-\Delta,\ell}$ of complementary
+dimension. Conformal partial waves are built by integrating a
+three-point function against its shadow, and the shadow transform
+is the conformal analogue of the Fourier transform. The formalism
+underlies the harmonic analysis of the conformal group.
+
+\subsection{B3: Mellin Space}
+
+Topics: Mellin amplitudes; AdS contact diagrams; crossing. Mellin
+space makes crossing symmetry manifest and turns Witten diagrams in
+AdS into rational functions reminiscent of scattering amplitudes.
+The Mellin amplitude of a CFT four-point function has poles at the
+dimensions of exchanged operators, with residues given by OPE
+coefficients.
+
+\subsection{B4: Lorentzian Bootstrap}
+
+Topics: lightcone limit; large spin perturbation theory; double-twist
+operators. In the Lorentzian regime the lightcone limit
+$z \to 0$ with $\bar z$ fixed exposes the double-twist families
+$[\mathcal{O}_1\mathcal{O}_2]_{n,\ell}$ at large spin, and their
+anomalous dimensions are fixed by the exchange of the lowest-twist
+operators. This is the analytic bootstrap: crossing symmetry in the
+lightcone limit determines the large-spin spectrum.
+
+\subsection{B5: Caron-Huot Inversion Formula}
+
+The Lorentzian inversion formula extracts the OPE data ---
+dimensions and OPE coefficients as analytic functions of spin ---
+from the double discontinuity of the four-point function. It is the
+modern analytic bootstrap in one formula, and it proves the
+existence of double-twist families at large spin in any CFT.
+
+%=============================================================
+\section{Advanced Mathematical Appendices}
+
+Given the interest in modular forms and representation theory, the
+following mathematical appendices are particularly valuable.
+
+\subsection{Math-X1: Lie Groups and Representation Theory}
+
+Highest weights; Dynkin diagrams; characters; tensor products. The
+representation theory of compact and non-compact Lie groups is the
+language in which the conformal algebra and its unitary
+representations are stated.
+
+\subsection{Math-X2: Harmonic Analysis on Conformal Groups}
+
+Principal series; Plancherel decomposition. Unitary representations
+of $SO(d+1,1)$ decompose into principal-series representations,
+and the Plancherel measure is the spectral density of the conformal
+partial-wave expansion.
+
+\subsection{Math-X3: Modular Forms for Physicists}
+
+Eisenstein series; Dedekind eta; theta functions; Ramanujan
+identities. Useful later for 2D CFT, where torus partition functions
+are modular invariant and characters of the Virasoro algebra are
+modular forms.
+
+\subsection{Math-X4: Vertex Operator Algebras}
+
+State-field correspondence; locality axioms; VOA modules. The
+algebraic axiomatization of 2D CFT, in which the state-operator
+correspondence becomes the state-field correspondence and locality
+is an axiom.
+
+\subsection{Math-X5: Category Theory and Fusion}
+
+Monoidal categories; modular tensor categories; Verlinde algebra.
+The algebraic structure of anyon fusion in 2D rational CFT and of
+topological defects in higher dimensions.
+
+%=============================================================
+\section{Research-Level Extensions}
+
+For the final part of the full course.
+
+\subsection{R1: AdS/CFT}
+
+GKPW dictionary; Witten diagrams; bulk reconstruction. The
+holographic duality between a CFT in $d$ dimensions and quantum
+gravity in $\mathrm{AdS}_{d+1}$.
+
+\subsection{R2: Supersymmetric CFT}
+
+Superconformal algebras; BPS operators; localization. Supersymmetry
+constrains the CFT data so strongly that exact results are available
+by localization.
+
+\subsection{R3: Celestial CFT}
+
+Given the earlier interest in soft theorems and amplitudes: BMS
+symmetry; celestial amplitudes; conformal basis; celestial OPEs.
+Scattering amplitudes recast as correlation functions on the
+celestial sphere.
+
+\subsection{R4: Defect and Boundary CFT}
+
+BCFT; defects; interfaces. Conformal field theories in the presence
+of boundaries and defects, with their own bootstrap equations.
+
+\subsection{R5: Modern Symmetry Structures}
+
+Higher-form symmetries; non-invertible symmetries; topological
+defects; categorical symmetries. The modern, generalized notion of
+symmetry that has reshaped the subject in recent years.
+
+%=============================================================
+\section{The Six-Subject Backbone}
+
+If this material were developed into a complete 12-lecture Module 4
++ 12-lecture Module 5 + 12-lecture Module 6 sequence, the next most
+important deep-dive topics are:
+\begin{enumerate}
+  \item \textbf{Radial Quantization} (M4-X2).
+  \item \textbf{State-Operator Correspondence} (M4-X3).
+  \item \textbf{Highest Weight Representations} (M4-X1).
+  \item \textbf{Unitarity Bounds} (M4-X4).
+  \item \textbf{Conformal Casimir and Conformal Blocks} (B1).
+  \item \textbf{Crossing Symmetry and Bootstrap} (B3--B5).
+\end{enumerate}
+These six subjects form the backbone of modern conformal field
+theory and connect directly to the bootstrap, AdS/CFT, and much of
+contemporary research.
+
+\end{document}

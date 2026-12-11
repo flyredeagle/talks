@@ -1,0 +1,24 @@
+# LaTeX build artefacts (regenerated on rebuild)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
+
+# Keep committed: final PDFs (as in QuantumMechanics/syllabus, where the
+# syllabus PDF is committed) and all .tex / Makefile sources.

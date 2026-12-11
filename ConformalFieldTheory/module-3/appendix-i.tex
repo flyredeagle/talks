@@ -1,0 +1,392 @@
+%=============================================================
+%  APPENDIX I: Euclidean vs Lorentzian QFT: Wick Rotation,
+%              Reflection Positivity, and the Foundations
+%              of CFT
+%  Source: Gmail, "module 3 appendix I", 9 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 3 --- Appendix I: Euclidean vs Lorentzian QFT}}
+\renewcommand{\cftModule}{Module 3, Appendix I}
+
+\begin{document}
+
+\title{Appendix I\\ \large Euclidean vs Lorentzian Quantum Field Theory: Wick Rotation, Reflection Positivity, and the Foundations of CFT}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Purpose of This Appendix}
+
+Throughout Modules 1--3 we have quietly worked in \textbf{Euclidean
+signature}. Instead of the Minkowski metric
+$\eta_{\mu\nu} = \mathrm{diag}(-,+,+,+)$, we have often used the
+Euclidean metric $\delta_{\mu\nu}$. This may seem surprising since the
+physical world is Lorentzian. Why then is most of conformal field
+theory formulated in Euclidean space?
+
+The answer is profound: Euclidean correlators are mathematically
+better behaved, conformal symmetry is easier to analyze, statistical
+mechanics naturally produces Euclidean theories, and under suitable
+conditions a Euclidean theory can be reconstructed into a physical
+Lorentzian quantum field theory. This appendix develops the conceptual
+and mathematical foundations behind this transition.
+
+%=============================================================
+\section{I.1 Two Spacetime Signatures}
+
+\subsection{Minkowski Space}
+
+Coordinates: $x^\mu = (t, \mathbf{x})$. Metric:
+$\eta_{\mu\nu} = \mathrm{diag}(-1, +1, +1, +1)$. Symmetry group: the
+Poincar\'e group, with Lorentz group $SO(d-1,1)$.
+
+\subsection{Euclidean Space}
+
+Coordinates: $x^\mu = (\tau, \mathbf{x})$. Metric:
+$\delta_{\mu\nu} = \mathrm{diag}(+1, +1, +1, +1)$. Symmetry group:
+the Euclidean group, with rotation group $SO(d)$.
+
+%=============================================================
+\section{I.2 Why Minkowski Path Integrals are Problematic}
+
+In Lorentzian QFT, the path integral weight is a pure phase,
+\begin{equation}
+  Z = \int \mathcal{D}\phi\, e^{iS[\phi]} .
+\end{equation}
+The phase oscillates rapidly. For example, the free propagator
+$e^{iS}$ does not decay at large field values. Consequences: integrals
+fail to converge absolutely, numerical calculations become difficult,
+and functional integrals are only formal objects. In this form, the
+Lorentzian path integral is often not mathematically well-defined.
+
+%=============================================================
+\section{I.3 Wick Rotation}
+
+The solution is to rotate time into the complex plane. Define
+Euclidean time by
+\begin{equation}
+  t = -i\tau, \qquad \text{i.e.}\qquad \tau = it .
+\end{equation}
+Then the Minkowski interval becomes
+\begin{equation}
+  -t^2 + \mathbf{x}^2 \;\longrightarrow\;
+  \tau^2 + \mathbf{x}^2 = x_E^2 \geq 0 .
+\end{equation}
+This transformation is called Wick rotation.
+
+%=============================================================
+\section{I.4 Transformation of the Action}
+
+Consider a scalar field with Lorentzian action
+\begin{equation}
+  S = \int d^d x\,
+    \left[
+      -\frac{1}{2}(\partial_t\phi)^2
+      + \frac{1}{2}(\nabla\phi)^2
+      - \frac{1}{2} m^2 \phi^2 - V(\phi)
+    \right].
+\end{equation}
+After the Wick rotation $t \to -i\tau$, the action becomes the
+Euclidean action
+\begin{equation}
+  S_E = \int d^d x\,
+    \left[
+      \frac{1}{2}(\partial_\mu\phi)(\partial_\mu\phi)
+      + \frac{1}{2} m^2 \phi^2 + V(\phi)
+    \right],
+\end{equation}
+with all derivatives contracted with $\delta_{\mu\nu}$. Therefore
+\begin{equation}
+  iS[\phi] \;\longrightarrow\; -S_E[\phi] .
+\end{equation}
+
+%=============================================================
+\section{I.5 Why This Helps}
+
+The Euclidean partition function becomes
+\begin{equation}
+  Z = \int \mathcal{D}\phi\, e^{-S_E[\phi]} .
+\end{equation}
+Compare the Lorentzian weight $e^{iS}$ with the Euclidean weight
+$e^{-S_E}$. The latter resembles a probability measure, since
+$S_E \geq 0$ for standard theories. This gives convergence, positivity,
+and a connection to statistical mechanics.
+
+%=============================================================
+\section{I.6 Statistical Mechanics Connection}
+
+The canonical partition function is
+\begin{equation}
+  Z = \operatorname{Tr}\, e^{-\beta H},
+  \qquad \beta = \frac{1}{T} .
+\end{equation}
+Compare with the Euclidean path integral over a Euclidean time circle
+of circumference $\beta$,
+\begin{equation}
+  Z = \int_{\phi(\tau+\beta) = \phi(\tau)}
+    \mathcal{D}\phi\, e^{-S_E[\phi]} .
+\end{equation}
+Formally, Euclidean time evolution over an interval $\beta$ is thermal
+evolution: $e^{-\beta H}$ is the Euclidean time-evolution operator.
+Thus Euclidean QFT and statistical mechanics are deeply connected.
+This connection is one reason critical phenomena naturally lead to
+CFT.
+
+%=============================================================
+\section{I.7 Euclidean Correlation Functions}
+
+Define the Euclidean correlator
+\begin{equation}
+  \langle \phi(x_1) \cdots \phi(x_n) \rangle_E
+  = \frac{1}{Z} \int \mathcal{D}\phi\,
+    e^{-S_E[\phi]}\, \phi(x_1) \cdots \phi(x_n) .
+\end{equation}
+In Euclidean signature, the squared distance $x^2 \geq 0$ is always
+positive. Correlators become simpler and free of causal ordering
+issues.
+
+%=============================================================
+\section{I.8 Analytic Continuation}
+
+The central claim is that Lorentzian correlators can often be
+recovered from Euclidean correlators. For example, the Euclidean
+two-point function
+\begin{equation}
+  G_E(x_E) = \langle \phi(x_E) \phi(0) \rangle_E
+\end{equation}
+can be continued, $\tau \to it$, to the Lorentzian correlator. The
+resulting function becomes the Lorentzian correlator, with its causal
+singularity structure emerging from the continuation prescription.
+
+%=============================================================
+\section{I.9 Example: Scalar Propagator}
+
+The Euclidean propagator in momentum space is
+\begin{equation}
+  \tilde{G}_E(p) = \frac{1}{p_E^2 + m^2} ,
+\end{equation}
+with $p_E^2 = p_\tau^2 + \mathbf{p}^2 \geq 0$. After continuation
+$p_\tau \to -ip^0$,
+\begin{equation}
+  \tilde{G}_E(p) \;\longrightarrow\;
+  \tilde{G}_F(p) = \frac{i}{p^2 - m^2 + i\epsilon} ,
+\end{equation}
+the Feynman propagator. One obtains the time-ordered Lorentzian
+correlator, and the causal singularity structure emerges automatically.
+% TODO: verify formula against source image — the $i\epsilon$
+% prescription and position-space form of the continued propagator.
+
+%=============================================================
+\section{I.10 Why CFT Prefers Euclidean Space}
+
+Conformal transformations in Euclidean space are especially elegant.
+Recall the conformal group $SO(d+1,1)$ in Euclidean signature. The
+geometry is naturally described through inversion, stereographic
+projection, and conformal compactification. These constructions are far
+more transparent in Euclidean signature.
+
+%=============================================================
+\section{I.11 Complex Analysis in Two Dimensions}
+
+A crucial example. In Euclidean 2D, coordinates combine into complex
+variables,
+\begin{equation}
+  z = x^1 + ix^2, \qquad \bar{z} = x^1 - ix^2 .
+\end{equation}
+Conformal maps become holomorphic maps, $z \mapsto f(z)$. The
+machinery of complex analysis becomes available. This produces
+Virasoro symmetry, holomorphic factorization, and Kac--Moody algebras.
+None of this is as transparent in Lorentzian coordinates.
+
+%=============================================================
+\section{I.12 Reflection Positivity}
+
+The crucial question is: which Euclidean theories correspond to
+physical Lorentzian theories? Not every Euclidean field theory does.
+An additional condition is needed.
+
+\subsection{Definition}
+
+Consider the time reflection
+\begin{equation}
+  \theta: (\tau, \mathbf{x}) \longmapsto (-\tau, \mathbf{x}) .
+\end{equation}
+Let $\Theta$ denote the corresponding operation on observables, which
+also complex-conjugates. Reflection positivity requires
+\begin{equation}
+  \langle \Theta(F)\, F \rangle \geq 0
+\end{equation}
+for all observables $F$ supported at $\tau > 0$.
+
+%=============================================================
+\section{I.13 Physical Interpretation}
+
+Reflection positivity is the Euclidean counterpart of unitarity: it
+guarantees that the reconstructed Hilbert space has a positive-definite
+inner product. Without reflection positivity, negative probabilities
+can appear, unitarity fails, and no physical Lorentzian theory exists.
+
+%=============================================================
+\section{I.14 The Osterwalder-Schrader Program}
+
+The Osterwalder--Schrader theorem is one of the great achievements of
+constructive QFT. It states roughly: if Euclidean correlators satisfy
+Euclidean invariance, reflection positivity, symmetry, and regularity
+conditions, then one can reconstruct a Lorentzian quantum field theory.
+
+%=============================================================
+\section{I.15 Osterwalder-Schrader Axioms}
+
+The Euclidean correlators
+$S_n(x_1, \dots, x_n) =
+\langle \phi(x_1) \cdots \phi(x_n) \rangle_E$
+must satisfy:
+
+\subsection{Euclidean covariance}
+
+$S_n$ is covariant under Euclidean motions (rotations and
+translations).
+
+\subsection{Permutation symmetry}
+
+$S_n$ is symmetric under exchanging insertion points.
+
+\subsection{Reflection positivity}
+
+Positive inner products, as in Section~I.12.
+
+\subsection{Cluster decomposition}
+
+Widely separated experiments become independent:
+$S_n \to S_k \cdot S_{n-k}$ as the separation between two clusters of
+points tends to infinity.
+
+These conditions replace the Wightman axioms.
+
+%=============================================================
+\section{I.16 Reconstruction of the Hilbert Space}
+
+From Euclidean correlators one can reconstruct states, operators, the
+Hamiltonian, and unitary time evolution. This is astonishing because
+the Lorentzian theory is not assumed beforehand.
+
+%=============================================================
+\section{I.17 Conformal Field Theory and Reflection Positivity}
+
+In Euclidean CFT an analogous role is played by reflection positivity.
+For example, for a scalar primary operator,
+\begin{equation}
+  \langle \Theta(\mathcal{O})\, \mathcal{O} \rangle \geq 0
+\end{equation}
+for appropriate operators. Reflection positivity leads to unitarity
+bounds on scaling dimensions, such as
+\begin{equation}
+  \Delta \geq \frac{d-2}{2}
+\end{equation}
+for a scalar primary (with $\Delta = 0$ for the identity). These
+bounds become crucial in bootstrap theory.
+
+%=============================================================
+\section{I.18 Radial Quantization}
+
+One of the most beautiful ideas in CFT uses Euclidean signature.
+Instead of time evolution along $\tau$, introduce the radial distance
+\begin{equation}
+  r = |x|, \qquad \tau = \ln r .
+\end{equation}
+Define the Hamiltonian as the dilatation operator,
+\begin{equation}
+  H = D .
+\end{equation}
+Dilatations become translations in the new time coordinate $\tau$. This construction
+is impossible in ordinary Minkowski coordinates.
+
+%=============================================================
+\section{I.19 State-Operator Correspondence}
+
+Using radial quantization, an operator insertion at the origin creates
+a state on the unit sphere,
+\begin{equation}
+  |\mathcal{O}\rangle = \mathcal{O}(0)\, |0\rangle .
+\end{equation}
+Thus there is a one-to-one correspondence between local operators and
+states,
+\begin{equation}
+  \mathcal{O}(x) \quad\longleftrightarrow\quad |\mathcal{O}\rangle .
+\end{equation}
+This correspondence is one of the defining structures of CFT. It
+relies fundamentally on Euclidean geometry.
+
+%=============================================================
+\section{I.20 Euclidean CFT Data}
+
+A Euclidean CFT may be characterized by:
+\begin{enumerate}
+  \item Operator dimensions $\Delta_i$,
+  \item Spins $\ell_i$,
+  \item OPE coefficients $C_{ijk}$,
+\end{enumerate}
+subject to crossing symmetry and reflection positivity. This data
+completely determines the theory.
+
+%=============================================================
+\section{I.21 Lorentzian CFT}
+
+Returning to Lorentzian signature introduces causality, light cones,
+commutators, and time ordering. Recent subjects such as the Lorentzian
+bootstrap, Regge limits, chaos bounds, and AdS/CFT reconstruction all
+begin from Euclidean CFT and then analytically continue.
+
+%=============================================================
+\section{I.22 Example: The Ising Model}
+
+The critical Ising model arises from statistical mechanics. Its
+natural formulation is Euclidean. Yet the resulting CFT can be
+analytically continued to Lorentzian spacetime, giving a genuine
+relativistic quantum field theory. This illustrates the profound unity
+between statistical mechanics, Euclidean QFT, and Lorentzian QFT.
+
+%=============================================================
+\section{I.23 Why Modern Bootstrap Works in Euclidean Space}
+
+The conformal bootstrap studies four-point functions and their
+crossing symmetry. Crossing symmetry is simplest in Euclidean
+signature because points can be ordered continuously, distances remain
+real, and conformal cross-ratios are positive. Only afterward are
+Lorentzian phenomena extracted.
+
+%=============================================================
+\section{I.24 Summary}
+
+The Euclidean formulation of QFT and CFT is not merely a technical
+convenience. It provides the natural mathematical setting for conformal
+symmetry. The central chain of ideas is
+\begin{equation}
+  \begin{aligned}
+    \text{Wick rotation}
+    \;\longrightarrow\; \text{Euclidean QFT}
+    \;\longrightarrow\; \text{reflection positivity} \\
+    \;\longrightarrow\; \text{Osterwalder--Schrader}
+    \;\longrightarrow\; \text{Lorentzian QFT}.
+  \end{aligned}
+  % TODO: verify formula against source image — the summary chain is
+  % an equation image in the source.
+\end{equation}
+Along the way we gain well-defined path integrals,
+statistical-mechanics interpretations, reflection positivity, radial
+quantization, state-operator correspondence, and bootstrap consistency
+conditions. The key conceptual lesson is that Euclidean QFT is not a
+different theory from Lorentzian QFT; it is the mathematically natural
+representation of a quantum field theory whose Lorentzian physics can
+be recovered through analytic continuation.
+
+This completes the appendices of \textbf{Module 3} and prepares the
+student for \textbf{Module 4: Conformal Algebra and Representation
+Theory}, where the geometric and QFT foundations built so far are
+unified into the highest-weight representation theory that lies at the
+heart of modern conformal field theory.
+
+\end{document}
