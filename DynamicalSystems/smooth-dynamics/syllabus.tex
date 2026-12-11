@@ -1,0 +1,134 @@
+%=============================================================
+%  DYNAMICAL SYSTEMS — SMOOTH DYNAMICS SYLLABUS
+%  Provenance: no dedicated smooth-dynamics seed mail was found in Gmail
+%  (searched 2026-12-11: 'smooth dynamics', 'ergodic', 'topological
+%  dynamics', 'Ruelle', 'dynamical systems'). Structure newly written
+%  2026-12-11, aligned with the ergodic-theory seed mail's Module 6
+%  (Pesin theory) and the topological-dynamics outlines' hyperbolicity
+%  chapters, which this sub-course develops from the smooth side.
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+\hypersetup{pdftitle={Dynamical Systems --- Smooth Dynamics Syllabus}}
+\renewcommand{\dsModule}{Smooth Dynamics}
+\begin{document}
+\title{Dynamical Systems: Smooth Dynamics\\ \large Graduate Course Syllabus}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+Smooth dynamics studies differentiable systems --- flows and diffeomorphisms of manifolds --- and the geometric mechanisms behind chaos: hyperbolicity, homoclinic intersections, bifurcations and attractors. This sub-course develops the differentiable side of the Dynamical Systems programme, complementing Ergodic Theory (measure-theoretic) and Topological Dynamics (topological/combinatorial). The three share examples --- horseshoes, Anosov systems, shifts --- seen from three angles.
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={Prerequisites}]
+Differential geometry and manifolds, ordinary differential equations, basic functional analysis. Measure theory at the level of Ergodic Theory Module 1 is helpful for Part III.
+\end{tcolorbox}
+\end{center}
+%=============================================================
+\section{Part I: Foundations}
+\subsection{Module 1: Flows, Diffeomorphisms and Linearisation}
+\begin{enumerate}
+  \item Smooth dynamical systems: flows of vector fields and diffeomorphisms of manifolds
+  \item Existence, uniqueness and smooth dependence on initial conditions and parameters
+  \item Fixed points, periodic orbits, invariant manifolds of hyperbolic equilibria
+  \item Linearisation: Hartman--Grobman theorem, stable/unstable/centre manifolds
+  \item Normal forms and resonances
+\end{enumerate}
+\subsection{Module 2: One-Dimensional and Circle Dynamics}
+\begin{enumerate}
+  \item Interval maps: logistic family, period doubling, Sharkovsky's theorem
+  \item Circle diffeomorphisms: rotation number, Poincar\'e classification
+  \item Denjoy counterexample and Herman's theorem on conjugacy to rotations
+  \item Critical circle maps and renormalisation (preview)
+\end{enumerate}
+\subsection{Module 3: Two-Dimensional Dynamics}
+\begin{enumerate}
+  \item Poincar\'e--Bendixson theory and limit cycles
+  \item Hopf bifurcation and Bogdanov--Takens bifurcation
+  \item Smale horseshoe: construction and symbolic coding
+  \item Homoclinic tangencies and the Newhouse phenomenon (statement)
+\end{enumerate}
+%=============================================================
+\section{Part II: Hyperbolic Dynamics}
+\subsection{Module 4: Hyperbolic Sets and Anosov Systems}
+\begin{enumerate}
+  \item Uniform hyperbolicity: Anosov diffeomorphisms and flows
+  \item Examples: hyperbolic toral automorphisms, geodesic flow on negatively curved manifolds
+  \item Stable manifold theorem, local product structure, expansiveness
+  \item Shadowing lemma and structural stability of Anosov systems
+\end{enumerate}
+\subsection{Module 5: Symbolic Dynamics and Markov Partitions}
+\begin{enumerate}
+  \item Subshifts of finite type and transition matrices
+  \item Markov partitions for Anosov systems (Adler--Weiss, Sinai, Bowen)
+  \item Coding of geodesic flows and of Axiom A attractors
+  \item Periodic orbit counting and zeta functions (preview)
+\end{enumerate}
+\subsection{Module 6: Axiom A and Spectral Decomposition}
+\begin{enumerate}
+  \item Non-wandering set, chain recurrence, Morse decompositions
+  \item Smale's spectral decomposition theorem
+  \item Basic sets, attractors and repellers, filtration
+  \item Stability conjecture and its resolution (statement)
+\end{enumerate}
+\subsection{Module 7: Partial Hyperbolicity and Dominated Splittings}
+\begin{enumerate}
+  \item Partially hyperbolic diffeomorphisms, centre direction
+  \item Dominated splittings and invariant cone fields
+  \item Accessibility and ergodicity (preview, with Ergodic Theory)
+  \item Examples: time-one maps, derived-from-Anosov systems
+\end{enumerate}
+%=============================================================
+\section{Part III: Nonuniform Hyperbolicity and Bifurcations}
+\subsection{Module 8: Lyapunov Exponents and Pesin Theory}
+\begin{enumerate}
+  \item Oseledets multiplicative ergodic theorem (statement and use)
+  \item Pesin stable/unstable manifolds for nonuniformly hyperbolic systems
+  \item Entropy formula and Ledrappier--Young dimension theory (preview)
+  \item SRB measures for attractors (developed in Ergodic Theory)
+\end{enumerate}
+\subsection{Module 9: Bifurcation Theory}
+\begin{enumerate}
+  \item Saddle-node, transcritical and pitchfork bifurcations
+  \item Homoclinic bifurcations and creation of horseshoes
+  \item KAM theory: persistence of quasi-periodic tori (statement)
+  \item Generic dynamics: Kupka--Smale, Palis programme (overview)
+\end{enumerate}
+\subsection{Module 10: Dynamics of Flows from Physics}
+\begin{enumerate}
+  \item Hamiltonian dynamics, integrability and chaos in low dimensions
+  \item Lorenz system and geometric Lorenz attractors
+  \item Dissipative systems, attractors and dimension estimates
+  \item Turbulence as a dynamical-systems problem: Ruelle--Takens route, strange attractors
+\end{enumerate}
+%=============================================================
+\section{Part IV: Frontiers}
+\subsection{Module 11: Renormalisation and Universality}
+\begin{enumerate}
+  \item Feigenbaum universality and renormalisation operators
+  \item Renormalisation in higher dimensions and in H\'enon-like maps
+  \item Critical dynamics and rigidity
+\end{enumerate}
+\subsection{Module 12: Open Problems and Research Directions}
+\begin{enumerate}
+  \item Abundance of attractors and physical measures
+  \item Homoclinic tangencies, wild attractors, robust chaos
+  \item Smooth dynamics meets statistical mechanics: chaotic hypothesis, fluctuation relations (preview)
+\end{enumerate}
+\section{Exercises and Problem Themes}
+\begin{itemize}
+  \item Compute stable/unstable manifolds and rotation numbers for explicit families of maps.
+  \item Prove structural stability for a hyperbolic toral automorphism via shadowing.
+  \item Code the Smale horseshoe symbolically and count its periodic points.
+  \item Numerical exploration: Lyapunov exponents and bifurcation diagrams (Jupyter notebooks).
+  \item Essay problems: compare smooth, topological and measure-theoretic notions of chaos.
+\end{itemize}
+\section{Outlook}
+Smooth dynamics is where the programme meets physics most directly: strange attractors and the Ruelle--Takens route to turbulence, the chaotic hypothesis of statistical mechanics, and --- at a more speculative level --- the idea of expanding around coherent structures (soliton-like objects) rather than a trivial background, which also motivates parts of the companion CFT course. These connections are outlook, not established course content, and are flagged as such.
+\section{References}
+\begin{itemize}
+  \item A. Katok and B. Hasselblatt, \textit{Introduction to the Modern Theory of Dynamical Systems}, Cambridge University Press.
+  \item C. Robinson, \textit{Dynamical Systems: Stability, Symbolic Dynamics, and Chaos}, CRC Press.
+  \item M. Shub, \textit{Global Stability of Dynamical Systems}, Springer.
+  \item J. Palis and W. de Melo, \textit{Geometric Theory of Dynamical Systems}, Springer.
+  \item D. Ruelle, \textit{Chaotic Evolution and Strange Attractors}, Cambridge University Press.
+\end{itemize}
+\end{document}

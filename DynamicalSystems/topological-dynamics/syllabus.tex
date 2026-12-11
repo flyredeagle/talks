@@ -1,0 +1,136 @@
+%=============================================================
+%  DYNAMICAL SYSTEMS — TOPOLOGICAL DYNAMICS SYLLABUS
+%  Provenance: based on Gmail seed mails 'topological dynamics',
+%  7 Jul 2026 (ids 19f3be73dd616004, 19f3bef78309a1cc; the latter
+%  marked Gemini and containing a Copilot 30-chapter outline) and
+%  'Topological dynamics', 2 Sep 2026 (id 1a062740d2c53bac, same
+%  Copilot outline). The 30 chapters are compressed here into 12
+%  modules (2026-12-11); chapter-to-module mapping is roughly
+%  sequential. Hyperbolicity chapters are shared with Smooth
+%  Dynamics; entropy/pressure with Ergodic Theory.
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+\hypersetup{pdftitle={Dynamical Systems --- Topological Dynamics Syllabus}}
+\renewcommand{\dsModule}{Topological Dynamics}
+\begin{document}
+\title{Dynamical Systems: Topological Dynamics\\ \large Graduate Course Syllabus}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+Topological dynamics studies group actions on compact spaces: recurrence, minimality, equicontinuity, symbolic systems and entropy, without fixing an invariant measure. It is the topological/combinatorial leg of the Dynamical Systems programme and the natural home of structure theory (Furstenberg, Ellis) and of the dynamical approach to Ramsey theory and number theory.
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={Prerequisites}]
+General topology (compactness, uniform spaces), basic algebra (group actions). Measure theory helpful from Module 6 onward.
+\end{tcolorbox}
+\end{center}
+%=============================================================
+\section{Part I: Foundations}
+\subsection{Module 1: Topological Dynamical Systems}
+\begin{enumerate}
+  \item Group and semigroup actions on compact spaces; discrete and continuous time
+  \item Morphisms, conjugacies, factors and extensions
+  \item Invariant subsets and orbit structures
+  \item Examples: rotations, shifts, solenoids, odometers
+\end{enumerate}
+\subsection{Module 2: Compactness, Recurrence and Minimality}
+\begin{enumerate}
+  \item Recurrent and uniformly recurrent points; Birkhoff recurrence theorem
+  \item Minimal sets and minimal systems: equivalent characterisations
+  \item Almost periodic motions and orbit closures
+  \item Toeplitz systems and almost one-to-one extensions
+\end{enumerate}
+\subsection{Module 3: Equicontinuity and Distality}
+\begin{enumerate}
+  \item Equicontinuous actions and compact group rotations
+  \item Distal systems and Furstenberg's structure theorem
+  \item Regionally proximal relation and maximal equicontinuous factor
+  \item Proximality, PI-systems and structure theory (overview)
+\end{enumerate}
+%=============================================================
+\section{Part II: Symbolic Dynamics and Complexity}
+\subsection{Module 4: Shift Spaces and Subshifts}
+\begin{enumerate}
+  \item Full shifts, subshifts, languages and complexity
+  \item Shift morphisms, sliding block codes, Curtis--Hedlund--Lyndon theorem
+  \item Subshifts of finite type and sofic shifts
+  \item Chain recurrence, shadowing and symbolic coding of hyperbolic systems
+\end{enumerate}
+\subsection{Module 5: Substitutions and Low-Complexity Systems}
+\begin{enumerate}
+  \item Substitution dynamical systems and primitive substitutions
+  \item Sturmian systems and automatic sequences
+  \item S-adic systems and Rauzy graphs
+  \item Complexity functions, return words, connections with number theory
+\end{enumerate}
+\subsection{Module 6: Topological Entropy}
+\begin{enumerate}
+  \item Open-cover definition; Bowen separated/spanning sets; equivalence
+  \item Entropy of examples: shifts, toral automorphisms, interval maps
+  \item Entropy under factors and extensions; entropy pairs
+  \item Variational principle and measures of maximal entropy (with Ergodic Theory)
+\end{enumerate}
+%=============================================================
+\section{Part III: Structural Theory}
+\subsection{Module 7: Factors, Extensions and Ellis Semigroups}
+\begin{enumerate}
+  \item Factor maps and extension theory
+  \item Ellis (enveloping) semigroup, idempotents and minimal ideals
+  \item Distal and almost automorphic systems; Veech relations
+  \item Universal minimal flows and extreme amenability (overview)
+\end{enumerate}
+\subsection{Module 8: Algebraic and Geometric Dynamics}
+\begin{enumerate}
+  \item Dynamics on compact groups: Kronecker systems, solenoids
+  \item Algebraic actions of $\mathbb{Z}^d$, Pontryagin duality, entropy formulas
+  \item Expansiveness, Smale spaces and Markov partitions
+  \item Cantor dynamics: Bratteli diagrams, odometers, topological full groups (overview)
+\end{enumerate}
+\subsection{Module 9: Chaos in Topological Dynamics}
+\begin{enumerate}
+  \item Sensitivity, Devaney chaos, Li--Yorke chaos, distributional chaos
+  \item Topological transitivity and mixing vs measure-theoretic mixing
+  \item Chaos and entropy: positive entropy as a chaos criterion
+\end{enumerate}
+%=============================================================
+\section{Part IV: Group Actions and Frontiers}
+\subsection{Module 10: Amenable and Sofic Group Actions}
+\begin{enumerate}
+  \item F\o lner sequences, amenability and entropy for amenable groups
+  \item Ornstein--Weiss theory
+  \item Sofic groups, sofic entropy and Bernoulli actions (overview)
+  \item Semigroup actions and cellular automata
+\end{enumerate}
+\subsection{Module 11: Ramsey Theory and Multiple Recurrence}
+\begin{enumerate}
+  \item Hindman's theorem, central sets and IP-recurrence
+  \item Furstenberg correspondence and Szemer\'edi's theorem
+  \item Multiple and polynomial recurrence; nilpotent structures
+  \item M\"obius disjointness and Sarnak's conjecture (statement)
+\end{enumerate}
+\subsection{Module 12: Modern Topics}
+\begin{enumerate}
+  \item Mean dimension and embedding problems (Lindenstrauss--Weiss)
+  \item Topological pressure and thermodynamic formalism (Bowen)
+  \item Noncompact dynamics: proper actions and compactifications
+  \item Open problems: sofic vs non-sofic dynamics, descriptive set theoretic dynamics
+\end{enumerate}
+\section{Exercises and Problem Themes}
+\begin{itemize}
+  \item Classify minimal systems among rotations, odometers and substitution systems.
+  \item Compute topological entropy and complexity functions for explicit subshifts.
+  \item Prove Curtis--Hedlund--Lyndon and construct sliding block codes.
+  \item Numerical/combinatorial exploration: Rauzy graphs and word complexity (Jupyter notebooks).
+  \item Essay problems: topological vs measure-theoretic entropy; structure theory vs ergodic decomposition.
+\end{itemize}
+\section{Outlook}
+Topological dynamics supplies the programme's structural language --- factors, extensions, distal towers, Ellis semigroups --- and its combinatorial reach into Ramsey theory and number theory. Its entropy and pressure theory (Modules 6 and 12) is the same thermodynamic formalism met in Ergodic Theory Part III, seen without a preferred measure; that overlap is intentional and cross-referenced rather than duplicated.
+\section{References}
+\begin{itemize}
+  \item J. de Vries, \textit{Elements of Topological Dynamics}, Kluwer.
+  \item E. Glasner, \textit{Ergodic Theory via Joinings}, American Mathematical Society.
+  \item H. Furstenberg, \textit{Recurrence in Ergodic Theory and Combinatorial Number Theory}, Princeton University Press.
+  \item D. Lind and B. Marcus, \textit{An Introduction to Symbolic Dynamics and Coding}, Cambridge University Press.
+  \item P. Walters, \textit{An Introduction to Ergodic Theory}, Springer (entropy and variational principle).
+\end{itemize}
+\end{document}
