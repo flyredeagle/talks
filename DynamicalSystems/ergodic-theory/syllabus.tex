@@ -1,12 +1,20 @@
 %=============================================================
 %  DYNAMICAL SYSTEMS — ERGODIC THEORY SYLLABUS
-%  Provenance: based on Gmail seed mail 'ergodic theory syllabus',
-%  29 Jun 2026 (id 19f12ccb2292cc10), whose 7 modules map onto Parts
-%  I--IV below (seed Modules 1--3 = Part I, seed 4--5 = Part II,
-%  seed 6 = Module 9, seed 7 = Part IV). Newly structured
-%  2026-12-11: thermodynamic formalism (Modules 7--8, incl. the
-%  Ruelle partition function Diego has touched on) and the split of
-%  seed Module 4 material with Topological Dynamics.
+%  Provenance: primary seed is Diego's own Wikipedia sandbox page
+%  "User:Flyredeagle/sandbox/Ergodic theory" (38.6 KB, 56 headings;
+%  CC BY-SA), accessed 2026-12-11: measure theory, recurrence,
+%  ergodicity, Birkhoff/subadditive/mean ergodic theorems,
+%  mixing/spectral theory, topological dynamics, entropy, smooth
+%  ergodic/Pesin theory, Ramsey theory and group actions (incl. its
+%  "Gemini Table of content"). Supporting sandbox drafts by Diego:
+%  "Birkhoff's ergodic theorem" (complete proof via the maximal
+%  ergodic lemma), "Kac's lemma" (proof) and "Mean ergodic theorem"
+%  (von Neumann, Riesz proof) --- cited below as worked-proof
+%  sources for Modules 1--2. Earlier Gmail seed: 'ergodic theory
+%  syllabus', 29 Jun 2026 (id 19f12ccb2292cc10), 7 modules.
+%  Revised 2026-12-11 to align module structure with the sandbox
+%  headings; thermodynamic formalism (Modules 7--8, incl. the
+%  Ruelle partition function Diego has touched on) retained.
 %=============================================================
 \documentclass[11pt,a4paper]{article}
 \input{../preamble.tex}
@@ -27,16 +35,17 @@ Measure theory and functional analysis (Hilbert spaces, unitary operators); basi
 \section{Part I: Foundations}
 \subsection{Module 1: Measure-Preserving Systems}
 \begin{enumerate}
-  \item Measure spaces, probability spaces and measure-preserving transformations
-  \item Invertible vs non-invertible systems; natural extensions
+  \item Measure theory refresher: measure spaces, probability spaces, $L^p$ spaces and conditional expectation
+  \item Measure-preserving transformations; invertible vs non-invertible systems
+  \item Natural extensions of non-invertible systems
   \item Examples: rotations on compact groups, shift spaces, Bernoulli schemes, Gauss map
-  \item Poincar\'e recurrence theorem and Kac's lemma on first return times
+  \item Recurrence: Poincar\'e recurrence theorem and Kac's lemma on first return times (worked proof: Diego's sandbox draft \textit{Kac's lemma})
 \end{enumerate}
 \subsection{Module 2: Ergodicity and Ergodic Theorems}
 \begin{enumerate}
   \item Ergodicity: equivalent characterisations, invariant $\sigma$-algebras
-  \item Birkhoff pointwise ergodic theorem and the maximal ergodic lemma
-  \item Von Neumann mean ergodic theorem; unitary (Koopman) operators
+  \item Birkhoff pointwise ergodic theorem via the maximal ergodic lemma (worked proof: Diego's sandbox draft \textit{Birkhoff's ergodic theorem})
+  \item Von Neumann mean ergodic theorem, Riesz proof (worked proof: Diego's sandbox draft \textit{Mean ergodic theorem}); unitary (Koopman) operators
   \item Kingman's subadditive ergodic theorem and applications
 \end{enumerate}
 \subsection{Module 3: Mixing and Spectral Theory}
@@ -53,7 +62,7 @@ Measure theory and functional analysis (Hilbert spaces, unitary operators); basi
   \item Krylov--Bogolyubov theorem: existence of invariant Borel measures
   \item Ergodic decomposition of invariant measures
   \item Unique ergodicity, equidistribution and Weyl's criterion for irrational rotations
-  \item Minimal systems and strictly ergodic models (with Topological Dynamics)
+  \item Topological dynamics interface: minimal systems, strictly ergodic models, invariant measures on compact spaces (with Topological Dynamics)
 \end{enumerate}
 \subsection{Module 5: Entropy Theory}
 \begin{enumerate}
@@ -131,5 +140,6 @@ Part III is the deliberate bridge to Diego's physics interests: the Ruelle parti
   \item R. Bowen, \textit{Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms}, Springer (Lecture Notes in Mathematics).
   \item D. Ruelle, \textit{Thermodynamic Formalism}, Cambridge University Press.
   \item H. Furstenberg, \textit{Recurrence in Ergodic Theory and Combinatorial Number Theory}, Princeton University Press.
+  \item Diego Bragato (Flyredeagle), Wikipedia sandbox drafts: \textit{Ergodic theory}, \textit{Birkhoff's ergodic theorem}, \textit{Kac's lemma}, \textit{Mean ergodic theorem} (CC BY-SA), accessed 2026-12-11.
 \end{itemize}
 \end{document}

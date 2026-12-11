@@ -50,14 +50,23 @@ preamble. PDFs are built by GitHub Actions, not committed.
 
 Seed material (Diego's old outlines, summer 2026; Gmail unless noted):
 
-- Ergodic theory: "ergodic theory syllabus", 29 Jun 2026
-  (id `19f12ccb2292cc10`) — 7 modules, mapped onto the 12-module
-  syllabus; thermodynamic formalism (Modules 7–8) newly structured
-  2026-12-11.
-- Topological dynamics: outlines of 7 Jul 2026
-  (ids `19f3be73dd616004`, `19f3bef78309a1cc`) and 2 Sep 2026
-  (id `1a062740d2c53bac`) — a 30-chapter outline compressed into
-  12 modules, 2026-12-11.
+- Ergodic theory: Diego's own Wikipedia sandbox page
+  "User:Flyredeagle/sandbox/Ergodic theory" (38.6 KB, 56 headings;
+  CC BY-SA), accessed 2026-12-11, plus his supporting sandbox
+  drafts "Birkhoff's ergodic theorem", "Kac's lemma" and
+  "Mean ergodic theorem" as worked-proof sources for Modules 1–2.
+  Earlier Gmail seed "ergodic theory syllabus", 29 Jun 2026
+  (id `19f12ccb2292cc10`). Revised 2026-12-11 to align with the
+  sandbox headings; thermodynamic formalism (Modules 7–8, Ruelle
+  partition function) retained.
+- Topological dynamics: Diego's own Wikipedia sandbox page
+  "User:Flyredeagle/sandbox/Topological dynamics" (7.3 KB;
+  CC BY-SA), accessed 2026-12-11. Earlier Gmail outlines of
+  7 Jul 2026 (ids `19f3be73dd616004`, `19f3bef78309a1cc`) and
+  2 Sep 2026 (id `1a062740d2c53bac`). Revised 2026-12-11 to align
+  with the sandbox headings (definition/scope, recurrence,
+  transitivity/shadowing/hyperbolicity, chaos/entropy/complexity,
+  minimal systems/group actions).
 - Smooth dynamics: Diego's own Wikipedia sandbox page
   "User:Flyredeagle/sandbox/Smooth dynamics" (last edited
   15 Aug 2026; CC BY-SA), accessed 2026-12-11 — the 12 modules
