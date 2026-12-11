@@ -1,0 +1,866 @@
+%=============================================================
+%  APPENDIX A: Full Derivation of Radial Quantization
+%  Source: Gmail, "module 4 - Appendix A", 11 Dec 2026 10:03 CET,
+%  Diego Bragato (Gmail id 1a264585f4172186)
+%  NOTE: formulas in the source mail are inline images and were
+%  reconstructed from context and standard CFT radial
+%  quantization; each is flagged with a TODO below.
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 4 --- Appendix A: Full Derivation of Radial Quantization}}
+\renewcommand{\cftModule}{Module 4, Appendix A}
+
+\begin{document}
+
+\title{Appendix A\\ \large Full Derivation of Radial Quantization}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+%=============================================================
+\section{Position in the Course}
+
+This appendix is arguably the most important conceptual appendix in
+the entire course.
+
+By the end of Module 3, we learned that:
+\begin{itemize}
+  \item CFTs are naturally formulated in Euclidean space.
+  \item Local operators play a central role.
+  \item Dilatations are symmetries.
+  \item Correlation functions contain the physical information.
+\end{itemize}
+
+Radial quantization now reveals that these statements are all aspects
+of a deeper structure.
+
+The key insight is:
+\begin{equation}
+  \text{dilatations in flat space}
+  \;=\; \text{time translations on the cylinder},
+  \qquad H_{\mathrm{cyl}} = D .
+  % TODO: verify formula against source image — exact statement of
+  % the key insight (image001).
+\end{equation}
+This fact is unique to conformal field theory and is the origin of:
+\begin{itemize}
+  \item state-operator correspondence,
+  \item primary operators,
+  \item descendants,
+  \item unitarity bounds,
+  \item conformal blocks,
+  \item conformal bootstrap.
+\end{itemize}
+
+%=============================================================
+\section{Learning Objectives}
+
+After completing this appendix, students should be able to:
+\begin{enumerate}
+  \item Derive radial quantization from Euclidean geometry.
+  \item Construct the cylinder mapping.
+  \item Show that dilatations become Hamiltonian evolution.
+  \item Derive
+    \begin{equation}
+      H_{\mathrm{cyl}} = D .
+      % TODO: verify formula against source image — formula to be
+      % derived in this learning objective (image002).
+    \end{equation}
+  \item Understand why scaling dimensions become energies.
+  \item Construct states on spheres.
+  \item Interpret conformal multiplets as energy towers.
+  \item Understand the foundation of state-operator correspondence.
+\end{enumerate}
+
+%=============================================================
+\section{A.1 Why Ordinary Quantization is Not Ideal for CFT}
+
+In conventional QFT we quantize on spatial slices
+\begin{equation}
+  t = \text{constant} .
+  % TODO: verify formula against source image — spatial slices
+  % (image003).
+\end{equation}
+The Hamiltonian
+\begin{equation}
+  H
+  % TODO: verify formula against source image — Hamiltonian symbol
+  % (image004).
+\end{equation}
+generates evolution in time:
+\begin{equation}
+  U(t_2,t_1) = e^{-i(t_2-t_1)H} .
+  % TODO: verify formula against source image — time-evolution
+  % operator / Schr\"odinger equation (image005).
+\end{equation}
+States live on
+\begin{equation}
+  \mathcal{H}_{t} \quad\text{on}\quad \mathbb{R}^{d-1} .
+  % TODO: verify formula against source image — Hilbert space /
+  % spatial slice on which states live (image006).
+\end{equation}
+
+\subsection*{Problem}
+
+A conformal field theory possesses no preferred scale.
+
+Ordinary time evolution does not naturally expose:
+\begin{itemize}
+  \item dilatations,
+  \item conformal symmetry,
+  \item scaling dimensions.
+\end{itemize}
+
+We would like a quantization scheme in which dilatations play the
+role of time translations.
+
+This motivates radial quantization.
+
+%=============================================================
+\section{A.2 Euclidean Space}
+
+Work in Euclidean signature
+\begin{equation}
+  \mathbb{R}^d, \qquad \delta_{\mu\nu} = \mathrm{diag}(+,+,\dots,+) .
+  % TODO: verify formula against source image — Euclidean signature
+  % / space (image007).
+\end{equation}
+Coordinates:
+\begin{equation}
+  x^\mu, \qquad \mu = 1,\dots,d .
+  % TODO: verify formula against source image — coordinates and
+  % index range (image008).
+\end{equation}
+Metric:
+\begin{equation}
+  ds^2 = \delta_{\mu\nu}\, dx^\mu dx^\nu .
+  % TODO: verify formula against source image — Euclidean metric
+  % (image009).
+\end{equation}
+Introduce polar coordinates:
+\begin{equation}
+  x^\mu = r\, n^\mu, \qquad n^\mu n^\mu = 1 .
+  % TODO: verify formula against source image — polar decomposition
+  % (image010).
+\end{equation}
+Then
+\begin{equation}
+  r = |x| = \sqrt{x^\mu x^\mu} ,
+  % TODO: verify formula against source image — radial coordinate
+  % (image011).
+\end{equation}
+where
+\begin{equation}
+  n^\mu \in S^{d-1} .
+  % TODO: verify formula against source image — unit vector on the
+  % sphere (image012).
+\end{equation}
+The variables
+\begin{equation}
+  \Omega \;\; \text{(angular coordinates)}
+  % TODO: verify formula against source image — angular variables
+  % (image013).
+\end{equation}
+parameterize
+\begin{equation}
+  S^{d-1} .
+  % TODO: verify formula against source image — sphere parameterized
+  % by the angular variables (image014).
+\end{equation}
+
+%=============================================================
+\section{A.3 Euclidean Metric in Polar Coordinates}
+
+Compute
+\begin{equation}
+  dx^\mu = dr\, n^\mu + r\, dn^\mu .
+  % TODO: verify formula against source image — differential of
+  % $x^\mu = r n^\mu$ (image015).
+\end{equation}
+Therefore
+\begin{equation}
+  ds^2 = dr^2 + r^2\, dn^\mu dn^\mu ,
+  % TODO: verify formula against source image — metric before
+  % introducing the sphere metric (image016).
+\end{equation}
+since $n^\mu dn^\mu = 0$. Since
+\begin{equation}
+  d\Omega_{d-1}^2 = dn^\mu dn^\mu
+  % TODO: verify formula against source image — round metric on
+  % $S^{d-1}$ (image017).
+\end{equation}
+is the round metric on the unit sphere, the metric becomes
+\begin{equation}
+  ds^2 = dr^2 + r^2\, d\Omega_{d-1}^2 .
+  % TODO: verify formula against source image — Euclidean metric in
+  % polar coordinates (image018).
+\end{equation}
+This is the standard form of the Euclidean metric.
+
+%=============================================================
+\section{A.4 Logarithmic Radial Coordinate}
+
+Introduce:
+\begin{equation}
+  r = e^{\tau} .
+  % TODO: verify formula against source image — logarithmic radial
+  % coordinate (image019).
+\end{equation}
+Equivalently
+\begin{equation}
+  \tau = \log r .
+  % TODO: verify formula against source image — inverse relation
+  % (image020).
+\end{equation}
+Then
+\begin{equation}
+  dr = e^{\tau} d\tau = r\, d\tau .
+  % TODO: verify formula against source image — differential $dr$
+  % (image021).
+\end{equation}
+Substituting:
+\begin{equation}
+  ds^2 = e^{2\tau} d\tau^2 + e^{2\tau} d\Omega_{d-1}^2
+       = e^{2\tau}\bigl(d\tau^2 + d\Omega_{d-1}^2\bigr) .
+  % TODO: verify formula against source image — substituted metric
+  % (image022).
+\end{equation}
+Therefore
+\begin{equation}
+  ds^2 = e^{2\tau}\, ds_{\mathrm{cyl}}^2 ,
+  % TODO: verify formula against source image — Weyl-factor form of
+  % the metric (image023).
+\end{equation}
+with
+\begin{equation}
+  ds_{\mathrm{cyl}}^2 = d\tau^2 + d\Omega_{d-1}^2 .
+  % TODO: verify formula against source image — cylinder metric
+  % (image024).
+\end{equation}
+
+%=============================================================
+\section{A.5 Appearance of the Cylinder}
+
+Observe:
+\begin{equation}
+  ds_{\mathrm{cyl}}^2 = d\tau^2 + d\Omega_{d-1}^2
+  % TODO: verify formula against source image — cylinder metric
+  % repeated (image025).
+\end{equation}
+is exactly the metric of
+\begin{equation}
+  \mathbb{R} \times S^{d-1} .
+  % TODO: verify formula against source image — cylinder topology
+  % (image026).
+\end{equation}
+Thus Euclidean space is conformally equivalent to a cylinder:
+\begin{equation}
+  \mathbb{R}^d \setminus \{0\}
+  \;\cong_{\mathrm{conf}}\;
+  \mathbb{R} \times S^{d-1} .
+  % TODO: verify formula against source image — conformal
+  % equivalence of punctured Euclidean space and the cylinder
+  % (image027).
+\end{equation}
+The correspondence is only up to the Weyl factor
+\begin{equation}
+  e^{2\tau} .
+  % TODO: verify formula against source image — Weyl factor
+  % (image028).
+\end{equation}
+For a conformal theory this is sufficient.
+
+%=============================================================
+\section{A.6 Why the Weyl Factor Does Not Matter}
+
+A CFT is invariant under local metric rescalings:
+\begin{equation}
+  g_{\mu\nu}(x) \;\longrightarrow\; \Omega^2(x)\, g_{\mu\nu}(x) .
+  % TODO: verify formula against source image — Weyl rescaling
+  % (image029).
+\end{equation}
+Since
+\begin{equation}
+  e^{2\tau}
+  % TODO: verify formula against source image — the specific Weyl
+  % factor (image030).
+\end{equation}
+is precisely such a rescaling, the physics on
+\begin{equation}
+  \mathbb{R}^d \setminus \{0\}
+  % TODO: verify formula against source image — punctured Euclidean
+  % space (image031).
+\end{equation}
+is equivalent to the physics on
+\begin{equation}
+  \mathbb{R} \times S^{d-1} .
+  % TODO: verify formula against source image — cylinder (image032).
+\end{equation}
+This statement is one of the central geometric facts of CFT.
+
+%=============================================================
+\section{A.7 Geometric Meaning of $\tau$}
+% TODO: verify formula against source image — symbol in the section
+% heading, reconstructed as $\tau$ (image033).
+
+Recall:
+\begin{equation}
+  r = e^{\tau} .
+  % TODO: verify formula against source image — $r=e^\tau$ recalled
+  % (image019, reused).
+\end{equation}
+Increasing $\tau$
+% TODO: verify formula against source image — symbol $\tau$
+% (image034).
+means moving outward from the origin.
+
+Decreasing $\tau$ means moving inward.
+
+Thus: $\tau$ measures logarithmic distance from the origin.
+
+%=============================================================
+\section{A.8 Dilatations Become Translations}
+
+A scale transformation acts as
+\begin{equation}
+  x^\mu \;\longrightarrow\; \lambda x^\mu, \qquad \lambda > 0 .
+  % TODO: verify formula against source image — finite dilatation
+  % (image035).
+\end{equation}
+Using
+\begin{equation}
+  r = e^{\tau} ,
+  % TODO: verify formula against source image — $r=e^\tau$ used here
+  % (image036).
+\end{equation}
+we have
+\begin{equation}
+  r \;\longrightarrow\; \lambda r = \lambda e^{\tau}
+  = e^{\tau + \log\lambda} .
+  % TODO: verify formula against source image — transformed radius
+  % (image037).
+\end{equation}
+Therefore
+\begin{equation}
+  \tau \;\longrightarrow\; \tau + \log\lambda .
+  % TODO: verify formula against source image — shift of $\tau$
+  % (image038).
+\end{equation}
+This is a translation.
+
+Hence
+\begin{equation}
+  \text{dilatations} \;=\; \text{translations in } \tau .
+  % TODO: verify formula against source image — concluding statement
+  % (image039).
+\end{equation}
+This is the fundamental observation underlying radial quantization.
+
+%=============================================================
+\section{A.9 Generator of Radial Evolution}
+
+Translations on the cylinder are generated by
+\begin{equation}
+  H_{\mathrm{cyl}} .
+  % TODO: verify formula against source image — generator of
+  % cylinder translations (image040).
+\end{equation}
+But translations in $\tau$ are exactly dilatations.
+
+Therefore
+\begin{equation}
+  H_{\mathrm{cyl}} = D .
+  % TODO: verify formula against source image — identification of
+  % cylinder Hamiltonian with dilatation generator, incl.\ sign
+  % convention (image041).
+\end{equation}
+This relation lies at the heart of representation theory.
+
+%=============================================================
+\section{A.10 Scaling Dimensions Become Energies}
+
+Suppose
+\begin{equation}
+  D \ket{\mathcal{O}} = \Delta\, \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — dilatation
+  % eigenvalue equation (image042).
+\end{equation}
+Using
+\begin{equation}
+  H_{\mathrm{cyl}} = D ,
+  % TODO: verify formula against source image — $H_{\mathrm{cyl}}=D$
+  % used here (image043).
+\end{equation}
+we obtain
+\begin{equation}
+  H_{\mathrm{cyl}} \ket{\mathcal{O}} = \Delta\, \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — cylinder energy
+  % eigenvalue equation (image044).
+\end{equation}
+Thus scaling dimensions become energy eigenvalues on the cylinder.
+
+%=============================================================
+\section{A.11 Physical Interpretation}
+
+Ordinary QFT:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Quantity} & \textbf{Meaning} \\
+  \midrule
+  $H$ & Energy \\
+  % TODO: verify formula against source image — Hamiltonian in the
+  % ordinary-QFT table (image004, reused).
+  $P_i$ & Momentum \\
+  % TODO: verify formula against source image — momentum generator in
+  % the ordinary-QFT table (image045).
+  \bottomrule
+\end{tabular}
+\end{center}
+
+CFT in radial quantization:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Quantity} & \textbf{Meaning} \\
+  \midrule
+  $D = H_{\mathrm{cyl}}$ & Energy \\
+  % TODO: verify formula against source image — energy generator in
+  % the radial-quantization table (image046).
+  $\Delta$ & Energy eigenvalue \\
+  % TODO: verify formula against source image — energy eigenvalue in
+  % the radial-quantization table (image047).
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Thus operator dimensions literally become energies.
+
+%=============================================================
+\section{A.12 Spheres as Equal-Time Surfaces}
+
+In ordinary quantization:
+\begin{equation}
+  t = \text{constant}
+  % TODO: verify formula against source image — constant-time slices
+  % (image048).
+\end{equation}
+defines spatial slices.
+
+In radial quantization:
+\begin{equation}
+  \tau = \text{constant} \qquad (\text{equivalently } r = \text{constant})
+  % TODO: verify formula against source image — constant-$\tau$ /
+  % constant-$r$ surfaces (image049).
+\end{equation}
+defines equal-time surfaces.
+
+But $\tau = \text{constant}$ is a sphere:
+\begin{equation}
+  S^{d-1} .
+  % TODO: verify formula against source image — sphere (image014,
+  % reused).
+\end{equation}
+Therefore states live on spheres.
+
+%=============================================================
+\section{A.13 Hilbert Space of the CFT}
+
+The Hilbert space becomes
+\begin{equation}
+  \mathcal{H}_{S^{d-1}} ,
+  % TODO: verify formula against source image — Hilbert space on the
+  % sphere (image050).
+\end{equation}
+the space of states on a sphere. Each sphere carries a state.
+
+Evolution between spheres is generated by
+\begin{equation}
+  U(\tau_2,\tau_1) = e^{-(\tau_2-\tau_1) H_{\mathrm{cyl}}}
+  = e^{-(\tau_2-\tau_1) D}, \qquad \tau_2 > \tau_1 .
+  % TODO: verify formula against source image — radial evolution
+  % operator, incl.\ Euclidean sign convention (image051).
+\end{equation}
+
+%=============================================================
+\section{A.14 Path Integral Picture}
+
+Consider two concentric spheres:
+\begin{equation}
+  r_1 < r < r_2 \qquad (\tau_1 < \tau < \tau_2) .
+  % TODO: verify formula against source image — annulus between two
+  % concentric spheres (image052).
+\end{equation}
+Integrating over fields in this annulus defines an operator
+\begin{equation}
+  U(\tau_2,\tau_1) = e^{-(\tau_2-\tau_1) D} .
+  % TODO: verify formula against source image — operator defined by
+  % the annulus path integral (image053).
+\end{equation}
+Exactly analogous to:
+\begin{equation}
+  U(t_2,t_1) = e^{-i(t_2-t_1) H} .
+  % TODO: verify formula against source image — ordinary
+  % time-evolution operator (image054).
+\end{equation}
+Thus radial evolution is completely parallel to ordinary time
+evolution.
+
+%=============================================================
+\section{A.15 The Vacuum}
+
+The Euclidean vacuum corresponds to:
+\begin{equation}
+  \text{no operator insertion at the origin,}
+  % TODO: verify formula against source image — vacuum condition at
+  % the origin (image055).
+\end{equation}
+and
+\begin{equation}
+  \text{fields regular as } r \to 0 \;\; (\tau \to -\infty)
+  % TODO: verify formula against source image — regularity condition
+  % (image056).
+\end{equation}
+being regular.
+
+It satisfies
+\begin{equation}
+  P_\mu \ket{0} = 0, \qquad D \ket{0} = 0, \qquad
+  K_\mu \ket{0} = 0 .
+  % TODO: verify formula against source image — vacuum annihilation
+  % conditions; which generators are listed (image057).
+\end{equation}
+Hence:
+\begin{equation}
+  \ket{0} \;\longleftrightarrow\; \mathbf{1}
+  \quad\text{(the identity operator).}
+  % TODO: verify formula against source image — vacuum/identity
+  % correspondence (image058).
+\end{equation}
+
+%=============================================================
+\section{A.16 Operators Create States}
+
+Insert a local operator at the origin:
+\begin{equation}
+  \mathcal{O}(0) .
+  % TODO: verify formula against source image — operator insertion
+  % at the origin (image059).
+\end{equation}
+Perform the path integral inside a sphere.
+
+This defines
+\begin{equation}
+  \ket{\mathcal{O}} = \mathcal{O}(0) \ket{0} .
+  % TODO: verify formula against source image — state created by the
+  % operator (image060).
+\end{equation}
+Thus:
+\begin{equation}
+  \text{local operators} \;\longleftrightarrow\; \text{states} .
+  % TODO: verify formula against source image — state-operator
+  % correspondence statement (image061).
+\end{equation}
+We shall prove this carefully in Appendix B.
+
+%=============================================================
+\section{A.17 Example: Free Scalar}
+
+Free massless scalar:
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2} .
+  % TODO: verify formula against source image — free scalar scaling
+  % dimension (image062).
+\end{equation}
+Therefore
+\begin{equation}
+  H_{\mathrm{cyl}} \ket{\phi}
+  = \frac{d-2}{2}\, \ket{\phi} .
+  % TODO: verify formula against source image — cylinder energy of
+  % the free scalar state (image063).
+\end{equation}
+The scalar creates an energy eigenstate.
+
+%=============================================================
+\section{A.18 Descendants as Excited States}
+
+Primary:
+\begin{equation}
+  \ket{\mathcal{O}} = \mathcal{O}(0) \ket{0} .
+  % TODO: verify formula against source image — primary state
+  % (image060, reused).
+\end{equation}
+Act with
+\begin{equation}
+  P_\mu .
+  % TODO: verify formula against source image — translation
+  % generator acting on the primary (image064).
+\end{equation}
+Using (in Euclidean conventions, where $D$ is Hermitian; this is
+the Euclidean counterpart of the house Lorentzian commutator
+$[D,P_\mu] = iP_\mu$)
+\begin{equation}
+  [D, P_\mu] = P_\mu ,
+  % TODO: verify formula against source image — $[D,P_\mu]$
+  % commutator, incl.\ $i$-factor convention (image065).
+\end{equation}
+one obtains
+\begin{equation}
+  D\, P_\mu \ket{\mathcal{O}} = (\Delta + 1)\, P_\mu \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — descendant eigenvalue
+  % equation (image066).
+\end{equation}
+Thus
+\begin{equation}
+  P_\mu
+  % TODO: verify formula against source image — $P_\mu$ as raising
+  % operator (image067).
+\end{equation}
+raises the cylinder energy by one unit.
+
+%=============================================================
+\section{A.19 Energy Tower}
+
+Primary state:
+\begin{equation}
+  \ket{\mathcal{O}}, \qquad E = \Delta .
+  % TODO: verify formula against source image — primary state and
+  % energy (image068).
+\end{equation}
+Level-1 descendants:
+\begin{equation}
+  P_\mu \ket{\mathcal{O}}, \qquad E = \Delta + 1 .
+  % TODO: verify formula against source image — level-1 descendants
+  % and energy (image069).
+\end{equation}
+Level-2 descendants:
+\begin{equation}
+  P_\mu P_\nu \ket{\mathcal{O}}, \qquad E = \Delta + 2 .
+  % TODO: verify formula against source image — level-2 descendants
+  % and energy (image070).
+\end{equation}
+etc.
+
+Therefore every conformal multiplet becomes an energy tower on the
+cylinder.
+
+%=============================================================
+\section{A.20 Example: Free Scalar Multiplet}
+
+Primary:
+\begin{equation}
+  \phi
+  % TODO: verify formula against source image — free scalar primary
+  % (image071).
+\end{equation}
+Dimension:
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2} .
+  % TODO: verify formula against source image — free scalar dimension
+  % (image062, reused).
+\end{equation}
+Descendants:
+\begin{equation}
+  \partial_\mu \phi, \qquad
+  % TODO: verify formula against source image — level-1 descendants
+  % of the scalar (image072).
+\end{equation}
+\begin{equation}
+  \partial_\mu \partial_\nu \phi, \qquad
+  % TODO: verify formula against source image — level-2 descendants
+  % of the scalar (image073).
+\end{equation}
+\begin{equation}
+  \partial_{\mu_1} \cdots \partial_{\mu_n} \phi, \qquad \dots
+  % TODO: verify formula against source image — higher descendants
+  % of the scalar (image074).
+\end{equation}
+Energy spectrum:
+\begin{equation}
+  E_n = \Delta_\phi + n = \frac{d-2}{2} + n, \qquad n = 0,1,2,\dots
+  % TODO: verify formula against source image — free scalar tower
+  % spectrum (image075).
+\end{equation}
+
+%=============================================================
+\section{A.21 The Cylinder Hamiltonian}
+
+Since
+\begin{equation}
+  \tau = \log r
+  % TODO: verify formula against source image — $\tau=\log r$ used
+  % here (image076).
+\end{equation}
+and (as a differential operator, in Euclidean conventions)
+\begin{equation}
+  D = r \frac{\partial}{\partial r}
+    = \frac{\partial}{\partial \tau} ,
+  % TODO: verify formula against source image — dilatation generator
+  % as radial derivative, incl.\ $i$-factor/sign convention
+  % (image077).
+\end{equation}
+we find
+\begin{equation}
+  H_{\mathrm{cyl}} = D .
+  % TODO: verify formula against source image — resulting cylinder
+  % Hamiltonian (image078).
+\end{equation}
+This verifies directly:
+\begin{equation}
+  H_{\mathrm{cyl}} = D
+  \qquad\text{(up to the sign/$i$ convention for $D$),}
+  % TODO: verify formula against source image — statement verified,
+  % and the convention referred to (image079).
+\end{equation}
+depending on convention.
+
+%=============================================================
+\section{A.22 Hermitian Structure}
+
+Radial quantization induces a nontrivial conjugation:
+\begin{equation}
+  D^\dagger = D, \qquad P_\mu^\dagger = K_\mu, \qquad
+  K_\mu^\dagger = P_\mu .
+  % TODO: verify formula against source image — radial-quantization
+  % Hermitian conjugation rules (image080).
+\end{equation}
+This result is fundamental.
+
+It does not arise naturally in ordinary Minkowski quantization.
+
+We will derive it completely in Appendix E.
+
+%=============================================================
+\section{A.23 Correlation Functions as Time-Ordered Cylinder Amplitudes}
+
+Consider
+\begin{equation}
+  \langle \mathcal{O}_1(x_1)\, \mathcal{O}_2(x_2) \cdots
+  \mathcal{O}_n(x_n) \rangle .
+  % TODO: verify formula against source image — general correlator
+  % (image081).
+\end{equation}
+If
+\begin{equation}
+  r_1 > r_2 > \cdots > r_n
+  \qquad (\tau_1 > \tau_2 > \cdots > \tau_n),
+  % TODO: verify formula against source image — ordering condition
+  % on radii / $\tau$ (image082).
+\end{equation}
+then the operators are already ordered by radial ``time'':
+\begin{equation}
+  \langle \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle
+  = \langle \mathcal{O}_1 \cdots \mathcal{O}_n \rangle_{\mathrm{cyl},
+  \; \tau\text{-ordered}} .
+  % TODO: verify formula against source image — correlator as
+  % $\tau$-ordered cylinder amplitude (image083).
+\end{equation}
+Thus radial ordering becomes time ordering:
+\begin{equation}
+  \mathcal{R}\{\cdots\} = \mathcal{T}_\tau\{\cdots\} .
+  % TODO: verify formula against source image — radial ordering =
+  % $\tau$ time ordering (image084).
+\end{equation}
+This is the natural ordering prescription in CFT.
+
+%=============================================================
+\section{A.24 Radial Ordering}
+
+Define:
+\begin{equation}
+  \mathcal{R}\bigl(\mathcal{O}(x)\, \mathcal{O}(y)\bigr)
+  = \theta(r_x - r_y)\, \mathcal{O}(x) \mathcal{O}(y)
+  + \theta(r_y - r_x)\, \mathcal{O}(y) \mathcal{O}(x) ,
+  % TODO: verify formula against source image — definition of radial
+  % ordering (image085).
+\end{equation}
+where $r_x = |x|$, $r_y = |y|$. Radial ordering plays the role of
+time ordering.
+
+%=============================================================
+\section{A.25 Relation to AdS/CFT}
+
+A remarkable preview.
+
+In global AdS:
+\begin{equation}
+  ds^2 = L^2\bigl(-\cosh^2\!\rho\, dt^2 + d\rho^2
+  + \sinh^2\!\rho\, d\Omega_{d-1}^2\bigr) ,
+  % TODO: verify formula against source image — global AdS metric,
+  % incl.\ which conformal frame is used (image086).
+\end{equation}
+with $L$ the AdS radius. Boundary states live on:
+\begin{equation}
+  \mathbb{R} \times S^{d-1} .
+  % TODO: verify formula against source image — AdS boundary geometry
+  % (image032, reused).
+\end{equation}
+Exactly the same geometry emerges from radial quantization.
+
+This is one reason AdS/CFT feels so natural from the conformal
+viewpoint.
+
+%=============================================================
+\section{Summary}
+
+The central derivation of radial quantization is:
+\begin{equation}
+  r = e^{\tau} ,
+  % TODO: verify formula against source image — central substitution
+  % (image087).
+\end{equation}
+which transforms
+\begin{equation}
+  ds^2 = dr^2 + r^2 d\Omega_{d-1}^2
+  % TODO: verify formula against source image — flat-space metric in
+  % polar coordinates (image088).
+\end{equation}
+into
+\begin{equation}
+  ds^2 = e^{2\tau}\bigl(d\tau^2 + d\Omega_{d-1}^2\bigr) .
+  % TODO: verify formula against source image — cylinder form of the
+  % metric (image089).
+\end{equation}
+Since a CFT is invariant under Weyl rescaling,
+\begin{equation}
+  \mathbb{R}^d \setminus \{0\}
+  \;\cong_{\mathrm{conf}}\;
+  \mathbb{R} \times S^{d-1} .
+  % TODO: verify formula against source image — conformal equivalence
+  % restated (image027, reused).
+\end{equation}
+Most importantly,
+\begin{equation}
+  \text{dilatations} \;=\; \text{translations in } \tau .
+  % TODO: verify formula against source image — dilatations as
+  % $\tau$-translations restated (image090).
+\end{equation}
+Therefore:
+\begin{equation}
+  H_{\mathrm{cyl}} = D .
+  % TODO: verify formula against source image — $H_{\mathrm{cyl}}=D$
+  % restated (image041, reused).
+\end{equation}
+As a consequence:
+\begin{equation}
+  E = \Delta .
+  % TODO: verify formula against source image — energy equals scaling
+  % dimension (image091).
+\end{equation}
+This observation is the foundation of:
+\begin{itemize}
+  \item state-operator correspondence,
+  \item primary operators,
+  \item descendant towers,
+  \item unitarity bounds,
+  \item conformal blocks,
+  \item conformal bootstrap,
+\end{itemize}
+and is arguably the single most important geometric insight in
+conformal field theory.
+
+\end{document}

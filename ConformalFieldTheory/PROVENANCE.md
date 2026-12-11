@@ -494,3 +494,129 @@ source email images before the material is taught from.
   two lines; one 2.6 pt overfull reworded).
 - Module 1's total TODO count for reference: 23 (§6). The course
   total is now 23 + 78 = **101** flagged formulas.
+
+## 9. Module 4 (added 2026-12-11)
+
+### 9.1 What Diego asked for
+
+WhatsApp, 2026-12-11 19:19 CET, after the 10 Module 4 Gmail messages
+below arrived that morning:
+
+> Now today I sent a bunch of mails about module 4 can you process
+> them as yesterday?
+
+"As yesterday" means the Modules 2–3 treatment (§8): transcribe the
+mails into LaTeX files with a Makefile-based build, same directory
+layout, formulas safeguarded, provenance recorded, text files pushed
+to branch `cft/module-1` (PR #1; not merged — merging is Diego's call).
+
+### 9.2 Model and environment
+
+- Agent: Muse — Meta's personal AI agent (Muse).
+- Model: **Muse Spark**, version **Muse Spark 1.3**.
+- Built: **2026-12-11**, Europe/Amsterdam (CET).
+- TeX Live (pdfTeX) reinstalled on the build VM from the same apt
+  package set as `.github/workflows/build.yml`; no new packages added
+  to `preamble.tex`.
+- Conversion split across six parallel builders (lectures+summary,
+  Appendix A+A-extensions, B, C, D, E+F), then integrated here:
+  `module-4/Makefile`, top-level `Makefile`, `master_document.tex`,
+  `README.md`, and this file updated; full Module 4 build and master
+  build run and verified.
+
+### 9.3 Sources — Gmail, all from Diego Bragato, 2026-12-11
+
+| Message ID | Time (CET) | Subject | Content |
+|---|---|---|---|
+| `1a2644a2e2dc40e5` | 09:48 | module 4 lecture notes | Module 4: Conformal Algebra and Representation Theory (Lectures 1–12) |
+| `1a2645020d150fb9` | 09:54 | Appendix summary | Appendix roadmap A–P (M–P research-level) |
+| `1a26452c1fd778e6` | 09:57 | appendixes summary with prereq and exercises | Appendix structure A–L with prerequisites/exercises |
+| `1a264585f4172186` | 10:03 | module 4 - Appendix A | Full Derivation of Radial Quantization |
+| `1a2645973254f5dc` | 10:05 | Module 4 - Appendix A - extensions | Worked examples + graded problems for Appendix A |
+| `1a2645c733a0ac4d` | 10:08 | module 4 - appendix B | Complete Proof of the State-Operator Correspondence |
+| `1a26462f6b00098c` | 10:15 | module 4 - appendix C | Highest-Weight Representations and Verma Modules |
+| `1a264664d2d3099c` | 10:18 | Module 4 - appendix D | Descendant Counting, Multiplet Structure, Characters, and Null States |
+| `1a2646afb4e1a1e7` | 10:24 | Module 4 - appendix E | Hermiticity Structure, Radial Conjugation, Inner Products, and Reflection Positivity |
+| `1a264838d7ed6533` | 10:50 | module 4 - appendix F | Unitarity Bounds in Conformal Field Theory |
+
+Gmail re-checked 2026-12-11 evening: **no Module 4 mails after
+Appendix F (10:50)**. The two summaries disagree on the full appendix
+list — the first lists A–P (G conserved currents/short multiplets,
+H Casimir operators, I tensor representations, J, K, L multiplets and
+conformal blocks, M shadow formalism, N embedding-space
+representations, O parabolic induction, P harmonic analysis), the
+second lists A–L with prerequisites/exercises per appendix. Only
+A–F (plus A-extensions) have been received; G onwards are missing.
+
+### 9.4 Files in this set
+
+New source files (9 `.tex` files, 8,471 lines, plus 1 Makefile):
+
+| Path | Lines | Pages | Content |
+|---|---|---|---|
+| `module-4/module4.tex` | 875 | 10 | Module 4 lectures 1–12 |
+| `module-4/appendix-summary.tex` | 1,307 | 19 | Both summary mails combined; A–P vs A–L disagreement noted |
+| `module-4/appendix-a.tex` | 866 | 9 | Appendix A: Radial Quantization |
+| `module-4/appendix-a-extensions.tex` | 649 | 6 | Appendix A extensions: worked examples + problems |
+| `module-4/appendix-b.tex` | 1,021 | 11 | Appendix B: State-Operator Correspondence |
+| `module-4/appendix-c.tex` | 1,030 | 11 | Appendix C: Highest-Weight Representations, Verma Modules |
+| `module-4/appendix-d.tex` | 887 | 11 | Appendix D: Descendant Counting, Characters, Null States |
+| `module-4/appendix-e.tex` | 929 | 11 | Appendix E: Hermiticity, Radial Conjugation, Reflection Positivity |
+| `module-4/appendix-f.tex` | 907 | 11 | Appendix F: Unitarity Bounds |
+| `module-4/Makefile` | 55 | — | Builds the 9 Module 4 PDFs |
+
+Updated files: top-level `Makefile` (Module 4 PDFs added to `all`,
+build rule, master dependencies, `clean`), `master_document.tex`
+(Module 4 wired in after Module 3, before deep dives; title page now
+Modules 1–4, 7+12+12+12 lectures), `README.md` (Module 4 structure,
+lecture table, build example), this file. `CONVENTIONS.md` untouched.
+
+Compiled PDFs are local only; Actions builds them, they are not
+committed. `master_document.pdf` is now **268 pages** (was 161).
+
+Commit: text files pushed to branch `cft/module-1` of
+`flyredeagle/talks` on 2026-12-11 (SHA recorded in the push report to
+Diego; placeholder — update on next provenance pass).
+
+### 9.5 Verification status
+
+- `make` in `module-4/` (stdin from `/dev/null`): **exit 0**, all
+  9 PDFs built; zero `!` errors in every Module 4 `.log`; 2 overfull
+  hboxes total (1 in `module4.tex`, 1 in `appendix-a-extensions.tex`).
+- `make master_document.pdf`: **exit 0**, 268 pages, zero `!` errors,
+  zero undefined references. (Overfull-hbox warnings in the master
+  log are the pre-existing TOC/bookmark cosmetic issues.)
+- Zero `cid:` image placeholders in any Module 4 `.tex` file.
+
+### 9.6 Formulas flagged for verification — 842 new `% TODO` comments
+
+Unlike Modules 1–3 (101 TODOs, flagging only the uncertain
+reconstructions), Module 4 flags **every** formula reconstructed
+from a mail equation image, per Diego's safeguarding rule as applied
+this time: module4 81, appendix-summary 61, appendix-a 99,
+appendix-a-extensions 80, appendix-b 111, appendix-c 116,
+appendix-d 96, appendix-e 103, appendix-f 95. Course total is now
+101 + 842 = **943** flagged formulas. Most reconstructions are
+standard CFT results (radial quantization $r=e^\tau$, $H_{\rm cyl}=D$,
+$P_\mu^\dagger=K_\mu$, scalar bound $\Delta\ge(d-2)/2$ from the
+level-2 descendant, etc.); the flags mark that the exact form in the
+source image (normalisations, signs, $i$ factors) still needs
+checking against the mails. Known unrecoverable specifics are noted
+in situ (e.g. Appendix A extensions Exercise 3's dimension $d$ left
+symbolic; Appendix A.25 AdS frame assumed).
+
+### 9.7 Structural decisions
+
+- The two summary mails became one document,
+  `appendix-summary.tex`, preserving both the A–P roadmap and the
+  A–L prerequisites/exercises structure, with the disagreement and
+  the missing G-onwards appendices stated explicitly.
+- Appendix A and A-extensions are separate files/documents, as sent.
+- Euclidean radial-quantization conventions ($[D,P_\mu]=P_\mu$,
+  $P_\mu^\dagger=K_\mu$) are used in Appendices A/E/F with notes
+  relating them to the house Lorentzian $i$-conventions; see
+  `CONVENTIONS.md` open item B-24.
+- `.github/workflows/build.yml` lists modules explicitly and cannot
+  be pushed via the API (no Workflows permission): it still needs
+  Module 4 entries (verify-PDFs list, `_site/module-4` assembly +
+  index links, artifact paths) via the browser/web-UI route.

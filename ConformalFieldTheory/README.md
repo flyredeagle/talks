@@ -66,6 +66,18 @@ ConformalFieldTheory/
 │   ├── appendix-i.tex           ← Euclidean vs Lorentzian QFT: Wick Rotation, Reflection Positivity
 │   └── Makefile                 ← Builds all ten Module 3 PDFs
 │
+├── module-4/                    ← Module 4: Conformal Algebra and Representation Theory
+│   ├── module4.tex              ← Lectures 1–12
+│   ├── appendix-summary.tex     ← Appendix roadmap (summaries A–P / A–L; A–F received)
+│   ├── appendix-a.tex           ← Full Derivation of Radial Quantization
+│   ├── appendix-a-extensions.tex ← Radial Quantization: worked examples + problems
+│   ├── appendix-b.tex           ← Complete Proof of the State-Operator Correspondence
+│   ├── appendix-c.tex           ← Highest-Weight Representations and Verma Modules
+│   ├── appendix-d.tex           ← Descendant Counting, Multiplet Structure, Characters, Null States
+│   ├── appendix-e.tex           ← Hermiticity, Radial Conjugation, Reflection Positivity
+│   ├── appendix-f.tex           ← Unitarity Bounds in Conformal Field Theory
+│   └── Makefile                 ← Builds all nine Module 4 PDFs
+│
 └── deep-dives/                  ← Advanced deep-dive topics (beyond Modules 1–3)
     ├── m1-deep-dives.tex        ← M1-X1–X5: stress tensors, scale vs conformal, unitarity
     ├── m2-deep-dives.tex        ← M2-X1–X5: Liouville, conformal geometry, AdS
@@ -133,7 +145,34 @@ names are lowercase with hyphens, as in `QuantumMechanics/paradigm-systems`.
 
 ---
 
-## Advanced Deep Dives — Beyond Modules 1–3
+## Module 4 — Conformal Algebra and Representation Theory
+
+| # | Lecture | Key Topics |
+|---|---------|------------|
+| 1 | From Fields to Representations | Operators classified by $(\Delta, \text{spin})$ |
+| 2 | Radial Quantization | Euclidean space, cylinder, dilatation as Hamiltonian |
+| 3 | State-Operator Correspondence | Local operators ↔ states |
+| 4 | Primary Operators | $K_\mu \mathcal{O}(0) = 0$ |
+| 5 | Descendant Operators | $P_\mu$ descendants, levels |
+| 6 | Conformal Multiplets | Conformal families |
+| 7 | Highest-Weight Representations | Verma modules |
+| 8 | Hermiticity Structure | Radial conjugation, reflection positivity |
+| 9 | The Quadratic Casimir | Casimir eigenvalues |
+| 10 | Unitarity Bounds | Scalar/vector/spin bounds |
+| 11 | Short Multiplets and Conserved Currents | Null states, shortening |
+| 12 | Representation-Theoretic View of Correlation Functions | OPE data, conformal blocks |
+
+Appendices received so far: Summary/roadmap, A (radial quantization),
+A Extensions (worked examples and problems), B (state-operator
+correspondence), C (highest-weight representations and Verma modules),
+D (descendant counting, characters, null states), E (hermiticity and
+reflection positivity), F (unitarity bounds). The two summary mails
+disagree on the full appendix list (A–P vs A–L); appendices G onwards
+have not been received yet.
+
+---
+
+## Advanced Deep Dives — Beyond Modules 1–4
 
 Second-layer material normally omitted even in graduate CFT courses,
 aimed at a full PhD-level curriculum progressing toward bootstrap,
@@ -178,6 +217,9 @@ cd module-2 && make module2.pdf
 # One Module 3 file
 cd module-3 && make module3.pdf
 
+# One Module 4 file
+cd module-4 && make module4.pdf
+
 # One deep-dive file
 cd deep-dives && make m1-deep-dives.pdf
 ```
@@ -221,4 +263,4 @@ Each `.tex` file is a complete, compilable document: it declares its own
 
 ---
 
-*Graduate Course on Conformal Field Theory · Modules 1–3 · Appendices A–F / A–E / A–I · Advanced Deep Dives*
+*Graduate Course on Conformal Field Theory · Modules 1–4 · Appendices A–F / A–E / A–I / Summary+A–F · Advanced Deep Dives*

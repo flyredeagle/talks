@@ -1,0 +1,1021 @@
+%=============================================================
+%  APPENDIX B: Complete Proof of the State-Operator
+%              Correspondence
+%  Source: Gmail, "module 4 - appendix B", 11 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 4 --- Appendix B: Complete Proof of the State-Operator Correspondence}}
+\renewcommand{\cftModule}{Module 4, Appendix B}
+
+\begin{document}
+
+\title{Appendix B\\ \large Complete Proof of the State-Operator Correspondence}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Position in the Course}
+
+Radial quantization establishes that a conformal field theory may be
+viewed as a quantum theory living on
+\begin{equation}
+  \mathbb{R} \times S^{d-1} .
+  % TODO: verify formula against source image — geometry (cylinder)
+  % on which the radially quantized theory lives.
+\end{equation}
+The next step is even more remarkable:
+\begin{equation}
+  \text{local operators} \;\longleftrightarrow\; \text{states} .
+  % TODO: verify formula against source image — statement of the
+  % correspondence as given in the source.
+\end{equation}
+This fact is known as the \textbf{state-operator correspondence}.
+
+Unlike ordinary QFT, where operators and states are fundamentally
+distinct objects, conformal field theories possess a one-to-one
+correspondence between them.
+
+This correspondence is one of the pillars of modern CFT and
+underlies:
+\begin{itemize}
+  \item Primary operators
+  \item Descendant towers
+  \item Conformal multiplets
+  \item Radial quantization
+  \item Conformal blocks
+  \item Bootstrap methods
+\end{itemize}
+
+\section{Learning Objectives}
+
+After completing this appendix, students should be able to:
+\begin{enumerate}
+  \item Prove the state-operator correspondence.
+  \item Construct states from local operators.
+  \item Construct operators from states.
+  \item Understand the role of the origin.
+  \item Derive the relation between scaling dimensions and cylinder
+    energies.
+  \item Identify primary states and descendant states.
+  \item Interpret conformal multiplets as Hilbert-space
+    representations.
+\end{enumerate}
+
+\section{Prerequisites}
+
+\textbf{Mathematics}
+\begin{itemize}
+  \item Multivariable calculus
+  \item Spherical coordinates
+  \item Elementary Hilbert-space theory
+  \item Basic Lie algebra concepts
+\end{itemize}
+
+\textbf{Physics}
+\begin{itemize}
+  \item Module 3 Appendix I (Euclidean QFT)
+  \item Module 4 Appendix A (Radial Quantization)
+  \item Conformal algebra
+  \item Path-integral formulation
+\end{itemize}
+
+%=============================================================
+\section{B.1 The Fundamental Question}
+
+In ordinary quantum mechanics:
+
+States:
+\begin{equation}
+  \ket{\psi} \in \mathcal{H}
+  % TODO: verify formula against source image — notation for a
+  % state in the source.
+\end{equation}
+live in a Hilbert space.
+
+Operators:
+\begin{equation}
+  \hat{A} : \mathcal{H} \longrightarrow \mathcal{H}
+  % TODO: verify formula against source image — notation for an
+  % operator in the source.
+\end{equation}
+act on states.
+
+These are different types of entities.
+
+In CFT something extraordinary happens.
+
+A local operator inserted at a point creates a state.
+
+Conversely every state corresponds to an operator insertion.
+
+Thus:
+\begin{equation}
+  \mathcal{O} \;\longleftrightarrow\; \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — form of the
+  % correspondence stated in the source.
+\end{equation}
+Our goal is to derive this result.
+
+%=============================================================
+\section{B.2 Radial Quantization Review}
+
+Recall:
+\begin{equation}
+  r = e^{\tau}, \qquad \tau = \log r .
+  % TODO: verify formula against source image — radial-time
+  % coordinate definition in the source.
+\end{equation}
+This maps
+\begin{equation}
+  \mathbb{R}^d \setminus \{0\}
+  \;\longrightarrow\; \mathbb{R} \times S^{d-1} .
+  % TODO: verify formula against source image — domain and target
+  % of the radial-quantization map in the source.
+\end{equation}
+Constant radius surfaces:
+\begin{equation}
+  r = \text{const} \quad\longleftrightarrow\quad
+  \tau = \text{const}
+  % TODO: verify formula against source image — identification of
+  % constant-radius surfaces with equal-time slices.
+\end{equation}
+become equal-time slices.
+
+The conformal Hamiltonian is
+\begin{equation}
+  H_{\mathrm{cyl}} = D .
+  % TODO: verify formula against source image — conformal
+  % Hamiltonian identified with the dilatation generator.
+\end{equation}
+States therefore live on
+\begin{equation}
+  S^{d-1}, \qquad \text{i.e.\ in } \mathcal{H}_{S^{d-1}} .
+  % TODO: verify formula against source image — space on which
+  % states live in the source.
+\end{equation}
+
+%=============================================================
+\section{B.3 Path Integrals Define States}
+
+Consider a sphere
+\begin{equation}
+  S^{d-1}_R = \{ x : |x| = R \}
+  % TODO: verify formula against source image — definition of the
+  % sphere in the source.
+\end{equation}
+of radius
+% TODO: verify formula against source image — symbol used for the
+% radius of the sphere.
+$R$.
+
+Divide Euclidean space into:
+\begin{itemize}
+  \item Interior region
+    \begin{equation}
+      |x| < R
+      % TODO: verify formula against source image — definition of
+      % the interior region.
+    \end{equation}
+  \item Exterior region
+    \begin{equation}
+      |x| > R
+      % TODO: verify formula against source image — definition of
+      % the exterior region.
+    \end{equation}
+\end{itemize}
+Perform the path integral only over the interior region.
+
+The resulting functional depends on the boundary field configuration
+\begin{equation}
+  \phi\big|_{S^{d-1}_R} \equiv \phi_R(\hat{x}) .
+  % TODO: verify formula against source image — notation for the
+  % boundary field configuration.
+\end{equation}
+Hence:
+\begin{equation}
+  \Psi[\phi_R]
+  = \int_{\substack{|x| < R \\ \phi|_{S^{d-1}_R} = \phi_R}}
+    \mathcal{D}\phi \; e^{-S[\phi]} .
+  % TODO: verify formula against source image — wavefunctional
+  % defined by the interior path integral.
+\end{equation}
+This wavefunctional defines a state.
+
+%=============================================================
+\section{B.4 Constructing the Vacuum}
+
+Suppose no operator insertions exist inside the sphere.
+
+The path integral gives
+\begin{equation}
+  \Psi_0[\phi_R]
+  = \int_{\substack{|x| < R \\ \phi|_{S^{d-1}_R} = \phi_R}}
+    \mathcal{D}\phi \; e^{-S[\phi]} .
+  % TODO: verify formula against source image — vacuum
+  % wavefunctional from the empty interior path integral.
+\end{equation}
+This defines
+\begin{equation}
+  \ket{0} ,
+  % TODO: verify formula against source image — notation for the
+  % vacuum state.
+\end{equation}
+the vacuum state.
+
+Geometrically:
+\begin{equation}
+  \text{empty ball} \;\longleftrightarrow\; \ket{0} .
+  % TODO: verify formula against source image — geometric picture
+  % of the vacuum construction.
+\end{equation}
+
+%=============================================================
+\section{B.5 Inserting a Local Operator}
+
+Now place an operator at the center:
+\begin{equation}
+  \mathcal{O}(0) .
+  % TODO: verify formula against source image — operator inserted
+  % at the centre of the sphere.
+\end{equation}
+The path integral becomes
+\begin{equation}
+  \Psi_{\mathcal{O}}[\phi_R]
+  = \int_{\substack{|x| < R \\ \phi|_{S^{d-1}_R} = \phi_R}}
+    \mathcal{D}\phi \; \mathcal{O}(0) \, e^{-S[\phi]} .
+  % TODO: verify formula against source image — wavefunctional
+  % with the operator insertion at the origin.
+\end{equation}
+The result is another state.
+
+We denote it
+\begin{equation}
+  \ket{\mathcal{O}} \equiv \mathcal{O}(0)\ket{0} .
+  % TODO: verify formula against source image — definition of the
+  % state created by the operator.
+\end{equation}
+Thus:
+\begin{equation}
+  \mathcal{O}(0)\ket{0} = \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — first half of the
+  % correspondence as stated in the source.
+\end{equation}
+This is the first half of the state-operator correspondence.
+
+%=============================================================
+\section{B.6 Why the Origin is Special}
+
+In radial quantization:
+\begin{equation}
+  \tau = \log r .
+  % TODO: verify formula against source image — radial-time
+  % coordinate in the source.
+\end{equation}
+The origin corresponds to
+\begin{equation}
+  r \to 0 \quad\Longleftrightarrow\quad \tau \to -\infty .
+  % TODO: verify formula against source image — limit
+  % corresponding to the origin in radial time.
+\end{equation}
+An operator inserted at the origin acts as an initial condition in
+radial time.
+
+This is directly analogous to creating a state at the beginning of
+time evolution.
+
+%=============================================================
+\section{B.7 Example 1: Free Scalar Primary}
+
+Consider
+\begin{equation}
+  \phi ,
+  % TODO: verify formula against source image — free scalar field
+  % and any dimension quoted with it.
+\end{equation}
+the free scalar primary. Insert it at the origin.
+
+The associated state is
+\begin{equation}
+  \ket{\phi} = \phi(0)\ket{0} .
+  % TODO: verify formula against source image — state created by
+  % the free scalar.
+\end{equation}
+Since
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2} ,
+  % TODO: verify formula against source image — scaling dimension
+  % of the free scalar.
+\end{equation}
+the state satisfies
+\begin{equation}
+  D\ket{\phi} = \Delta_\phi \ket{\phi}
+  = \frac{d-2}{2}\ket{\phi} .
+  % TODO: verify formula against source image — eigenvalue
+  % equation for the free-scalar state.
+\end{equation}
+It is an energy eigenstate on the cylinder.
+
+%=============================================================
+\section{B.8 Example 2: Composite Operator}
+
+Take
+\begin{equation}
+  {:}\phi^2{:} .
+  % TODO: verify formula against source image — composite operator
+  % used in the example (normal ordering notation).
+\end{equation}
+The corresponding state is
+\begin{equation}
+  \ket{{:}\phi^2{:}} = {:}\phi^2{:}(0)\ket{0} .
+  % TODO: verify formula against source image — state created by
+  % the composite operator.
+\end{equation}
+Dimension:
+\begin{equation}
+  \Delta_{{:}\phi^2{:}} = 2\Delta_\phi = d-2 .
+  % TODO: verify formula against source image — dimension of the
+  % composite operator.
+\end{equation}
+Therefore
+\begin{equation}
+  D\ket{{:}\phi^2{:}} = (d-2)\ket{{:}\phi^2{:}} .
+  % TODO: verify formula against source image — eigenvalue
+  % equation for the composite-operator state.
+\end{equation}
+
+%=============================================================
+\section{B.9 Example 3: Stress Tensor State}
+
+Insert
+\begin{equation}
+  T_{\mu\nu}(0) .
+  % TODO: verify formula against source image — stress tensor
+  % insertion in the source.
+\end{equation}
+The state is
+\begin{equation}
+  \ket{T_{\mu\nu}} = T_{\mu\nu}(0)\ket{0} .
+  % TODO: verify formula against source image — state created by
+  % the stress tensor.
+\end{equation}
+Since
+\begin{equation}
+  \Delta_T = d ,
+  % TODO: verify formula against source image — scaling dimension
+  % of the stress tensor.
+\end{equation}
+it satisfies
+\begin{equation}
+  D\ket{T_{\mu\nu}} = d\,\ket{T_{\mu\nu}} .
+  % TODO: verify formula against source image — eigenvalue
+  % equation for the stress-tensor state.
+\end{equation}
+
+%=============================================================
+\section{B.10 Operators Away from the Origin}
+
+Suppose the operator is inserted at
+\begin{equation}
+  x \neq 0, \qquad \mathcal{O}(x) .
+  % TODO: verify formula against source image — operator inserted
+  % away from the origin.
+\end{equation}
+Translation invariance gives
+\begin{equation}
+  \mathcal{O}(x)
+  = e^{-i x^\mu P_\mu}\,\mathcal{O}(0)\,e^{i x^\mu P_\mu} .
+  % TODO: verify formula against source image — translation of the
+  % operator away from the origin, including factors of $i$ with
+  % $P_\mu = i\partial_\mu$.
+\end{equation}
+Thus all operators can be generated from operators at the origin.
+
+Consequently:
+\begin{equation}
+  \mathcal{O}(x)\ket{0} = e^{-i x^\mu P_\mu}\ket{\mathcal{O}} .
+  % TODO: verify formula against source image — state created by
+  % an operator away from the origin.
+\end{equation}
+
+%=============================================================
+\section{B.11 The Reverse Direction}
+
+We have shown:
+\begin{equation}
+  \text{operators} \;\longrightarrow\; \text{states} .
+  % TODO: verify formula against source image — direction of the
+  % correspondence already established.
+\end{equation}
+Can every state arise from an operator?
+
+Yes.
+
+Consider an arbitrary state on a sphere:
+\begin{equation}
+  \ket{\psi} \in \mathcal{H}_{S^{d-1}} .
+  % TODO: verify formula against source image — arbitrary state on
+  % the sphere in the source.
+\end{equation}
+Perform radial evolution inward.
+
+As
+\begin{equation}
+  r \to 0 ,
+  % TODO: verify formula against source image — inward radial
+  % limit in the source.
+\end{equation}
+the state defines a local insertion at the origin.
+
+Hence:
+\begin{equation}
+  \text{states} \;\longrightarrow\; \text{operators} .
+  % TODO: verify formula against source image — reverse direction
+  % of the correspondence as stated in the source.
+\end{equation}
+This proves surjectivity.
+
+%=============================================================
+\section{B.12 Complete Proof}
+
+We have shown:
+
+\textbf{Injective}
+
+Every operator defines a state.
+
+\textbf{Surjective}
+
+Every state defines an operator.
+
+Hence:
+\begin{equation}
+  \mathcal{H}_{S^{d-1}}
+  \;\cong\; \{\text{local operators}\} .
+  % TODO: verify formula against source image — isomorphism
+  % stating the completed correspondence.
+\end{equation}
+One-to-one correspondence established.
+
+%=============================================================
+\section{B.13 Connection to Primary Operators}
+
+Let
+\begin{equation}
+  \mathcal{O}
+  % TODO: verify formula against source image — primary operator
+  % notation (and any dimension quoted with it).
+\end{equation}
+be a primary. Then
+\begin{equation}
+  [K_\mu, \mathcal{O}(0)] = 0, \qquad
+  [D, \mathcal{O}(0)] = -i\Delta\,\mathcal{O}(0) .
+  % TODO: verify formula against source image — primary conditions
+  % at the origin, including the factor of $i$ in the dilatation
+  % commutator under the house conventions.
+\end{equation}
+Acting on the vacuum:
+\begin{equation}
+  K_\mu\ket{\mathcal{O}} = 0, \qquad
+  D\ket{\mathcal{O}} = \Delta\ket{\mathcal{O}} .
+  % TODO: verify formula against source image — highest-weight
+  % conditions for the primary state.
+\end{equation}
+Therefore primary operators correspond precisely to highest-weight
+states.
+
+%=============================================================
+\section{B.14 Descendants from Translations}
+
+Define
+\begin{equation}
+  \ket{\mathcal{O}} \equiv \mathcal{O}(0)\ket{0} .
+  % TODO: verify formula against source image — definition of the
+  % primary state repeated in the source.
+\end{equation}
+A descendant is
+\begin{equation}
+  P_{\mu_1} \cdots P_{\mu_n}\ket{\mathcal{O}} .
+  % TODO: verify formula against source image — general descendant
+  % state in the source.
+\end{equation}
+Using the correspondence:
+\begin{equation}
+  P_\mu\ket{\mathcal{O}}
+  \;\longleftrightarrow\; \partial_\mu\mathcal{O} .
+  % TODO: verify formula against source image — operator
+  % corresponding to the level-1 descendant, including any factor
+  % of $i$ with $P_\mu = i\partial_\mu$.
+\end{equation}
+Hence:
+\begin{equation}
+  P_{\mu_1} \cdots P_{\mu_n}\ket{\mathcal{O}}
+  \;\longleftrightarrow\;
+  \partial_{\mu_1} \cdots \partial_{\mu_n}\mathcal{O} .
+  % TODO: verify formula against source image — operator
+  % corresponding to a general descendant.
+\end{equation}
+
+%=============================================================
+\section{B.15 Example 4: First Descendant}
+
+Take
+\begin{equation}
+  \phi .
+  % TODO: verify formula against source image — free scalar in the
+  % first-descendant example.
+\end{equation}
+The associated state:
+\begin{equation}
+  \ket{\phi} = \phi(0)\ket{0} .
+  % TODO: verify formula against source image — free-scalar state
+  % in this example.
+\end{equation}
+Apply translation:
+\begin{equation}
+  P_\mu\ket{\phi} .
+  % TODO: verify formula against source image — level-1 descendant
+  % state of the free scalar.
+\end{equation}
+Corresponding operator:
+\begin{equation}
+  \partial_\mu\phi .
+  % TODO: verify formula against source image — operator
+  % corresponding to $P_\mu\ket{\phi}$, including any factor of $i$.
+\end{equation}
+Dimension:
+\begin{equation}
+  \Delta_{\partial\phi} = \Delta_\phi + 1
+  = \frac{d-2}{2} + 1 = \frac{d}{2} .
+  % TODO: verify formula against source image — dimension of the
+  % first descendant.
+\end{equation}
+
+%=============================================================
+\section{B.16 Example 5: Second Descendant}
+
+Apply
+\begin{equation}
+  P_\mu P_\nu .
+  % TODO: verify formula against source image — two translations
+  % applied in the second-descendant example.
+\end{equation}
+State:
+\begin{equation}
+  P_\mu P_\nu\ket{\phi} .
+  % TODO: verify formula against source image — level-2 descendant
+  % state of the free scalar.
+\end{equation}
+Operator:
+\begin{equation}
+  \partial_\mu\partial_\nu\phi .
+  % TODO: verify formula against source image — operator
+  % corresponding to the level-2 descendant, including any sign or
+  % factor of $i$.
+\end{equation}
+Dimension:
+\begin{equation}
+  \Delta_{\partial\partial\phi} = \Delta_\phi + 2
+  = \frac{d-2}{2} + 2 = \frac{d+2}{2} .
+  % TODO: verify formula against source image — dimension of the
+  % second descendant.
+\end{equation}
+
+%=============================================================
+\section{B.17 Conformal Multiplets}
+
+The state-operator correspondence immediately produces:
+\begin{equation}
+  \ket{\mathcal{O}}
+  % TODO: verify formula against source image — primary state at
+  % the head of the multiplet.
+\end{equation}
+\begin{equation}
+  P_\mu\ket{\mathcal{O}}
+  % TODO: verify formula against source image — level-1 descendant
+  % states in the multiplet.
+\end{equation}
+\begin{equation}
+  P_\mu P_\nu\ket{\mathcal{O}}
+  % TODO: verify formula against source image — level-2 descendant
+  % states in the multiplet.
+\end{equation}
+\begin{equation}
+  \vdots
+  % TODO: verify formula against source image — continuation of
+  % the descendant tower in the source.
+\end{equation}
+which correspond to
+\begin{equation}
+  \mathcal{O}
+  % TODO: verify formula against source image — primary operator
+  % corresponding to the head of the multiplet.
+\end{equation}
+\begin{equation}
+  \partial_\mu\mathcal{O}
+  % TODO: verify formula against source image — level-1 descendant
+  % operators in the multiplet.
+\end{equation}
+\begin{equation}
+  \partial_\mu\partial_\nu\mathcal{O}
+  % TODO: verify formula against source image — level-2 descendant
+  % operators in the multiplet.
+\end{equation}
+etc.
+
+This is the conformal multiplet.
+
+%=============================================================
+\section{B.18 Cylinder Interpretation}
+
+Recall:
+\begin{equation}
+  H_{\mathrm{cyl}} = D .
+  % TODO: verify formula against source image — cylinder
+  % Hamiltonian identified with dilatations.
+\end{equation}
+Thus:
+
+Operator dimension
+\begin{equation}
+  \Delta_{\mathcal{O}}
+  % TODO: verify formula against source image — operator dimension
+  % in the cylinder interpretation.
+\end{equation}
+becomes cylinder energy
+\begin{equation}
+  E_{\mathcal{O}} = \Delta_{\mathcal{O}} .
+  % TODO: verify formula against source image — cylinder energy of
+  % the corresponding state.
+\end{equation}
+The correspondence therefore identifies:
+\begin{equation}
+  \text{scaling dimension } \Delta
+  \;\longleftrightarrow\; \text{cylinder energy } E .
+  % TODO: verify formula against source image — identification of
+  % dimensions with cylinder energies.
+\end{equation}
+
+%=============================================================
+\section{B.19 Example 6: Energy Tower of a Free Scalar}
+
+Primary:
+\begin{equation}
+  \ket{\phi}, \qquad \Delta_\phi = \frac{d-2}{2} .
+  % TODO: verify formula against source image — free-scalar primary
+  % state and its dimension.
+\end{equation}
+Energy:
+\begin{equation}
+  E_0 = \frac{d-2}{2} .
+  % TODO: verify formula against source image — cylinder energy of
+  % the free-scalar primary state.
+\end{equation}
+Level-1 descendants:
+\begin{equation}
+  P_\mu\ket{\phi} .
+  % TODO: verify formula against source image — level-1 descendant
+  % states in the energy tower.
+\end{equation}
+Energy:
+\begin{equation}
+  E_1 = \Delta_\phi + 1 = \frac{d-2}{2} + 1 = \frac{d}{2} .
+  % TODO: verify formula against source image — cylinder energy of
+  % the level-1 descendants.
+\end{equation}
+Level-2 descendants:
+\begin{equation}
+  P_\mu P_\nu\ket{\phi} .
+  % TODO: verify formula against source image — level-2 descendant
+  % states in the energy tower.
+\end{equation}
+Energy:
+\begin{equation}
+  E_2 = \Delta_\phi + 2 = \frac{d-2}{2} + 2 = \frac{d+2}{2} .
+  % TODO: verify formula against source image — cylinder energy of
+  % the level-2 descendants.
+\end{equation}
+This reproduces the cylinder excitation spectrum.
+
+%=============================================================
+\section{B.20 Why This is Special to CFT}
+
+In ordinary QFT:
+\begin{itemize}
+  \item There is no dilatation generator.
+  \item No radial quantization.
+  \item No map between operators and states.
+\end{itemize}
+The correspondence depends crucially on the conformal structure.
+
+Thus:
+\begin{equation}
+  \text{in CFT:} \quad
+  \{\text{local operators}\} \;\cong\; \mathcal{H}_{S^{d-1}} .
+  % TODO: verify formula against source image — concluding
+  % statement of the correspondence in this section.
+\end{equation}
+
+%=============================================================
+\section{Fully Worked Example 7: Constructing a State from a
+  Correlator}
+
+Consider
+\begin{equation}
+  \ket{\phi} = \phi(0)\ket{0} .
+  % TODO: verify formula against source image — free-scalar state
+  % whose norm is computed.
+\end{equation}
+Its norm is
+\begin{equation}
+  \braket{\phi|\phi} .
+  % TODO: verify formula against source image — norm of the
+  % free-scalar state.
+\end{equation}
+Using the correspondence:
+\begin{equation}
+  \braket{\phi|\phi}
+  = \bra{0}\phi(\infty)\phi(0)\ket{0},
+  \qquad
+  \phi(\infty) \equiv \lim_{|x|\to\infty} |x|^{2\Delta_\phi}\phi(x) .
+  % TODO: verify formula against source image — norm rewritten as
+  % a two-point correlator, including the definition of the field
+  % at infinity.
+\end{equation}
+Substitute
+\begin{equation}
+  \bra{0}\phi(x)\phi(0)\ket{0} = \frac{1}{|x|^{2\Delta_\phi}} .
+  % TODO: verify formula against source image — free-scalar
+  % two-point function and its normalisation.
+\end{equation}
+Hence
+\begin{equation}
+  \braket{\phi|\phi} = 1
+  % TODO: verify formula against source image — normalised norm of
+  % the free-scalar state.
+\end{equation}
+after normalization.
+
+This demonstrates how Hilbert-space inner products emerge from
+correlation functions.
+
+%=============================================================
+\section{Exercise Set B.1: Basic Exercises}
+
+\subsection*{Exercise 1}
+
+Show that the vacuum corresponds to the identity operator.
+
+\textbf{Solution}
+
+The identity insertion changes nothing in the path integral:
+\begin{equation}
+  \Psi_{\mathbf{1}}[\phi_R]
+  = \int_{\substack{|x| < R \\ \phi|_{S^{d-1}_R} = \phi_R}}
+    \mathcal{D}\phi \; \mathbf{1} \, e^{-S[\phi]}
+  = \Psi_0[\phi_R] .
+  % TODO: verify formula against source image — path integral with
+  % the identity insertion.
+\end{equation}
+Thus:
+\begin{equation}
+  \mathbf{1} \;\longleftrightarrow\; \ket{0},
+  \qquad \mathbf{1}(0)\ket{0} = \ket{0} .
+  % TODO: verify formula against source image — correspondence
+  % between the identity operator and the vacuum.
+\end{equation}
+
+\subsection*{Exercise 2}
+
+Show that
+\begin{equation}
+  K_\mu\ket{\mathcal{O}} = 0
+  % TODO: verify formula against source image — statement to be
+  % shown in Exercise 2.
+\end{equation}
+follows from
+\begin{equation}
+  [K_\mu, \mathcal{O}(0)] = 0 .
+  % TODO: verify formula against source image — assumption from
+  % which Exercise 2 follows.
+\end{equation}
+
+\textbf{Solution}
+
+Apply both sides to the vacuum:
+\begin{equation}
+  K_\mu\ket{\mathcal{O}}
+  = K_\mu\mathcal{O}(0)\ket{0}
+  = [K_\mu, \mathcal{O}(0)]\ket{0}
+  + \mathcal{O}(0)K_\mu\ket{0}
+  = 0 .
+  % TODO: verify formula against source image — derivation in the
+  % solution of Exercise 2, including $K_\mu\ket{0} = 0$.
+\end{equation}
+Thus:
+\begin{equation}
+  K_\mu\ket{\mathcal{O}} = 0 .
+  % TODO: verify formula against source image — conclusion of
+  % Exercise 2.
+\end{equation}
+
+%=============================================================
+\section{Exercise Set B.2: Intermediate Exercises}
+
+\subsection*{Exercise 3}
+
+Construct the states corresponding to
+\begin{equation}
+  \phi, \qquad {:}\phi^2{:}, \qquad T_{\mu\nu} .
+  % TODO: verify formula against source image — operators whose
+  % states are to be constructed in Exercise 3.
+\end{equation}
+
+\textbf{Solution}
+\begin{equation}
+  \ket{\phi} = \phi(0)\ket{0}
+  % TODO: verify formula against source image — first state
+  % constructed in the solution of Exercise 3.
+\end{equation}
+\begin{equation}
+  \ket{{:}\phi^2{:}} = {:}\phi^2{:}(0)\ket{0}
+  % TODO: verify formula against source image — second state
+  % constructed in the solution of Exercise 3.
+\end{equation}
+\begin{equation}
+  \ket{T_{\mu\nu}} = T_{\mu\nu}(0)\ket{0}
+  % TODO: verify formula against source image — third state
+  % constructed in the solution of Exercise 3.
+\end{equation}
+
+\subsection*{Exercise 4}
+
+Show that
+\begin{equation}
+  P_\mu\ket{\mathcal{O}}
+  % TODO: verify formula against source image — descendant state
+  % in Exercise 4.
+\end{equation}
+corresponds to
+\begin{equation}
+  \partial_\mu\mathcal{O} .
+  % TODO: verify formula against source image — descendant operator
+  % in Exercise 4, including any factor of $i$.
+\end{equation}
+
+\textbf{Solution}
+
+Using
+\begin{equation}
+  [P_\mu, \mathcal{O}(x)] = i\,\partial_\mu\mathcal{O}(x)
+  % TODO: verify formula against source image — commutator of
+  % translations with a local operator, including the factor of $i$
+  % with $P_\mu = i\partial_\mu$.
+\end{equation}
+we obtain
+\begin{equation}
+  P_\mu\ket{\mathcal{O}}
+  = [P_\mu, \mathcal{O}(0)]\ket{0}
+  = i\,\partial_\mu\mathcal{O}(0)\ket{0}
+  \;\longleftrightarrow\; \partial_\mu\mathcal{O} .
+  % TODO: verify formula against source image — derivation in the
+  % solution of Exercise 4, including the factor of $i$.
+\end{equation}
+
+%=============================================================
+\section{Exercise Set B.3: Advanced Exercises}
+
+\subsection*{Exercise 5}
+
+Show that all descendants of a primary correspond to derivatives of
+the primary operator.
+
+\textbf{Solution}
+
+Repeated action of
+% TODO: verify formula against source image — translation generator
+% whose repeated action is considered.
+$P_\mu$ produces
+\begin{equation}
+  P_{\mu_1} \cdots P_{\mu_n}\ket{\mathcal{O}} .
+  % TODO: verify formula against source image — general descendant
+  % produced by repeated translations.
+\end{equation}
+Each
+% TODO: verify formula against source image — translation generator
+% corresponding to a derivative.
+$P_\mu$ corresponds to a derivative.
+
+Therefore
+\begin{equation}
+  P_{\mu_1} \cdots P_{\mu_n}\ket{\mathcal{O}}
+  \;\longleftrightarrow\;
+  \partial_{\mu_1} \cdots \partial_{\mu_n}\mathcal{O} .
+  % TODO: verify formula against source image — conclusion of
+  % Exercise 5.
+\end{equation}
+
+\subsection*{Exercise 6}
+
+Derive the cylinder energies of all descendants.
+
+\textbf{Solution}
+
+Repeated use of
+\begin{equation}
+  D\,P_\mu\ket{\mathcal{O}} = (\Delta + 1)\,P_\mu\ket{\mathcal{O}}
+  % TODO: verify formula against source image — relation raising
+  % the dimension (cylinder energy) by one per translation,
+  % including any factor of $i$ in $[D, P_\mu]$.
+\end{equation}
+shows that level
+% TODO: verify formula against source image — symbol for the
+% descendant level.
+$N$ descendants have energy
+\begin{equation}
+  E_N = \Delta + N .
+  % TODO: verify formula against source image — cylinder energy of
+  % level-$N$ descendants.
+\end{equation}
+
+%=============================================================
+\section{Research-Level Problems}
+
+\subsection*{Problem 7}
+
+Construct the state corresponding to the conserved current
+\begin{equation}
+  J_\mu, \qquad \Delta_J = d-1 .
+  % TODO: verify formula against source image — conserved current
+  % and any dimension quoted with it.
+\end{equation}
+Analyze the consequences of
+\begin{equation}
+  \partial^\mu J_\mu = 0
+  % TODO: verify formula against source image — conservation
+  % condition whose consequences are to be analyzed (null
+  % descendant $P^\mu\ket{J_\mu} = 0$).
+\end{equation}
+for the corresponding state.
+
+\subsection*{Problem 8}
+
+Show that null states in radial quantization correspond to operators
+vanishing by the equations of motion.
+
+Hint: Use the free scalar condition
+\begin{equation}
+  \partial^2\phi = 0 .
+  % TODO: verify formula against source image — free-scalar
+  % equation of motion given as the hint.
+\end{equation}
+
+\subsection*{Problem 9}
+
+Use radial quantization to derive the state-operator correspondence
+directly from the cylinder path integral.
+
+\subsection*{Problem 10}
+
+Show that the OPE coefficients are matrix elements between states
+created by the state-operator correspondence:
+\begin{equation}
+  C_{ij}{}^{k} \;\propto\;
+  \bra{\mathcal{O}_k}\,\mathcal{O}_i(x)\,\ket{\mathcal{O}_j} .
+  % TODO: verify formula against source image — OPE coefficients as
+  % matrix elements, including insertion point and normalisation.
+\end{equation}
+This result is the bridge between representation theory and the
+conformal bootstrap.
+
+%=============================================================
+\section{Summary}
+
+The state-operator correspondence establishes the fundamental
+equivalence
+\begin{equation}
+  \{\text{local operators}\} \;\cong\; \mathcal{H}_{S^{d-1}}
+  % TODO: verify formula against source image — fundamental
+  % equivalence stated in the summary.
+\end{equation}
+through
+\begin{equation}
+  \mathcal{O}(0)\ket{0} = \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — construction of the
+  % state from the operator in the summary.
+\end{equation}
+Consequences:
+\begin{itemize}
+  \item Primary operators $\leftrightarrow$ Highest-weight states
+  \item Descendants $\leftrightarrow$ Derivatives
+  \item Scaling dimensions $\leftrightarrow$ Cylinder energies
+  \item Multiplets $\leftrightarrow$ Energy towers
+\end{itemize}
+This correspondence is the conceptual foundation of conformal
+representation theory and will be used repeatedly in the subsequent
+appendices on highest-weight modules, Hermiticity, unitarity bounds,
+and conformal blocks.
+
+\end{document}

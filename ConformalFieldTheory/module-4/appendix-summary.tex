@@ -1,0 +1,1307 @@
+%=============================================================
+%  MODULE 4: Appendix Summary
+%  Appendix roadmap (A--P) and prerequisites/exercises
+%  structure (A--L)
+%  Graduate Course on Conformal Field Theory (CFT)
+%  Sources: Gmail, "Appendix summary", 11 Dec 2026, and
+%  Gmail, "appendixes summary with prereq and exercises",
+%  11 Dec 2026, Diego Bragato
+%  Note: formulae in the source mails are inline images; each
+%  reconstructed formula that cannot be verified from the
+%  surrounding text carries a TODO comment, as in Module 3.
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 4 --- Appendix Summary}}
+\renewcommand{\cftModule}{Module 4, Appendix Summary}
+
+\begin{document}
+
+\title{Module 4: Appendix Summary\\
+\large Appendix Roadmap, Prerequisites and Exercises\\
+\large Graduate Course on Conformal Field Theory (CFT)}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\begin{center}
+\begin{tcolorbox}[lecturebox, title={Two summaries, and a discrepancy to resolve}]
+This document combines two summary mails. The first
+(``Appendix summary'') proposes \textbf{12 major appendices A--L},
+followed by optional research-level appendices \textbf{M--P}:
+appendices \textbf{A--P} in all. The second (``appendixes summary
+with prereq and exercises'') gives a prerequisites / learning
+outcomes / worked examples / exercises structure for appendices
+\textbf{A--L} only, with no M--P. The two summaries therefore
+disagree on the appendix list: A--P (M--P research-level) versus
+A--L. So far only appendices \textbf{A--F} have been received.
+Part~I below is the roadmap A--P from the first summary; Part~II is
+the prerequisites/exercises structure A--L from the second.
+\end{tcolorbox}
+\end{center}
+
+%=============================================================
+\part{Appendix Roadmap A--P}
+
+For the level of course you are building, \textbf{Module 4 is where
+CFT truly becomes a subject in representation theory}. The appendices
+should therefore be significantly deeper than those for Modules 1--3
+and should supply many derivations that most textbooks either sketch
+or omit completely.
+
+I would organize Module 4 around \textbf{12 major appendices},
+progressing from algebraic foundations to modern bootstrap
+preparation.
+
+%=============================================================
+\section{Appendix A: Full Derivation of Radial Quantization}
+
+\paragraph{Purpose}
+Most CFT texts state radial quantization quickly because it is
+considered ``standard.'' In reality, it is one of the deepest ideas
+in the subject.
+
+\subsection{Topics}
+
+\paragraph{Euclidean metric in polar coordinates}
+Derive
+\begin{equation}
+  ds^2=dr^2+r^2\,d\Omega_{d-1}^2 .
+  % TODO: verify formula against source image — polar Euclidean
+  % metric as displayed.
+\end{equation}
+
+\paragraph{Logarithmic radial coordinate}
+\begin{equation}
+  \tau=\log r .
+  % TODO: verify formula against source image — logarithmic radial
+  % coordinate as displayed (reference scale?).
+\end{equation}
+Show explicitly
+\begin{equation}
+  ds^2=e^{2\tau}\bigl(d\tau^2+d\Omega_{d-1}^2\bigr)
+  \;\sim\;d\tau^2+d\Omega_{d-1}^2
+  % TODO: verify formula against source image — cylinder metric as
+  % displayed.
+\end{equation}
+up to Weyl rescaling.
+
+\paragraph{Dilatations become Hamiltonian evolution}
+Show
+\begin{equation}
+  D=H_{\text{cylinder}},\qquad
+  r\to\lambda r\ \Longleftrightarrow\ \tau\to\tau+\log\lambda .
+  % TODO: verify formula against source image — dilatation/Hamiltonian
+  % statement as displayed.
+\end{equation}
+
+\paragraph{Energy eigenstates on the cylinder}
+Demonstrate
+\begin{equation}
+  D\ket{\mathcal{O}}=\Delta\ket{\mathcal{O}} :
+  \quad\text{dimension }=\text{cylinder energy}.
+  % TODO: verify formula against source image — energy-eigenstate
+  % statement as displayed.
+\end{equation}
+
+\paragraph{Examples}
+\begin{itemize}
+  \item Free scalar
+  \item Free fermion
+\end{itemize}
+
+\paragraph{Connection to AdS/CFT}
+Explain why radial quantization resembles global AdS time.
+
+%=============================================================
+\section{Appendix B: Complete Proof of the State-Operator Correspondence}
+
+This deserves an appendix by itself.
+
+\subsection{Topics}
+
+\paragraph{Path integral inside a sphere}
+Construct the state explicitly.
+
+\paragraph{Operator insertion at origin}
+Show
+\begin{equation}
+  \mathcal{O}(0)\longleftrightarrow\ket{\mathcal{O}} .
+  % TODO: verify formula against source image — state-operator map
+  % as displayed.
+\end{equation}
+
+\paragraph{Reverse construction}
+Recover operators from states.
+
+\paragraph{Examples}
+Construct states corresponding to:
+\begin{equation}
+  \phi(0)\longleftrightarrow\ket{\phi},
+  % TODO: verify formula against source image — first example operator.
+\end{equation}
+\begin{equation}
+  \partial_\mu\phi(0)\longleftrightarrow P_\mu\ket{\phi},
+  % TODO: verify formula against source image — second example
+  % operator.
+\end{equation}
+\begin{equation}
+  T_{\mu\nu}(0)\longleftrightarrow\ket{T_{\mu\nu}} .
+  % TODO: verify formula against source image — third example
+  % operator (same image recurs for the stress-tensor multiplet in
+  % Appendix G).
+\end{equation}
+
+\paragraph{Cylinder interpretation}
+Map states on
+\begin{equation}
+  \mathbb{R}\times S^{d-1}
+  % TODO: verify formula against source image — cylinder as displayed.
+\end{equation}
+to local operators.
+
+\paragraph{Discussion}
+Why this correspondence fails in ordinary QFT.
+
+%=============================================================
+\section{Appendix C: Highest Weight Representations of the Conformal Algebra}
+
+This should be mathematically rigorous.
+
+\subsection{Topics}
+
+\paragraph{Highest weight states}
+\begin{equation}
+  K_\mu\ket{\Delta,\ell}=0,\qquad
+  D\ket{\Delta,\ell}=\Delta\ket{\Delta,\ell} .
+  % TODO: verify formula against source image — highest-weight
+  % conditions as displayed.
+\end{equation}
+
+\paragraph{Weight decomposition}
+\begin{equation}
+  \mathcal{V}_{\Delta,\ell}
+  =\bigoplus_{n=0}^{\infty}\mathcal{V}_{\Delta+n}
+  \qquad\text{(level }n\text{ has dimension }\Delta+n\text{)}.
+  % TODO: verify formula against source image — weight/level
+  % decomposition as displayed.
+\end{equation}
+
+\paragraph{Verma modules}
+Construction of descendants.
+
+\paragraph{Irreducible modules}
+Quotient by null states.
+
+\paragraph{Character formulas}
+Generate state counting functions.
+
+\paragraph{Comparison}
+Contrast with:
+\begin{itemize}
+  \item $\mathfrak{su}(2)$ (angular momentum)
+  % TODO: verify formula against source image — first comparison
+  % algebra as displayed.
+  \item Harmonic oscillator
+  \item Virasoro algebra
+\end{itemize}
+
+%=============================================================
+\section{Appendix D: Descendant Counting and Multiplet Structure}
+
+A detailed combinatorial appendix.
+
+\subsection{Topics}
+
+\paragraph{Level decomposition}
+
+Level 0
+\begin{equation}
+  \ket{\Delta,\ell}
+  % TODO: verify formula against source image — level-0 states as
+  % displayed.
+\end{equation}
+Level 1
+\begin{equation}
+  P_\mu\ket{\Delta,\ell}
+  % TODO: verify formula against source image — level-1 states as
+  % displayed.
+\end{equation}
+Level 2
+\begin{equation}
+  P_\mu P_\nu\ket{\Delta,\ell}
+  % TODO: verify formula against source image — level-2 states as
+  % displayed.
+\end{equation}
+
+\paragraph{Counting descendants}
+Dimension of the level-$n$ subspace,
+\begin{equation}
+  \dim\mathcal{V}_{\Delta+n}
+  =\binom{n+d-1}{d-1}\times\dim(\text{spin representation})
+  \quad\text{(before null-state subtraction)} .
+  % TODO: verify formula against source image — descendant-counting
+  % dimension formula as displayed.
+\end{equation}
+Level-by-level counting.
+
+\paragraph{Generating functions}
+Hilbert-series style methods.
+
+\paragraph{Examples}
+Scalar primary. Vector primary. Stress tensor.
+
+\paragraph{Null descendants}
+How conservation eliminates states.
+
+%=============================================================
+\section{Appendix E: Full Derivation of the Hermiticity Structure}
+
+This is extremely important and usually underexplained.
+
+\subsection{Topics}
+
+\paragraph{Inversion as radial conjugation}
+Show:
+\begin{equation}
+  P_\mu^\dagger=K_\mu
+  \qquad\text{(Euclidean radial quantization)}.
+  % TODO: verify formula against source image — radial-conjugation
+  % adjoint relation as displayed.
+\end{equation}
+
+\paragraph{Inner products}
+Compute explicitly.
+
+\paragraph{Reflection positivity}
+Connection to Euclidean QFT.
+
+\paragraph{Radial ordering}
+Generalization of time ordering.
+
+\paragraph{Norm calculations}
+For descendant states.
+
+%=============================================================
+\section{Appendix F: Complete Derivation of the Unitarity Bounds}
+
+One of the most important appendices.
+
+\subsection{Topics}
+
+\paragraph{Level-1 descendants}
+Compute Gram matrix.
+
+\paragraph{Scalar bound}
+Derive
+\begin{equation}
+  \Delta\ge\frac{d-2}{2}
+  \qquad\text{(or }\Delta=0\text{, the identity)}
+  % TODO: verify formula against source image — scalar bound as
+  % displayed; identity exception unverified.
+\end{equation}
+step-by-step. (The scalar bound comes from the level-2 descendant
+$P^2\ket{\Delta}$, not level 1.)
+
+\paragraph{Spin-$\ell$ bound}
+% TODO: verify formula against source image — spin label in this
+% heading as displayed.
+Derive
+\begin{equation}
+  \Delta\ge\ell+d-2\qquad(\ell\ge1) .
+  % TODO: verify formula against source image — spinning bound as
+  % displayed.
+\end{equation}
+
+\paragraph{Saturation}
+Interpret physically.
+
+\paragraph{Examples}
+\begin{itemize}
+  \item Free scalar
+  \item Conserved current
+  \item Stress tensor
+\end{itemize}
+
+\paragraph{Bootstrap significance}
+Allowed region in
+\begin{equation}
+  (\Delta,\ell)\text{-space} .
+  % TODO: verify formula against source image — parameter space as
+  % displayed.
+\end{equation}
+
+%=============================================================
+\section{Appendix G: Conserved Currents and Short Multiplets}
+
+A complete treatment.
+
+\subsection{Topics}
+
+\paragraph{Current multiplet}
+\begin{equation}
+  J_\mu,\qquad \Delta_J=d-1,\qquad \ell=1 .
+  % TODO: verify formula against source image — current multiplet
+  % data as displayed.
+\end{equation}
+
+\paragraph{Conservation}
+\begin{equation}
+  \partial^\mu J_\mu=0 .
+  % TODO: verify formula against source image — conservation equation
+  % as displayed.
+\end{equation}
+
+\paragraph{Null descendants}
+Show divergence becomes null.
+
+\paragraph{Stress tensor multiplet}
+\begin{equation}
+  T_{\mu\nu},\qquad \Delta_T=d,\qquad \ell=2 .
+  % TODO: verify formula against source image — stress-tensor
+  % multiplet as displayed (same image as Appendix B example).
+\end{equation}
+
+\paragraph{Shortening conditions}
+General representation-theory treatment.
+
+\paragraph{Higher-spin currents}
+Connection to free theories.
+
+%=============================================================
+\section{Appendix H: Quadratic Casimir and Casimir Eigenstates}
+
+This appendix is crucial preparation for conformal blocks.
+
+\subsection{Topics}
+
+\paragraph{Derivation}
+\begin{equation}
+  \mathcal{C}_2
+  =D(D-d)-P_\mu K^\mu-\tfrac12 M_{\mu\nu}M^{\mu\nu}
+  \qquad\text{(Euclidean conventions)}.
+  % TODO: verify formula against source image — Casimir definition;
+  % sign/coefficient conventions unverified against the source.
+\end{equation}
+
+\paragraph{Action on primaries}
+Derive
+\begin{equation}
+  \mathcal{C}_2\ket{\Delta,\ell}
+  =\bigl[\Delta(\Delta-d)+\ell(\ell+d-2)\bigr]\ket{\Delta,\ell} .
+  % TODO: verify formula against source image — Casimir eigenvalue as
+  % displayed.
+\end{equation}
+
+\paragraph{Examples}
+Scalar. Vector. Stress tensor.
+
+\paragraph{Casimir differential equations}
+First introduction.
+
+\paragraph{Preview of conformal blocks}
+
+%=============================================================
+\section{Appendix I: Tensor Representations of $SO(d)$}
+
+% TODO: verify formula against source image — rotation group in this
+% heading ($SO(d)$ in Euclidean radial quantization?).
+
+Most students struggle here.
+
+\subsection{Topics}
+
+\paragraph{Scalar representations}
+
+\paragraph{Vector representations}
+
+\paragraph{Symmetric traceless tensors}
+
+\paragraph{Antisymmetric tensors}
+
+\paragraph{Mixed symmetry tensors}
+
+\paragraph{Young tableaux}
+Systematic classification.
+
+\paragraph{Conformal primaries with spin}
+Necessary for spinning correlators later.
+
+%=============================================================
+\section{Appendix J: Representation Theory of $\mathfrak{so}(d+1,1)$}
+
+% TODO: verify formula against source image — conformal algebra in
+% this heading (Euclidean $\mathfrak{so}(d+1,1)$ vs Lorentzian
+% $\mathfrak{so}(d,2)$).
+
+A bridge between physics and mathematics.
+
+\subsection{Topics}
+
+\paragraph{Roots and weights}
+
+\paragraph{Cartan subalgebra}
+
+\paragraph{Dynkin diagrams}
+
+\paragraph{Highest weight representations}
+
+\paragraph{Principal series}
+
+\paragraph{Discrete series}
+
+\paragraph{Shadow representations}
+
+\paragraph{Connection to harmonic analysis}
+Important later for bootstrap.
+
+%=============================================================
+\section{Appendix K: Null States, Shortening and Free Theories}
+
+A deep conceptual appendix.
+
+\subsection{Topics}
+
+\paragraph{Null state definition}
+
+\paragraph{Free scalar}
+\begin{equation}
+  \Box\phi=0
+  \qquad\text{(equivalently }P^2\ket{\phi}=0\text{)}
+  % TODO: verify formula against source image — free-scalar equation
+  % as displayed.
+\end{equation}
+as a null-state condition.
+
+\paragraph{Conserved currents}
+
+\paragraph{Stress tensors}
+
+\paragraph{Higher-spin currents}
+
+\paragraph{Free field theories as maximally shortened theories}
+
+\paragraph{Connection to higher-spin symmetry}
+
+%=============================================================
+\section{Appendix L: From Multiplets to Conformal Blocks}
+
+This appendix would serve as the bridge to Module 5 and the bootstrap.
+
+\subsection{Topics}
+
+\paragraph{OPE decomposition}
+
+\paragraph{Multiplet exchange}
+
+\paragraph{Partial waves}
+
+\paragraph{Casimir equations}
+
+\paragraph{Conformal blocks}
+
+\paragraph{Bootstrap interpretation}
+
+\paragraph{Example}
+Free-scalar 4-point function.
+
+%=============================================================
+\section{Research-Level Appendices M--P}
+
+After A--L, I would add optional advanced appendices. (These appear
+only in the first summary mail; the second summary covers A--L only.
+See the discrepancy note at the front of this document.)
+
+\subsection{Appendix M: Shadow Formalism}
+\begin{itemize}
+  \item Shadows
+  \item Integral kernels
+  \item Projection operators
+  \item Harmonic analysis
+\end{itemize}
+
+\subsection{Appendix N: Embedding Space Representations}
+\begin{itemize}
+  \item Homogeneous tensors
+  \item Spinning operators
+  \item Ambient space methods
+\end{itemize}
+
+\subsection{Appendix O: Parabolic Induction and Conformal Representations}
+The mathematically modern perspective.
+
+\subsection{Appendix P: Harmonic Analysis on the Conformal Group}
+Preparation for modern analytic bootstrap.
+
+%=============================================================
+\section{Recommended Development Order}
+
+For your course, I would make the following mandatory:
+\begin{enumerate}
+  \item \textbf{Appendix A:} Radial Quantization
+  \item \textbf{Appendix B:} State-Operator Correspondence
+  \item \textbf{Appendix E:} Hermiticity Structure
+  \item \textbf{Appendix C:} Highest Weight Representations
+  \item \textbf{Appendix D:} Descendant Counting
+  \item \textbf{Appendix F:} Unitarity Bounds
+  \item \textbf{Appendix G:} Conserved Currents and Short Multiplets
+  \item \textbf{Appendix H:} Casimir Operators
+  \item \textbf{Appendix I:} Tensor Representations
+  \item \textbf{Appendix L:} Multiplets and Conformal Blocks
+\end{enumerate}
+Together with the 12 lectures, these appendices would provide a nearly
+complete graduate-to-early-research-level treatment of conformal
+representation theory and would naturally lead into Module 5 on
+conformal correlators and Module 18 on the conformal bootstrap.
+
+%=============================================================
+\part{Prerequisites, Learning Outcomes, Worked Examples and Exercises A--L}
+
+Excellent idea. For a self-contained graduate/PhD-level course, every
+appendix should have:
+\begin{enumerate}
+  \item \textbf{Prerequisites}
+  \item \textbf{Learning Outcomes}
+  \item \textbf{Worked Examples}
+  \item \textbf{Exercises}
+  \item \textbf{Solutions Appendix}
+\end{enumerate}
+Below is a recommended structure for the Module 4 appendices.
+
+%=============================================================
+\section{Appendix A: Full Derivation of Radial Quantization}
+
+\subsection{Prerequisites}
+
+\paragraph{Mathematical}
+\begin{itemize}
+  \item Multivariable calculus
+  \item Differential geometry basics
+  \item Coordinate transformations
+  \item Spherical coordinates
+\end{itemize}
+
+\paragraph{Physics}
+\begin{itemize}
+  \item Module 1 symmetry generators
+  \item Module 2 conformal geometry
+  \item Module 3 Euclidean field theory
+\end{itemize}
+
+\paragraph{Student Should Already Know}
+\begin{equation}
+  ds^2=\delta_{\mu\nu}\,dx^\mu dx^\nu
+  % TODO: verify formula against source image — first item students
+  % should already know.
+\end{equation}
+and
+\begin{equation}
+  x^\mu\to\lambda x^\mu,\qquad D=-ix\cdot\partial
+  \quad\text{(Lorentzian house convention)}
+  % TODO: verify formula against source image — second item students
+  % should already know.
+\end{equation}
+from previous modules.
+
+\subsection{Learning Outcomes}
+
+Students should be able to:
+\begin{enumerate}
+  \item Derive radial quantization.
+  \item Show
+    \begin{equation}
+      ds^2=e^{2\tau}\bigl(d\tau^2+d\Omega_{d-1}^2\bigr),
+      \qquad \tau=\log r .
+      % TODO: verify formula against source image — cylinder-metric
+      % outcome as displayed.
+    \end{equation}
+  \item Demonstrate
+    \begin{equation}
+      D=H_{\text{cylinder}} .
+      % TODO: verify formula against source image — dilatation as
+      % cylinder Hamiltonian, as displayed.
+    \end{equation}
+  \item Interpret dimensions as energies.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\paragraph{Example 1}
+Cylinder mapping of
+\begin{equation}
+  \langle\phi(x)\phi(0)\rangle
+  =\frac{1}{|x|^{d-2}}
+  \quad\text{(up to normalisation)} .
+  % TODO: verify formula against source image — correlator mapped to
+  % the cylinder in Example 1.
+\end{equation}
+
+\paragraph{Example 2}
+Radial quantization of free scalar fields.
+
+\paragraph{Example 3}
+Radial evolution of correlation functions.
+
+\paragraph{Example 4}
+Mapping the stress tensor to the cylinder.
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Derive the metric transformation under
+    \begin{equation}
+      \tau=\log r .
+      % TODO: verify formula against source image — coordinate change
+      % in this exercise.
+    \end{equation}
+  \item Show that dilatations become translations in $\tau$.
+  % TODO: verify formula against source image — radial coordinate in
+  % this exercise.
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Compute the cylinder Hamiltonian for a free scalar.
+  \item Derive the transformation of two-point functions under the map.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Derive the Casimir energy on
+    \begin{equation}
+      \mathbb{R}\times S^{d-1} .
+      % TODO: verify formula against source image — space on which the
+      % Casimir energy is computed.
+    \end{equation}
+  \item Analyze radial quantization in
+    \begin{equation}
+      d=2 .
+      % TODO: verify formula against source image — dimension singled
+      % out in this exercise (presumably $d=2$).
+    \end{equation}
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Compare radial quantization with global AdS time.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix B: Complete Proof of the State-Operator Correspondence}
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Appendix A
+  \item Path integrals
+  \item Hilbert-space formulation
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should be able to:
+\begin{enumerate}
+  \item Construct states from operator insertions.
+  \item Construct operators from states.
+  \item Understand the origin of primary states.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\paragraph{Example 1}
+\begin{equation}
+  \phi(0)\longleftrightarrow\ket{\phi}
+  % TODO: verify formula against source image — Example 1 operator.
+\end{equation}
+
+\paragraph{Example 2}
+\begin{equation}
+  \partial_\mu\phi(0)\longleftrightarrow P_\mu\ket{\phi}
+  % TODO: verify formula against source image — Example 2 operator.
+\end{equation}
+state construction.
+
+\paragraph{Example 3}
+Stress tensor state.
+
+\paragraph{Example 4}
+Current operator state.
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Construct the state associated with
+    \begin{equation}
+      \phi(0) .
+      % TODO: verify formula against source image — operator in this
+      % exercise.
+    \end{equation}
+  \item Construct the state associated with
+    \begin{equation}
+      \partial_\mu\phi(0) .
+      % TODO: verify formula against source image — operator in this
+      % exercise.
+    \end{equation}
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Derive the state corresponding to
+    \begin{equation}
+      T_{\mu\nu}(0) .
+      % TODO: verify formula against source image — operator in this
+      % exercise.
+    \end{equation}
+  \item Identify descendant states.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Show the one-to-one correspondence between local operators and
+    states.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Formulate the correspondence in the embedding-space language.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix C: Highest Weight Representations}
+
+\subsection{Prerequisites}
+
+\paragraph{Mathematics}
+\begin{itemize}
+  \item Lie algebras
+  \item Representation theory
+  \item $\mathfrak{su}(2)$ highest-weight theory
+  % TODO: verify formula against source image — prerequisite algebra
+  % as displayed.
+\end{itemize}
+
+\paragraph{Physics}
+\begin{itemize}
+  \item State-operator correspondence
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should:
+\begin{enumerate}
+  \item Construct Verma modules.
+  \item Understand highest-weight states.
+  \item Derive descendant towers.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\paragraph{Scalar primary representation}
+
+\paragraph{Vector primary representation}
+
+\paragraph{Stress tensor representation}
+
+\paragraph{Conserved current representation}
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Show
+    \begin{equation}
+      K_\mu\ket{\mathcal{O}}=0
+      % TODO: verify formula against source image — condition defining
+      % a primary in this exercise.
+    \end{equation}
+    defines a primary.
+  \item Show
+    \begin{equation}
+      [D,P_\mu]=P_\mu,\qquad [D,K_\mu]=-K_\mu
+      \qquad\text{(Euclidean conventions)} .
+      % TODO: verify formula against source image — relation to be
+      % shown in this exercise.
+    \end{equation}
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Construct descendants up to level 3.
+  \item Count states at each level.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Derive Verma module characters.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Compare conformal modules to Virasoro modules.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix D: Descendant Counting and Multiplet Structure}
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Appendix C
+  \item Generating functions
+  \item Basic combinatorics
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students will:
+\begin{enumerate}
+  \item Count descendants.
+  \item Understand level structure.
+  \item Compute multiplet dimensions.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\paragraph{Scalar multiplet}
+
+\paragraph{Vector multiplet}
+
+\paragraph{Spin-2 multiplet}
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Count descendants at levels 0--3.
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Construct generating functions.
+  \item Count symmetric descendant states.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Analyze multiplets with null descendants.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Character decomposition into $SO(d)$-irreducibles.
+  % TODO: verify formula against source image — rotation group in
+  % this exercise.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix E: Hermiticity Structure and Radial Conjugation}
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Radial quantization
+  \item State-operator correspondence
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should:
+\begin{enumerate}
+  \item Prove
+    \begin{equation}
+      P_\mu^\dagger=K_\mu
+      \qquad\text{(Euclidean radial quantization)}.
+      % TODO: verify formula against source image — adjoint relation
+      % to be proved.
+    \end{equation}
+  \item Understand radial conjugation.
+  \item Derive positivity conditions.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\paragraph{Scalar descendants}
+
+\paragraph{Vector descendants}
+
+\paragraph{Lowest-level Gram matrices}
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Verify
+    \begin{equation}
+      D^\dagger=D,\qquad M_{\mu\nu}^\dagger=-M_{\mu\nu} .
+      % TODO: verify formula against source image — adjoint relation
+      % to be verified.
+    \end{equation}
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Compute norms of level-1 descendants.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Compute norms of level-2 descendants.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Connect radial conjugation with reflection positivity.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix F: Full Derivation of Unitarity Bounds}
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Appendix E
+  \item Matrix positivity
+  \item Representation theory
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should derive:
+\begin{equation}
+  \Delta\ge\frac{d-2}{2}
+  \qquad\text{(scalar, or }\Delta=0\text{)}
+  % TODO: verify formula against source image — scalar bound as
+  % displayed.
+\end{equation}
+and
+\begin{equation}
+  \Delta\ge\ell+d-2
+  \qquad(\ell\ge1) .
+  % TODO: verify formula against source image — spinning bound as
+  % displayed.
+\end{equation}
+
+\subsection{Worked Examples}
+
+\paragraph{Scalar bound}
+
+\paragraph{Vector bound}
+
+\paragraph{Stress tensor bound}
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Derive scalar level-1 norm.
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Compute the vector bound.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Analyze saturation of the bounds.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item General mixed-symmetry bounds.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix G: Conserved Currents and Short Multiplets}
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Unitarity bounds
+  \item Representation theory
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should understand:
+\begin{itemize}
+  \item Multiplet shortening
+  \item Null vectors
+  \item Conserved currents
+\end{itemize}
+
+\subsection{Worked Examples}
+
+\paragraph{Global symmetry current}
+\begin{equation}
+  J_\mu,\qquad \Delta_J=d-1,\qquad \partial^\mu J_\mu=0
+  % TODO: verify formula against source image — global-symmetry
+  % current data as displayed.
+\end{equation}
+
+\paragraph{Stress tensor}
+\begin{equation}
+  T_{\mu\nu},\qquad \Delta_T=d,\qquad
+  \partial^\mu T_{\mu\nu}=0
+  % TODO: verify formula against source image — stress-tensor data as
+  % displayed.
+\end{equation}
+
+\paragraph{Free scalar higher-spin currents}
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Verify the dimension of a conserved current.
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Show the divergence is null.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Classify all shortened multiplets with spins 0, 1, 2.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Short multiplets in supersymmetric theories.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix H: Quadratic Casimir and Casimir Eigenstates}
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Conformal algebra
+  \item Representation theory
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should:
+\begin{enumerate}
+  \item Derive Casimir eigenvalues.
+  \item Understand conformal blocks.
+  \item Solve Casimir equations.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\paragraph{Scalar primary}
+
+\paragraph{Vector primary}
+
+\paragraph{Stress tensor}
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Evaluate $\mathcal{C}_2$ on a scalar.
+  % TODO: verify formula against source image — Casimir notation in
+  % this exercise (same image in Basic and Intermediate).
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Evaluate $\mathcal{C}_2$ on vector representations.
+  % TODO: verify formula against source image — Casimir notation in
+  % this exercise (same image as Basic).
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Derive Casimir equations for four-point functions.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Reconstruct conformal blocks from Casimir eigenfunctions.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix I: Tensor Representations of $SO(d)$}
+
+% TODO: verify formula against source image — rotation group in this
+% heading.
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Group theory
+  \item Young tableaux
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should:
+\begin{enumerate}
+  \item Classify spinning operators.
+  \item Construct symmetric traceless tensors.
+  \item Understand irreducible representations.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\paragraph{Scalars}
+
+\paragraph{Vectors}
+
+\paragraph{Rank-2 symmetric traceless tensors}
+
+\paragraph{Antisymmetric tensors}
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Decompose tensor products of vectors.
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Construct irreducible rank-2 tensors.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Derive dimensions of tensor representations.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Mixed-symmetry representations in CFT.
+\end{enumerate}
+
+%=============================================================
+\section{Appendix J: Representation Theory of $\mathfrak{so}(d+1,1)$}
+
+% TODO: verify formula against source image — conformal algebra in
+% this heading (Euclidean vs Lorentzian form).
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Lie algebra theory
+  \item Highest-weight methods
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should understand:
+\begin{itemize}
+  \item Roots
+  \item Weights
+  \item Dynkin labels
+  \item Conformal representations
+\end{itemize}
+
+\subsection{Worked Examples}
+
+\begin{equation}
+  \mathfrak{so}(d+1,1)\ \text{in } d=3:\ \mathfrak{so}(4,1)
+  % TODO: verify formula against source image — first worked example
+  % (a specific dimension/algebra?).
+\end{equation}
+\begin{equation}
+  \mathfrak{so}(d+1,1)\ \text{in } d=4:\ \mathfrak{so}(5,1)
+  % TODO: verify formula against source image — second worked example
+  % (a specific dimension/algebra?).
+\end{equation}
+
+\subsection{Exercises}
+
+Basic $\to$ Research-Level progression culminating in classifying
+conformal representations.
+
+%=============================================================
+\section{Appendix K: Null States, Shortening and Free Theories}
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item Multiplets
+  \item Unitarity bounds
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should derive:
+\begin{equation}
+  \Box\phi=0
+  \qquad\text{(equivalently }P^2\ket{\phi}=0\text{)}
+  % TODO: verify formula against source image — null-state condition
+  % as displayed.
+\end{equation}
+as a null-state condition.
+
+\subsection{Worked Examples}
+
+\paragraph{Free scalar}
+
+\paragraph{Free fermion}
+
+\paragraph{Conserved current}
+
+\paragraph{Stress tensor}
+
+\subsection{Exercises}
+
+Basic $\to$ Research-Level classification of null states and
+shortening conditions.
+
+%=============================================================
+\section{Appendix L: From Multiplets to Conformal Blocks}
+
+\subsection{Prerequisites}
+\begin{itemize}
+  \item OPEs
+  \item Casimir operators
+  \item Multiplets
+\end{itemize}
+
+\subsection{Learning Outcomes}
+
+Students should:
+\begin{enumerate}
+  \item Understand conformal blocks.
+  \item Derive block decompositions.
+  \item Connect representation theory to bootstrap equations.
+\end{enumerate}
+
+\subsection{Worked Examples}
+
+\paragraph{Free scalar four-point function}
+
+\paragraph{Identity block}
+
+\paragraph{Stress tensor block}
+
+\subsection{Exercises}
+
+\paragraph{Basic}
+\begin{enumerate}
+  \item Decompose a four-point function into conformal families.
+\end{enumerate}
+
+\paragraph{Intermediate}
+\begin{enumerate}
+  \item Identify exchanged primaries.
+\end{enumerate}
+
+\paragraph{Advanced}
+\begin{enumerate}
+  \item Solve simple Casimir equations.
+\end{enumerate}
+
+\paragraph{Research-Level}
+\begin{enumerate}
+  \item Derive the first global conformal block in arbitrary dimension.
+\end{enumerate}
+
+With these additions, Module 4 becomes a complete
+graduate-to-early-research-level treatment of conformal
+representation theory, with each appendix functioning as a
+mini-monograph containing rigorous derivations, examples, exercises,
+and a clear prerequisite structure.
+
+\end{document}

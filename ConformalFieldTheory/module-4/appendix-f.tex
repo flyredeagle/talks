@@ -1,0 +1,907 @@
+%=============================================================
+%  APPENDIX F: Unitarity Bounds in Conformal Field Theory
+%  Source: Gmail, "module 4 - appendix F", 11 Dec 2026,
+%  Diego Bragato
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 4 --- Appendix F: Unitarity Bounds in Conformal Field Theory}}
+\renewcommand{\cftModule}{Module 4, Appendix F}
+
+\begin{document}
+
+\title{Appendix F\\ \large Unitarity Bounds in Conformal Field Theory}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+%=============================================================
+\section{Position Within the Course}
+
+This appendix is one of the most important in the entire
+representation-theoretic development of CFT.
+
+Everything developed so far:
+\begin{itemize}
+  \item Radial quantization
+  \item State-operator correspondence
+  \item Highest-weight representations
+  \item Hermiticity structure
+  \item Gram matrices
+\end{itemize}
+now culminates in a profound result: the scaling dimensions of a
+unitary CFT obey lower bounds,
+\begin{equation}
+  \Delta \ge \frac{d-2}{2} \quad\text{(scalar)}, \qquad
+  \Delta \ge \ell + d - 2 \quad\text{(spin $\ell \ge 1$)} .
+  % TODO: verify formula against source image — statement of the
+  % unitarity bounds.
+\end{equation}
+The reason is simple:
+
+Physical states must have positive norm.
+
+Demanding positivity severely restricts the possible values of the
+scaling dimension $\Delta$ and the spin $\ell$.
+
+These restrictions are known as \textbf{unitarity bounds}.
+
+They play a central role in:
+\begin{itemize}
+  \item Conformal bootstrap
+  \item Representation theory
+  \item AdS/CFT
+  \item Critical phenomena
+  \item Supersymmetric field theories
+\end{itemize}
+
+%=============================================================
+\section{Learning Objectives}
+
+After completing this appendix students should be able to:
+\begin{enumerate}
+  \item Derive scalar unitarity bounds.
+  \item Derive spinning unitarity bounds.
+  \item Understand Gram matrix positivity.
+  \item Understand null states and shortening.
+  \item Recognize conserved currents as shortened representations.
+  \item Recognize the stress tensor as a shortened representation.
+  \item Relate unitarity bounds to bootstrap constraints.
+\end{enumerate}
+
+%=============================================================
+\section{Prerequisites}
+
+Students should know:
+\begin{itemize}
+  \item Radial quantization
+  \item State-operator correspondence
+  \item Highest-weight representations
+  \item Hermiticity structure
+\end{itemize}
+especially
+\begin{equation}
+  P_\mu^\dagger = K_\mu .
+  % TODO: verify formula against source image — radial Hermiticity relation.
+\end{equation}
+
+\paragraph{Convention note.}
+As in Appendix E, this appendix uses Euclidean radial quantization:
+indices are contracted with $\delta_{\mu\nu}$, the algebra reads
+$[D,P_\mu] = P_\mu$, $[D,K_\mu] = -K_\mu$ and
+$[K_\mu,P_\nu] = 2(\delta_{\mu\nu}D - M_{\mu\nu})$ with
+$M_{\mu\nu}^\dagger = -M_{\mu\nu}$, and $P_\mu^\dagger = K_\mu$. This
+differs from the Lorentzian house conventions
+$\eta = \mathrm{diag}(-,+,+,+)$, $P_\mu = i\partial_\mu$,
+$D = -i x\cdot\partial$, $K_\mu = i(2x_\mu x\cdot\partial -
+x^2\partial_\mu)$, whose commutators carry factors of $i$; the bounds
+themselves are convention-independent, but intermediate norm formulas
+acquire factors of $i$ and signs if translated naively. In particular
+$P^2 = P_\mu P_\mu$ below is the Euclidean sum.
+
+%=============================================================
+\section{F.1 Physical Origin of Unitarity Bounds}
+
+In quantum mechanics:
+\begin{equation}
+  \|\psi\|^2 = \langle\psi|\psi\rangle \ge 0 .
+  % TODO: verify formula against source image — norm positivity in QM.
+\end{equation}
+Negative probabilities are impossible.
+
+The same principle must hold in a conformal field theory.
+
+Every descendant state must satisfy
+\begin{equation}
+  \|\psi_{\text{desc}}\|^2 \ge 0 .
+  % TODO: verify formula against source image — descendant norm positivity.
+\end{equation}
+This simple requirement imposes powerful constraints.
+
+%=============================================================
+\section{F.2 First Descendant Norm}
+
+Consider a scalar primary
+\begin{equation}
+  |\Delta\rangle, \qquad K_\mu|\Delta\rangle = 0, \qquad
+  \langle\Delta|\Delta\rangle = 1 ,
+  % TODO: verify formula against source image — scalar primary state.
+\end{equation}
+of dimension
+\begin{equation}
+  D|\Delta\rangle = \Delta|\Delta\rangle .
+  % TODO: verify formula against source image — dimension eigenvalue.
+\end{equation}
+Construct the level-one descendant, for fixed $\mu$ (no sum),
+\begin{equation}
+  P_\mu|\Delta\rangle .
+  % TODO: verify formula against source image — level-one descendant.
+\end{equation}
+Its norm is
+\begin{equation}
+  \|P_\mu|\Delta\rangle\|^2
+  = \langle\Delta|K_\mu P_\mu|\Delta\rangle
+  \qquad\text{(no sum)} .
+  % TODO: verify formula against source image — descendant norm.
+\end{equation}
+
+Using
+\begin{equation}
+  P_\mu^\dagger = K_\mu
+  % TODO: verify formula against source image — radial adjoint of P_mu.
+\end{equation}
+and
+\begin{equation}
+  [K_\mu, P_\nu]
+  = 2\bigl(\delta_{\mu\nu} D - M_{\mu\nu}\bigr) ,
+  % TODO: verify formula against source image — K-P commutator and sign
+  % of the M term.
+\end{equation}
+we obtain, since $K_\mu$ and $M_{\mu\nu}$ annihilate the scalar
+primary,
+\begin{equation}
+  \|P_\mu|\Delta\rangle\|^2 = 2\Delta
+  \qquad\text{(fixed $\mu$, no sum)} .
+  % TODO: verify formula against source image — level-one norm; summed
+  % over mu the result is 2 d Delta.
+\end{equation}
+The Gram matrix is
+\begin{equation}
+  G_{\mu\nu}
+  = \langle\Delta|K_\mu P_\nu|\Delta\rangle
+  = 2\Delta\,\delta_{\mu\nu}, \qquad G = 2\Delta\, I_d .
+  % TODO: verify formula against source image — level-one Gram matrix.
+\end{equation}
+
+\paragraph{Positivity}
+All eigenvalues equal
+\begin{equation}
+  \lambda = 2\Delta .
+  % TODO: verify formula against source image — Gram eigenvalue.
+\end{equation}
+Therefore
+\begin{equation}
+  \Delta \ge 0 .
+  % TODO: verify formula against source image — weakest bound.
+\end{equation}
+This is the weakest constraint.
+
+It is necessary but not sufficient.
+
+%=============================================================
+\section{F.3 Why Level Two Matters}
+
+The true scalar bound comes from level two.
+
+Consider:
+\begin{equation}
+  P_\mu P_\nu|\Delta\rangle .
+  % TODO: verify formula against source image — level-two descendants.
+\end{equation}
+These descendants split into:
+\begin{itemize}
+  \item trace
+  \item traceless symmetric
+\end{itemize}
+parts.
+
+The trace sector produces the strongest constraint.
+
+%=============================================================
+\section{F.4 Trace Descendant}
+
+Define
+\begin{equation}
+  |\psi\rangle = P^2|\Delta\rangle
+  = P_\mu P_\mu|\Delta\rangle
+  \qquad\text{(sum over $\mu$)} ,
+  % TODO: verify formula against source image — trace descendant.
+\end{equation}
+where
+\begin{equation}
+  P^2 = P_\mu P_\mu
+  % TODO: verify formula against source image — definition of P^2,
+  % Euclidean sum versus Lorentzian contraction.
+\end{equation}
+in Euclidean radial quantization. We compute
+\begin{equation}
+  \|\psi\|^2 = \langle\Delta|K^2 P^2|\Delta\rangle,
+  \qquad K^2 = K_\mu K_\mu .
+  % TODO: verify formula against source image — trace descendant norm.
+\end{equation}
+This is the key calculation.
+
+%=============================================================
+\section{F.5 Algebraic Computation}
+
+Starting from
+\begin{equation}
+  P_\mu^\dagger = K_\mu
+  % TODO: verify formula against source image — radial adjoint of P_mu.
+\end{equation}
+and commuting all $K_\mu$'s through the $P_\mu$'s until they
+annihilate the primary state gives
+\begin{equation}
+  \|P^2|\Delta\rangle\|^2
+  = 8d\,\Delta\left(\Delta - \frac{d-2}{2}\right) .
+  % TODO: verify formula against source image — trace-descendant norm;
+  % coefficient depends on the normalisation of P^2.
+\end{equation}
+This result is central.
+
+%=============================================================
+\section*{Fully Worked Example 1: Scalar Bound}
+
+Positivity requires
+\begin{equation}
+  8d\,\Delta\left(\Delta - \frac{d-2}{2}\right) \ge 0 .
+  % TODO: verify formula against source image — positivity of the trace
+  % descendant norm.
+\end{equation}
+Assuming a nontrivial scalar, so that level one already gives
+\begin{equation}
+  \Delta > 0
+  % TODO: verify formula against source image — assumption on Delta; the
+  % identity operator with Delta = 0 is the exception.
+\end{equation}
+(the identity operator, $\Delta = 0$, is the exception: all its
+$P_\mu$ descendants vanish), we obtain
+\begin{equation}
+  \Delta - \frac{d-2}{2} \ge 0 .
+  % TODO: verify formula against source image — rearranged inequality.
+\end{equation}
+Thus
+\begin{equation}
+  \Delta \ge \frac{d-2}{2} .
+  % TODO: verify formula against source image — scalar unitarity bound.
+\end{equation}
+This is the scalar unitarity bound.
+
+%=============================================================
+\section{F.6 Meaning of Saturation}
+
+Suppose
+\begin{equation}
+  \Delta = \frac{d-2}{2} .
+  % TODO: verify formula against source image — saturation value.
+\end{equation}
+Then
+\begin{equation}
+  \|P^2|\Delta\rangle\|^2 = 0 .
+  % TODO: verify formula against source image — vanishing norm.
+\end{equation}
+Hence
+\begin{equation}
+  P^2|\Delta\rangle
+  % TODO: verify formula against source image — null descendant.
+\end{equation}
+becomes null.
+
+The representation shortens.
+
+This is exactly what happens for a free scalar field.
+
+%=============================================================
+\section*{Fully Worked Example 2: Free Scalar Saturates the Bound}
+
+For a free scalar
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2} .
+  % TODO: verify formula against source image — free scalar dimension.
+\end{equation}
+The equation of motion is
+\begin{equation}
+  \Box\phi = 0 .
+  % TODO: verify formula against source image — free scalar equation of
+  % motion.
+\end{equation}
+State-operator correspondence gives
+\begin{equation}
+  P^2|\phi\rangle = 0 .
+  % TODO: verify formula against source image — vanishing descendant.
+\end{equation}
+Thus:
+\begin{equation}
+  \|P^2|\phi\rangle\|^2 = 0 ,
+  % TODO: verify formula against source image — null norm.
+\end{equation}
+and the multiplet is short.
+
+%=============================================================
+\section{F.7 Spinning Primaries}
+
+Now consider a primary transforming in a spin-$\ell$ representation.
+
+Notation:
+\begin{equation}
+  |\Delta, \ell\rangle, \qquad
+  D|\Delta,\ell\rangle = \Delta|\Delta,\ell\rangle, \qquad
+  K_\mu|\Delta,\ell\rangle = 0 ,
+  % TODO: verify formula against source image — spinning primary notation.
+\end{equation}
+for a symmetric traceless spin-$\ell$ primary
+$\mathcal{O}_{\mu_1\cdots\mu_\ell}$.
+
+The calculation becomes more involved because Lorentz generators act
+nontrivially.
+
+%=============================================================
+\section{F.8 Level-One Descendants of a Spinning Primary}
+
+Descendants:
+\begin{equation}
+  P_\rho|\Delta,\ell\rangle .
+  % TODO: verify formula against source image — level-one descendants of a
+  % spinning primary.
+\end{equation}
+The Gram matrix now contains spin-dependent contributions from
+\begin{equation}
+  [K_\mu, P_\nu]
+  = 2\bigl(\delta_{\mu\nu} D - M_{\mu\nu}\bigr) ,
+  % TODO: verify formula against source image — source of the spin
+  % dependence in the Gram matrix.
+\end{equation}
+through the action of $M_{\mu\nu}$ on the spin indices.
+
+Diagonalization produces several eigenvalues, corresponding to the
+spin-$(\ell+1)$, spin-$(\ell-1)$ and mixed-symmetry sectors. The
+smallest eigenvalue, in the spin-$(\ell-1)$ sector, is proportional to
+$\Delta - \ell - d + 2$ and yields the unitarity bound.
+
+%=============================================================
+\section{F.9 General Unitarity Bound}
+
+The result is
+\begin{equation}
+  \Delta \ge \ell + d - 2
+  % TODO: verify formula against source image — spinning unitarity bound.
+\end{equation}
+for all symmetric traceless operators with
+\begin{equation}
+  \ell \ge 1 .
+  % TODO: verify formula against source image — range of spins.
+\end{equation}
+This is the fundamental spinning bound.
+
+%=============================================================
+\section*{Fully Worked Example 3: Vector Primary}
+
+Let
+\begin{equation}
+  V_\mu
+  % TODO: verify formula against source image — vector operator notation.
+\end{equation}
+be a vector operator. Then
+\begin{equation}
+  \ell = 1 .
+  % TODO: verify formula against source image — vector spin.
+\end{equation}
+The bound becomes
+\begin{equation}
+  \Delta \ge 1 + d - 2 = d-1 .
+  % TODO: verify formula against source image — vector bound.
+\end{equation}
+Therefore
+\begin{equation}
+  \Delta_V \ge d-1 .
+  % TODO: verify formula against source image — vector unitarity bound.
+\end{equation}
+
+%=============================================================
+\section{F.10 Conserved Currents}
+
+Conserved currents satisfy
+\begin{equation}
+  \partial^\mu J_\mu = 0 .
+  % TODO: verify formula against source image — current conservation.
+\end{equation}
+Dimension:
+\begin{equation}
+  \Delta_J = d-1 .
+  % TODO: verify formula against source image — conserved current dimension.
+\end{equation}
+Exactly the lower limit.
+
+Hence:
+\begin{equation}
+  \Delta_J = d-1 \ge d-1 ,
+  % TODO: verify formula against source image — saturation of the vector
+  % bound.
+\end{equation}
+the bound is saturated.
+
+%=============================================================
+\section*{Fully Worked Example 4: Null Descendant of a Current}
+
+The descendant
+\begin{equation}
+  P_\mu|J_\mu\rangle \qquad\text{(sum over $\mu$)}
+  % TODO: verify formula against source image — divergence descendant.
+\end{equation}
+corresponds to
+\begin{equation}
+  \partial_\mu J_\mu .
+  % TODO: verify formula against source image — divergence operator.
+\end{equation}
+Conservation gives
+\begin{equation}
+  P_\mu|J_\mu\rangle = 0 ,
+  \qquad
+  \|P_\mu|J_\mu\rangle\|^2
+  = 2d\,\bigl(\Delta_J - (d-1)\bigr) = 0 .
+  % TODO: verify formula against source image — null descendant and its
+  % norm formula.
+\end{equation}
+Thus the multiplet shortens.
+
+%=============================================================
+\section{F.11 Spin-2 Operators}
+
+Consider a spin-2 primary, $\ell = 2$:
+\begin{equation}
+  \mathcal{O}_{\mu\nu}, \qquad \ell = 2 .
+  % TODO: verify formula against source image — spin-two operator.
+\end{equation}
+The bound gives
+\begin{equation}
+  \Delta \ge 2 + d - 2 = d .
+  % TODO: verify formula against source image — spin-two bound.
+\end{equation}
+Therefore
+\begin{equation}
+  \Delta_{\ell=2} \ge d .
+  % TODO: verify formula against source image — spin-two unitarity bound.
+\end{equation}
+
+%=============================================================
+\section*{Fully Worked Example 5: Stress Tensor}
+
+The stress tensor satisfies
+\begin{equation}
+  \partial^\mu T_{\mu\nu} = 0 .
+  % TODO: verify formula against source image — stress tensor conservation.
+\end{equation}
+Dimension:
+\begin{equation}
+  \Delta_T = d .
+  % TODO: verify formula against source image — stress tensor dimension.
+\end{equation}
+Thus it saturates the spin-two bound.
+
+Again the divergence descendant $P_\mu|T_{\mu\nu}\rangle$ vanishes,
+with norm proportional to $\Delta_T - d$.
+
+%=============================================================
+\section{F.12 Summary of Important Bounds}
+
+\begin{center}
+\begin{tabular}{ll}
+  \toprule
+  \textbf{Spin} & \textbf{Unitarity Bound} \\
+  \midrule
+  Scalar ($\ell = 0$) &
+    $\displaystyle \Delta \ge \frac{d-2}{2}$
+    % TODO: verify formula against source image — scalar row of the table.
+    \\
+  Vector ($\ell = 1$) &
+    $\displaystyle \Delta \ge d-1$
+    % TODO: verify formula against source image — vector row of the table.
+    \\
+  Spin $\ell \ge 1$ &
+    $\displaystyle \Delta \ge \ell + d - 2$
+    % TODO: verify formula against source image — general spinning row.
+    \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+These are among the most important equations in all of conformal field
+theory.
+
+%=============================================================
+\section{F.13 Why Bootstrap Practitioners Love These Bounds}
+
+The bootstrap searches over possible spectra:
+\begin{equation}
+  \bigl\{\, (\Delta_i, \ell_i) \,\bigr\}_{i} .
+  % TODO: verify formula against source image — spectrum notation.
+\end{equation}
+Unitarity immediately excludes vast regions of parameter space.
+
+For example: a scalar of dimension
+\begin{equation}
+  \Delta = \frac{1}{2}
+  % TODO: verify formula against source image — example scalar dimension.
+\end{equation}
+in
+\begin{equation}
+  d = 4
+  % TODO: verify formula against source image — example spacetime dimension.
+\end{equation}
+violates
+\begin{equation}
+  \Delta \ge \frac{d-2}{2} = 1 .
+  % TODO: verify formula against source image — violated bound.
+\end{equation}
+Such an operator cannot exist in a unitary theory.
+
+%=============================================================
+\section{F.14 AdS Interpretation}
+
+In AdS/CFT, $\Delta$ is related to bulk mass.
+
+For scalars:
+\begin{equation}
+  m^2 L^2 = \Delta(\Delta - d) ,
+  % TODO: verify formula against source image — AdS mass-dimension relation.
+\end{equation}
+where $L$ is the AdS radius.
+
+The scalar unitarity bound coincides with stability conditions in AdS.
+
+Thus the CFT bound is dual to the Breitenlohner--Freedman bound,
+\begin{equation}
+  m^2 L^2 \ge -\frac{d^2}{4} ,
+  % TODO: verify formula against source image — Breitenlohner-Freedman bound.
+\end{equation}
+with the usual choice of quantization branch relating the two
+statements.
+
+%=============================================================
+\section{F.15 Long vs Short Representations}
+
+\paragraph{Long}
+\begin{equation}
+  \Delta > \Delta_{\text{bound}} .
+  % TODO: verify formula against source image — long multiplet condition.
+\end{equation}
+No null states.
+
+Infinite generic multiplet.
+
+\paragraph{Short}
+\begin{equation}
+  \Delta = \Delta_{\text{bound}} .
+  % TODO: verify formula against source image — short multiplet condition.
+\end{equation}
+Null descendant appears.
+
+Representation shortens.
+
+%=============================================================
+\section*{Fully Worked Example 6: Generic Scalar vs Free Scalar}
+
+Generic scalar:
+\begin{equation}
+  \Delta > \frac{d-2}{2} .
+  % TODO: verify formula against source image — generic scalar dimension.
+\end{equation}
+No null descendant.
+
+Long multiplet.
+
+Free scalar:
+\begin{equation}
+  \Delta = \frac{d-2}{2} .
+  % TODO: verify formula against source image — free scalar dimension.
+\end{equation}
+Null state:
+\begin{equation}
+  P^2|\phi\rangle .
+  % TODO: verify formula against source image — free scalar null state.
+\end{equation}
+Short multiplet.
+
+%=============================================================
+\section{F.16 Higher-Spin Consequences}
+
+A famous theorem states:
+
+If a CFT contains a conserved current of arbitrarily high spin,
+\begin{equation}
+  \Delta_\ell = \ell + d - 2
+  \qquad\text{for arbitrarily large } \ell ,
+  % TODO: verify formula against source image — higher-spin saturation
+  % condition.
+\end{equation}
+then the theory is essentially free.
+
+Thus saturation of higher-spin unitarity bounds is an extremely
+restrictive condition.
+
+%=============================================================
+\section{F.17 Multiplet Shortening Patterns}
+
+\begin{center}
+\begin{tabular}{ll}
+  \toprule
+  \textbf{Operator} & \textbf{Dimension} \\
+  \midrule
+  Free scalar &
+    $\displaystyle \Delta_\phi = \frac{d-2}{2}$
+    % TODO: verify formula against source image — free scalar dimension.
+    \\
+  Conserved current &
+    $\displaystyle \Delta_J = d-1$
+    % TODO: verify formula against source image — current dimension.
+    \\
+  Stress tensor &
+    $\displaystyle \Delta_T = d$
+    % TODO: verify formula against source image — stress tensor dimension.
+    \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+These all sit exactly at unitarity thresholds.
+
+%=============================================================
+\section{Exercise Set F.1: Basic Exercises}
+
+\paragraph{Exercise 1}
+Determine the scalar unitarity bound in
+\begin{equation}
+  d = 2 .
+  % TODO: verify formula against source image — spacetime dimension in
+  % the exercise.
+\end{equation}
+
+\textbf{Solution}
+\begin{equation}
+  \Delta \ge \frac{d-2}{2} = \frac{2-2}{2} = 0 .
+  % TODO: verify formula against source image — bound computation.
+\end{equation}
+Thus
+\begin{equation}
+  \Delta \ge 0 .
+  % TODO: verify formula against source image — resulting bound.
+\end{equation}
+
+\paragraph{Exercise 2}
+Determine the scalar unitarity bound in
+\begin{equation}
+  d = 4 .
+  % TODO: verify formula against source image — spacetime dimension in
+  % the exercise.
+\end{equation}
+
+\textbf{Solution}
+\begin{equation}
+  \Delta \ge \frac{4-2}{2} = 1 .
+  % TODO: verify formula against source image — resulting bound.
+\end{equation}
+
+\paragraph{Exercise 3}
+Determine the scalar unitarity bound in
+\begin{equation}
+  d = 3 .
+  % TODO: verify formula against source image — spacetime dimension in
+  % the exercise.
+\end{equation}
+
+\textbf{Solution}
+\begin{equation}
+  \Delta \ge \frac{3-2}{2} = \frac{1}{2} .
+  % TODO: verify formula against source image — resulting bound.
+\end{equation}
+
+%=============================================================
+\section{Exercise Set F.2: Vector Operators}
+
+\paragraph{Exercise 4}
+Calculate the vector bound in four dimensions.
+
+\textbf{Solution}
+\begin{equation}
+  \Delta \ge \ell + d - 2 .
+  % TODO: verify formula against source image — spinning bound.
+\end{equation}
+For $\ell = 1$ and $d = 4$ we obtain
+\begin{equation}
+  \Delta_V \ge 1 + 4 - 2 = 3 .
+  % TODO: verify formula against source image — vector bound in d = 4.
+\end{equation}
+
+\paragraph{Exercise 5}
+Show that a conserved current saturates this bound.
+
+\textbf{Solution}
+Current dimension:
+\begin{equation}
+  \Delta_J = d-1 .
+  % TODO: verify formula against source image — current dimension.
+\end{equation}
+For $d = 4$:
+\begin{equation}
+  \Delta_J = 3 ,
+  % TODO: verify formula against source image — current dimension in d = 4.
+\end{equation}
+exactly equal to the bound.
+
+%=============================================================
+\section{Exercise Set F.3: Stress Tensor}
+
+\paragraph{Exercise 6}
+Compute the unitarity bound for spin two.
+
+\textbf{Solution}
+Set $\ell = 2$. Then
+\begin{equation}
+  \Delta \ge 2 + d - 2 = d .
+  % TODO: verify formula against source image — spin-two bound.
+\end{equation}
+Thus
+\begin{equation}
+  \Delta_{\ell=2} \ge d .
+  % TODO: verify formula against source image — resulting bound.
+\end{equation}
+
+\paragraph{Exercise 7}
+Show that the stress tensor saturates this bound.
+
+\textbf{Solution}
+\begin{equation}
+  \Delta_T = d ,
+  % TODO: verify formula against source image — stress tensor dimension.
+\end{equation}
+hence the bound is saturated.
+
+%=============================================================
+\section{Exercise Set F.4: Intermediate Exercises}
+
+\paragraph{Exercise 8}
+A scalar in $d = 4$ has dimension
+\begin{equation}
+  \Delta = \frac{1}{2} .
+  % TODO: verify formula against source image — scalar dimension in the
+  % exercise.
+\end{equation}
+Can it appear in a unitary CFT?
+
+\textbf{Solution}
+Bound:
+\begin{equation}
+  \Delta \ge 1 .
+  % TODO: verify formula against source image — scalar bound in d = 4.
+\end{equation}
+Since
+\begin{equation}
+  \frac{1}{2} < 1 ,
+  % TODO: verify formula against source image — comparison with the bound.
+\end{equation}
+the operator is forbidden.
+
+\paragraph{Exercise 9}
+A vector in $d = 2$ has dimension
+\begin{equation}
+  \Delta = \frac{1}{2} .
+  % TODO: verify formula against source image — vector dimension and
+  % spacetime dimension in the exercise.
+\end{equation}
+Can it appear in a unitary CFT?
+
+\textbf{Solution}
+Bound:
+\begin{equation}
+  \Delta_V \ge d-1 = 1 .
+  % TODO: verify formula against source image — vector bound in the
+  % exercise dimension.
+\end{equation}
+Since
+\begin{equation}
+  \frac{1}{2} < 1 ,
+  % TODO: verify formula against source image — comparison with the bound.
+\end{equation}
+this representation is forbidden.
+
+%=============================================================
+\section{Exercise Set F.5: Advanced Exercises}
+
+\paragraph{Exercise 10}
+Derive the norm of the trace descendant
+\begin{equation}
+  P^2|\Delta\rangle .
+  % TODO: verify formula against source image — trace descendant.
+\end{equation}
+
+\textbf{Solution Sketch}
+Repeatedly commute the $K_\mu$'s through the translation generators
+until they annihilate the primary.
+
+The final result is
+\begin{equation}
+  \|P^2|\Delta\rangle\|^2
+  = 8d\,\Delta\left(\Delta - \frac{d-2}{2}\right) .
+  % TODO: verify formula against source image — trace-descendant norm;
+  % coefficient depends on the normalisation of P^2.
+\end{equation}
+
+\paragraph{Exercise 11}
+Show that the Gram matrix acquires a zero eigenvalue when
+\begin{equation}
+  \Delta = \frac{d-2}{2} .
+  % TODO: verify formula against source image — saturation value.
+\end{equation}
+
+\textbf{Solution}
+Substitute into the norm formula:
+\begin{equation}
+  \|P^2|\Delta\rangle\|^2
+  = 8d\,\Delta\left(\Delta - \frac{d-2}{2}\right)
+  \Big|_{\Delta = (d-2)/2} = 0 .
+  % TODO: verify formula against source image — vanishing norm at
+  % saturation.
+\end{equation}
+The descendant becomes null.
+
+%=============================================================
+\section{Research-Level Problems}
+
+\paragraph{Problem 12}
+Derive the spinning unitarity bound from full level-one Gram matrix
+diagonalization.
+
+\paragraph{Problem 13}
+Classify all shortened representations of the bosonic conformal algebra.
+
+\paragraph{Problem 14}
+Derive the relationship between unitarity bounds and the poles of
+conformal blocks.
+
+\paragraph{Problem 15}
+Show explicitly how positivity of descendant norms leads to the
+positivity constraints used in modern numerical bootstrap calculations.
+
+%=============================================================
+\section{Summary}
+
+Unitarity requires all descendant norms to be nonnegative.
+
+The resulting constraints are:
+\begin{equation}
+  \Delta \ge \frac{d-2}{2}
+  \qquad\text{(scalar, nontrivial)}
+  % TODO: verify formula against source image — scalar bound.
+\end{equation}
+and
+\begin{equation}
+  \Delta \ge \ell + d - 2
+  \qquad\text{(spin $\ell \ge 1$)} .
+  % TODO: verify formula against source image — spinning bound.
+\end{equation}
+These bounds are saturated by:
+\begin{itemize}
+  \item Free scalars
+  \item Conserved currents
+  \item Stress tensors
+\end{itemize}
+and saturation produces shortened representations through the appearance
+of null states.
+
+These results form the bridge between representation theory and the
+conformal bootstrap. The next appendix studies these shortened
+representations in depth through conserved currents, stress tensors,
+and higher-spin symmetries.
+
+\end{document}

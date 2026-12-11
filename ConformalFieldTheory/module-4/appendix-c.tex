@@ -1,0 +1,1030 @@
+%=============================================================
+%  APPENDIX C: Highest-Weight Representations and Verma
+%              Modules of the Conformal Algebra
+%  Source: Gmail, "module 4 - appendix C", 11 Dec 2026,
+%  Diego Bragato
+%  Note: every formula in the source mail is an inline image;
+%  all formulas below are reconstructed from context and
+%  standard CFT representation theory, in radial-quantization
+%  conventions (D hermitian, eigenvalue Delta, P raising,
+%  K lowering), and each carries a TODO to verify it against
+%  the source image, including i-factors and signs relative
+%  to the Lorentzian i-commutator conventions of Module 1.
+%=============================================================
+\documentclass[11pt,a4paper]{article}
+\input{../preamble.tex}
+
+\hypersetup{pdftitle={CFT Module 4 --- Appendix C: Highest-Weight Representations and Verma Modules}}
+\renewcommand{\cftModule}{Module 4, Appendix C}
+
+\begin{document}
+
+\title{Appendix C\\ \large Highest-Weight Representations and Verma Modules of the Conformal Algebra}
+\author{Diego Bragato}
+\date{December 2026}
+\maketitle
+
+\section{Position Within the Course}
+
+Appendices A and B established:
+\begin{equation}
+  H_{\mathrm{cyl}} = D
+  % TODO: verify formula against source image — statement
+  % established in Appendix A, reconstructed as the radial
+  % Hamiltonian equalling the dilatation operator.
+\end{equation}
+and
+\begin{equation}
+  \ket{\mathcal{O}} = \mathcal{O}(0)\ket{0} .
+  % TODO: verify formula against source image — statement
+  % established in Appendix B, reconstructed as the
+  % state--operator correspondence.
+\end{equation}
+The next question is:
+
+What do the allowed states of a conformal field theory look like?
+
+The answer is remarkably similar to the quantum mechanics of angular
+momentum.
+
+Just as $\mathfrak{su}(2)$ representations are built from
+highest-weight states, conformal representations are built from
+\textbf{primary states}.
+% TODO: verify formula against source image — inline algebra name,
+% reconstructed as su(2).
+
+This appendix develops the representation theory of the conformal
+algebra from first principles.
+
+%=============================================================
+\section{Learning Objectives}
+
+After completing this appendix, students should be able to:
+\begin{enumerate}
+  \item Define highest-weight states.
+  \item Construct conformal Verma modules.
+  \item Derive descendant towers.
+  \item Understand the role of $P_\mu$ and $K_\mu$ as raising and
+    lowering operators.
+    % TODO: verify formula against source image — inline raising
+    % and lowering operators, reconstructed as P_mu and K_mu.
+  \item Compute levels and grading.
+  \item Construct scalar and spinning multiplets.
+  \item Understand irreducible representations.
+  \item Interpret null states geometrically.
+  \item Understand how conformal blocks arise from representations.
+\end{enumerate}
+
+%=============================================================
+\section{Prerequisites}
+
+\textbf{Mathematics}
+\begin{itemize}
+  \item Linear algebra
+  \item Lie algebras
+  \item Representation theory of $\mathfrak{su}(2)$
+    % TODO: verify formula against source image — inline algebra
+    % name, reconstructed as su(2).
+  \item Eigenvalue problems
+\end{itemize}
+
+\textbf{Physics}
+\begin{itemize}
+  \item Radial quantization
+  \item State-operator correspondence
+  \item Conformal algebra
+\end{itemize}
+
+Students should already know:
+\begin{equation}
+  [D, P_\mu] = P_\mu ,
+  % TODO: verify formula against source image — prerequisite
+  % commutator, reconstructed in radial-quantization conventions;
+  % check i-factor against the source.
+\end{equation}
+\begin{equation}
+  [D, K_\mu] = -K_\mu ,
+  % TODO: verify formula against source image — prerequisite
+  % commutator, reconstructed in radial-quantization conventions;
+  % check i-factor against the source.
+\end{equation}
+\begin{equation}
+  [K_\mu, P_\nu] = 2\bigl(\delta_{\mu\nu} D - M_{\mu\nu}\bigr) .
+  % TODO: verify formula against source image — prerequisite
+  % commutator, reconstructed in radial-quantization conventions;
+  % check sign, index placement, delta vs eta, and i-factor.
+\end{equation}
+
+%=============================================================
+\section{C.1 Review: Highest-Weight States in $\mathfrak{su}(2)$}
+% TODO: verify formula against source image — algebra in the
+% section heading, reconstructed as su(2).
+
+Before studying conformal symmetry, recall angular momentum.
+
+Generators:
+\begin{equation}
+  J_i , \qquad i = 1, 2, 3,
+  \qquad\text{or}\qquad J_z,\ J_+,\ J_- .
+  % TODO: verify formula against source image — angular momentum
+  % generators, reconstructed in Cartesian and ladder bases.
+\end{equation}
+
+Commutators:
+\begin{equation}
+  [J_i, J_j] = i\epsilon_{ijk} J_k ,
+  \qquad
+  [J_z, J_\pm] = \pm J_\pm ,
+  \qquad
+  [J_+, J_-] = 2J_z .
+  % TODO: verify formula against source image — angular momentum
+  % commutators, reconstructed in standard conventions.
+\end{equation}
+
+Highest-weight state:
+\begin{equation}
+  J_+ \ket{j, j} = 0 ,
+  \qquad
+  J_z \ket{j, j} = j \ket{j, j} .
+  % TODO: verify formula against source image — highest-weight
+  % conditions for angular momentum.
+\end{equation}
+
+All states are obtained by acting repeatedly with $J_-$.
+% TODO: verify formula against source image — inline lowering
+% operator, reconstructed as J_-.
+
+Example:
+\begin{equation}
+  \ket{j, m} \propto (J_-)^{j-m} \ket{j, j} ,
+  \qquad m = j, j-1, \ldots, -j .
+  % TODO: verify formula against source image — descendant
+  % construction and normalisation factor omitted here.
+\end{equation}
+
+\subsection*{Key Idea}
+
+One state generates an entire representation.
+
+Exactly the same philosophy applies to CFT.
+
+%=============================================================
+\section{C.2 Highest-Weight Structure of the Conformal Algebra}
+
+Recall
+\begin{equation}
+  [D, P_\mu] = P_\mu
+  % TODO: verify formula against source image — dilatation--
+  % momentum commutator; check i-factor against the source.
+\end{equation}
+and
+\begin{equation}
+  [D, K_\mu] = -K_\mu .
+  % TODO: verify formula against source image — dilatation--
+  % special-conformal commutator; check i-factor.
+\end{equation}
+Thus:
+\begin{itemize}
+  \item $P_\mu$ raises dimension.
+    % TODO: verify formula against source image — inline raising
+    % operator, reconstructed as P_mu.
+  \item $K_\mu$ lowers dimension.
+    % TODO: verify formula against source image — inline lowering
+    % operator, reconstructed as K_mu.
+\end{itemize}
+
+The dilatation operator $D$ plays the role of $J_z$.
+% TODO: verify formula against source image — inline operators
+% in the analogy, reconstructed as D and J_z.
+
+The analogy is:
+
+\begin{center}
+\begin{tabular}{ll}
+  \toprule
+  \textbf{Angular Momentum} & \textbf{CFT} \\
+  \midrule
+  $J_z$ & $D$ \\
+  $J_-$ & $P_\mu$ \\
+  $J_+$ & $K_\mu$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+% TODO: verify formula against source image — entries of the
+% analogy table, reconstructed as J_z/D, J_-/P_mu, J_+/K_mu.
+
+%=============================================================
+\section{C.3 Definition of a Primary State}
+
+A primary state satisfies
+\begin{equation}
+  K_\mu \ket{\mathcal{O}} = 0
+  \qquad \text{for all } \mu
+  % TODO: verify formula against source image — primary-state
+  % annihilation condition.
+\end{equation}
+and
+\begin{equation}
+  D \ket{\mathcal{O}} = \Delta \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — dilatation
+  % eigenvalue equation; check i-factor/convention.
+\end{equation}
+
+The number $\Delta$ is the scaling dimension.
+% TODO: verify formula against source image — inline symbol for
+% the scaling dimension, reconstructed as Delta.
+
+\subsection*{Interpretation}
+
+A primary cannot be lowered any further.
+
+It is the highest-weight state of the representation.
+
+%=============================================================
+\section{C.4 Spin Labels}
+
+The state must also transform under rotations.
+
+Therefore:
+\begin{equation}
+  M_{\mu\nu} \ket{\Delta, \ell}
+  \ \text{acts within the spin-}\ell
+  \ \text{representation of the rotation group.}
+  % TODO: verify formula against source image — rotation action
+  % on the primary state, reconstructed qualitatively; check the
+  % exact form (generators, indices, i-factors) in the source.
+\end{equation}
+
+The representation is labelled by
+\begin{equation}
+  (\Delta, \ell) ,
+  \qquad\text{i.e. the primary state } \ket{\Delta, \ell} ,
+  % TODO: verify formula against source image — representation
+  % labels, reconstructed as (Delta, ell).
+\end{equation}
+where
+\begin{itemize}
+  \item $\Delta =$ scaling dimension
+    % TODO: verify formula against source image — inline symbol
+    % for the scaling dimension, reconstructed as Delta.
+  \item $\ell =$ spin
+    % TODO: verify formula against source image — inline symbol
+    % for the spin, reconstructed as ell.
+\end{itemize}
+
+For scalars:
+\begin{equation}
+  \ell = 0 .
+  % TODO: verify formula against source image — scalar spin label.
+\end{equation}
+
+For vectors:
+\begin{equation}
+  \ell = 1 .
+  % TODO: verify formula against source image — vector spin label.
+\end{equation}
+
+For the stress tensor:
+\begin{equation}
+  \ell = 2 , \qquad \Delta = d .
+  % TODO: verify formula against source image — stress-tensor
+  % labels, reconstructed as spin 2 and dimension d.
+\end{equation}
+
+%=============================================================
+\section{C.5 First Descendants}
+
+Act with $P_\mu$.
+% TODO: verify formula against source image — inline operator
+% acted with, reconstructed as P_mu.
+
+Define
+\begin{equation}
+  \ket{\partial_\mu \mathcal{O}} = P_\mu \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — first descendant
+  % definition; check i-factor in the derivative correspondence.
+\end{equation}
+
+Using
+\begin{equation}
+  [D, P_\mu] = P_\mu ,
+  % TODO: verify formula against source image — commutator used
+  % in the derivation; check i-factor against the source.
+\end{equation}
+we have
+\begin{equation}
+  D\, P_\mu \ket{\mathcal{O}}
+  = (\Delta + 1)\, P_\mu \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — eigenvalue
+  % equation for the first descendant.
+\end{equation}
+
+Hence the descendant has dimension
+\begin{equation}
+  \Delta + 1 .
+  % TODO: verify formula against source image — first-descendant
+  % scaling dimension.
+\end{equation}
+
+\subsection*{Fully Worked Example 1: First Descendant of a Free Scalar}
+
+Primary:
+\begin{equation}
+  \ket{\phi}
+  % TODO: verify formula against source image — free-scalar
+  % primary state.
+\end{equation}
+
+Dimension:
+\begin{equation}
+  \Delta_\phi = \frac{d-2}{2} .
+  % TODO: verify formula against source image — free-scalar
+  % scaling dimension.
+\end{equation}
+
+Act once:
+\begin{equation}
+  P_\mu \ket{\phi}
+  % TODO: verify formula against source image — first descendant
+  % of the free scalar.
+\end{equation}
+
+Dimension:
+\begin{equation}
+  \Delta_\phi + 1 = \frac{d}{2} .
+  % TODO: verify formula against source image — dimension of the
+  % first descendant of the free scalar.
+\end{equation}
+
+Corresponding operator:
+\begin{equation}
+  \partial_\mu \phi(x)
+  % TODO: verify formula against source image — operator
+  % corresponding to the first descendant.
+\end{equation}
+
+Thus
+\begin{equation}
+  P_\mu \ket{\phi} = \ket{\partial_\mu \phi} .
+  % TODO: verify formula against source image — state--operator
+  % identification of the first descendant; check i-factor.
+\end{equation}
+
+%=============================================================
+\section{C.6 Second Descendants}
+
+Act twice:
+\begin{equation}
+  P_\mu P_\nu \ket{\mathcal{O}}
+  % TODO: verify formula against source image — second
+  % descendant state.
+\end{equation}
+
+Using the commutator twice:
+\begin{equation}
+  D\, P_\mu P_\nu \ket{\mathcal{O}}
+  = (\Delta + 2)\, P_\mu P_\nu \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — eigenvalue
+  % equation for the second descendant.
+\end{equation}
+
+Thus level-two descendants have scaling dimension
+\begin{equation}
+  \Delta + 2 .
+  % TODO: verify formula against source image — level-two
+  % scaling dimension.
+\end{equation}
+
+\subsection*{Fully Worked Example 2: Level-Two Scalar Descendants}
+
+Take
+\begin{equation}
+  \ket{\phi} .
+  % TODO: verify formula against source image — scalar primary
+  % state taken in the example.
+\end{equation}
+
+Possible level-two states:
+\begin{equation}
+  P_\mu P_\nu \ket{\phi}
+  % TODO: verify formula against source image — level-two scalar
+  % descendant states.
+\end{equation}
+
+Operator language:
+\begin{equation}
+  \partial_\mu \partial_\nu \phi(x)
+  % TODO: verify formula against source image — operator form of
+  % the level-two scalar descendants; check i-factors.
+\end{equation}
+
+Dimension:
+\begin{equation}
+  \Delta_\phi + 2 = \frac{d+2}{2} .
+  % TODO: verify formula against source image — dimension of the
+  % level-two scalar descendants.
+\end{equation}
+
+%=============================================================
+\section{C.7 Definition of Level}
+
+The number of $P_\mu$-operators applied defines the level.
+% TODO: verify formula against source image — inline operator
+% counted by the level, reconstructed as P_mu.
+
+\begin{center}
+\begin{tabular}{ll}
+  \toprule
+  \textbf{Level} & \textbf{State} \\
+  \midrule
+  0 & $\ket{\mathcal{O}}$ \\
+  1 & $P_\mu \ket{\mathcal{O}}$ \\
+  2 & $P_\mu P_\nu \ket{\mathcal{O}}$ \\
+  3 & $P_\mu P_\nu P_\rho \ket{\mathcal{O}}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+% TODO: verify formula against source image — states in the level
+% table, reconstructed from the partially legible source table.
+
+A level-$n$ state has dimension
+% TODO: verify formula against source image — inline level index,
+% reconstructed as n.
+\begin{equation}
+  \Delta + n .
+  % TODO: verify formula against source image — scaling dimension
+  % of a level-n descendant.
+\end{equation}
+
+%=============================================================
+\section{C.8 Conformal Multiplets}
+
+The full representation generated from a primary is
+\begin{equation}
+  \ket{\mathcal{O}}
+  % TODO: verify formula against source image — level-zero entry
+  % of the multiplet tower.
+\end{equation}
+\begin{equation}
+  P_\mu \ket{\mathcal{O}}
+  % TODO: verify formula against source image — level-one entry
+  % of the multiplet tower.
+\end{equation}
+\begin{equation}
+  P_\mu P_\nu \ket{\mathcal{O}}
+  % TODO: verify formula against source image — level-two entry
+  % of the multiplet tower.
+\end{equation}
+\begin{equation}
+  \vdots
+  % TODO: verify formula against source image — continuation of
+  % the multiplet tower, reconstructed as vertical dots.
+\end{equation}
+
+This collection is called a \textbf{conformal multiplet}.
+% TODO: verify formula against source image — name/symbol of the
+% collection, reconstructed as the words "conformal multiplet";
+% check whether the source gives a symbol such as M_{Delta,ell}.
+
+%=============================================================
+\section{C.9 Verma Modules}
+
+Mathematically, the descendant tower is called a Verma module.
+
+Definition:
+\begin{equation}
+  V_{\Delta, \ell}
+  = \operatorname{span}\bigl\{
+      P_{\mu_1} \cdots P_{\mu_n} \ket{\Delta, \ell}
+      \;:\; n = 0, 1, 2, \ldots
+    \bigr\} .
+  % TODO: verify formula against source image — definition of the
+  % Verma module and its notation.
+\end{equation}
+
+The Verma module contains all descendants.
+
+%=============================================================
+\section{C.10 Why Verma Modules Are Reducible}
+
+Not all descendants are independent.
+
+Example:
+\begin{equation}
+  P^2 \ket{\phi} = 0 ,
+  \qquad P^2 \equiv P_\mu P^\mu .
+  % TODO: verify formula against source image — null descendant
+  % of the free scalar and definition of P^2; check sign/metric.
+\end{equation}
+
+For a free scalar
+\begin{equation}
+  \Box \phi = 0 .
+  % TODO: verify formula against source image — free-scalar
+  % equation of motion; check sign convention for the Laplacian.
+\end{equation}
+
+Hence
+\begin{equation}
+  \bigl\lVert P^2 \ket{\phi} \bigr\rVert = 0 .
+  % TODO: verify formula against source image — vanishing norm of
+  % the null descendant.
+\end{equation}
+
+This state has zero norm.
+
+Such states are called null states.
+
+\subsection*{Fully Worked Example 3: Null State of a Free Scalar}
+
+Equation of motion:
+\begin{equation}
+  \Box \phi = 0 .
+  % TODO: verify formula against source image — free-scalar
+  % equation of motion; check sign convention for the Laplacian.
+\end{equation}
+
+State-operator correspondence gives
+\begin{equation}
+  \ket{\Box \phi} = 0 .
+  % TODO: verify formula against source image — state corresponding
+  % to the equation-of-motion operator.
+\end{equation}
+
+Equivalently
+\begin{equation}
+  P^2 \ket{\phi} = 0 .
+  % TODO: verify formula against source image — null condition in
+  % descendant language; check sign/metric in P^2.
+\end{equation}
+
+Therefore
+\begin{equation}
+  P^2 \ket{\phi} \ \text{is a null state.}
+  % TODO: verify formula against source image — conclusion of the
+  % example, reconstructed as the null-state statement.
+\end{equation}
+
+The Verma module contains redundancies.
+
+%=============================================================
+\section{C.11 Irreducible Multiplets}
+
+Physical representations are obtained by quotienting out null states.
+
+Symbolically:
+\begin{equation}
+  \mathcal{H}_{\Delta, \ell}
+  = V_{\Delta, \ell} \,/\, \mathcal{N} ,
+  % TODO: verify formula against source image — quotient of the
+  % Verma module by the null submodule and its notation.
+\end{equation}
+where $\mathcal{N}$ is the submodule generated by the null states.
+% TODO: verify formula against source image — inline symbol for
+% the null submodule, reconstructed as N.
+
+This produces an irreducible representation.
+
+%=============================================================
+\section{C.12 Scalar Multiplet Structure}
+
+For a generic scalar:
+
+Level 0
+\begin{equation}
+  \ket{\phi}
+  % TODO: verify formula against source image — level-zero scalar
+  % multiplet entry; check whether the source uses phi or O.
+\end{equation}
+
+Level 1
+\begin{equation}
+  P_\mu \ket{\phi}
+  % TODO: verify formula against source image — level-one scalar
+  % multiplet entry.
+\end{equation}
+
+Level 2
+\begin{equation}
+  P_\mu P_\nu \ket{\phi}
+  % TODO: verify formula against source image — level-two scalar
+  % multiplet entry.
+\end{equation}
+
+Level 3
+\begin{equation}
+  P_\mu P_\nu P_\rho \ket{\phi}
+  % TODO: verify formula against source image — level-three scalar
+  % multiplet entry.
+\end{equation}
+
+And so on.
+
+\subsection*{Fully Worked Example 4: Counting Level-One Descendants}
+
+Suppose
+\begin{equation}
+  d = 4 .
+  % TODO: verify formula against source image — spacetime
+  % dimension assumed in the counting example.
+\end{equation}
+
+Then $P_\mu$ has four independent components.
+% TODO: verify formula against source image — inline operator
+% whose components are counted, reconstructed as P_mu.
+
+Therefore:
+\begin{equation}
+  N_1 = 4 .
+  % TODO: verify formula against source image — number of
+  % level-one descendants and its notation.
+\end{equation}
+
+\subsection*{Fully Worked Example 5: Counting Level-Two Descendants}
+
+States:
+\begin{equation}
+  P_\mu P_\nu \ket{\mathcal{O}}
+  % TODO: verify formula against source image — level-two states
+  % being counted.
+\end{equation}
+
+Since
+\begin{equation}
+  [P_\mu, P_\nu] = 0 ,
+  % TODO: verify formula against source image — commutativity of
+  % the momentum generators.
+\end{equation}
+the indices are symmetric.
+
+Number of symmetric rank-two tensors in $d$ dimensions:
+% TODO: verify formula against source image — inline dimension
+% symbol, reconstructed as d.
+\begin{equation}
+  \frac{d(d+1)}{2} .
+  % TODO: verify formula against source image — count of symmetric
+  % rank-two tensors in d dimensions.
+\end{equation}
+
+Thus
+\begin{equation}
+  N_2 = \frac{d(d+1)}{2} .
+  % TODO: verify formula against source image — number of
+  % level-two descendants and its notation.
+\end{equation}
+
+For $d = 4$:
+% TODO: verify formula against source image — inline dimension
+% value, reconstructed as d = 4.
+\begin{equation}
+  N_2 = 10 .
+  % TODO: verify formula against source image — level-two count
+  % in four dimensions.
+\end{equation}
+
+%=============================================================
+\section{C.13 Spinning Primaries}
+
+For spin greater than zero:
+\begin{equation}
+  \ket{\Delta, \ell} , \qquad \ell > 0 .
+  % TODO: verify formula against source image — spinning primary
+  % state and spin condition.
+\end{equation}
+
+Example:
+
+Current
+\begin{equation}
+  J_\mu , \qquad \Delta = d-1 , \quad \ell = 1 .
+  % TODO: verify formula against source image — conserved-current
+  % labels, reconstructed as dimension d-1 and spin 1.
+\end{equation}
+
+Stress tensor
+\begin{equation}
+  T_{\mu\nu} , \qquad \Delta = d , \quad \ell = 2 .
+  % TODO: verify formula against source image — stress-tensor
+  % labels, reconstructed as dimension d and spin 2.
+\end{equation}
+
+The multiplet construction remains identical.
+
+\subsection*{Fully Worked Example 6: Conserved Current Multiplet}
+
+Primary:
+\begin{equation}
+  J_\mu
+  % TODO: verify formula against source image — conserved-current
+  % primary in the example.
+\end{equation}
+
+Dimension:
+\begin{equation}
+  \Delta_J = d-1 .
+  % TODO: verify formula against source image — conserved-current
+  % scaling dimension.
+\end{equation}
+
+Level-one descendant:
+\begin{equation}
+  P^\mu \ket{J_\mu}
+  % TODO: verify formula against source image — contracted
+  % level-one descendant of the current; check index position.
+\end{equation}
+
+Conservation law:
+\begin{equation}
+  \partial^\mu J_\mu = 0 .
+  % TODO: verify formula against source image — current
+  % conservation law; check index position/sign.
+\end{equation}
+
+Hence the descendant vanishes.
+
+The multiplet shortens.
+
+%=============================================================
+\section{C.14 Long and Short Multiplets}
+
+\textbf{Long Multiplets}
+
+No null states.
+
+Infinite tower of descendants.
+
+\textbf{Short Multiplets}
+
+Contain null descendants.
+
+Examples:
+\begin{itemize}
+  \item Free scalar
+  \item Conserved currents
+  \item Stress tensor
+\end{itemize}
+
+%=============================================================
+\section{C.15 Character of a Multiplet}
+
+The level decomposition may be encoded in
+\begin{equation}
+  \chi_{\Delta, \ell}(q)
+  = \sum_{n=0}^{\infty} N_n\, q^{\Delta + n} ,
+  % TODO: verify formula against source image — character of the
+  % multiplet, its notation, and the fugacity variable.
+\end{equation}
+where $N_n$ counts descendants at level $n$.
+% TODO: verify formula against source image — inline symbols for
+% the level-n descendant count and the level, reconstructed as
+% N_n and n.
+
+Characters become useful later for counting states and conformal
+blocks.
+
+%=============================================================
+\section{Exercise Set C.1: Basic Exercises}
+
+\subsection*{Exercise 1}
+
+Show that $P_\mu$ raises scaling dimension by one unit.
+% TODO: verify formula against source image — inline operator in
+% the exercise statement, reconstructed as P_mu.
+
+\textbf{Solution}
+
+Using
+\begin{equation}
+  [D, P_\mu] = P_\mu
+  % TODO: verify formula against source image — commutator used
+  % in the solution; check i-factor against the source.
+\end{equation}
+and
+\begin{equation}
+  D \ket{\mathcal{O}} = \Delta \ket{\mathcal{O}} ,
+  % TODO: verify formula against source image — primary
+  % eigenvalue equation used in the solution.
+\end{equation}
+we find
+\begin{equation}
+  D\, P_\mu \ket{\mathcal{O}}
+  = (\Delta + 1)\, P_\mu \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — descendant
+  % eigenvalue equation concluding the solution.
+\end{equation}
+
+\subsection*{Exercise 2}
+
+Show that a primary is annihilated by all $K_\mu$.
+% TODO: verify formula against source image — inline operators in
+% the exercise statement, reconstructed as K_mu.
+
+\textbf{Solution}
+
+This is the definition:
+\begin{equation}
+  K_\mu \ket{\mathcal{O}} = 0
+  \qquad \text{for all } \mu .
+  % TODO: verify formula against source image — primary-state
+  % definition restated in the solution.
+\end{equation}
+
+The analogy is with a highest-weight state in $\mathfrak{su}(2)$.
+% TODO: verify formula against source image — inline algebra
+% name, reconstructed as su(2).
+
+%=============================================================
+\section{Exercise Set C.2: Intermediate Exercises}
+
+\subsection*{Exercise 3}
+
+Determine the dimensions of the first three descendants of a scalar
+primary of dimension $\Delta$.
+% TODO: verify formula against source image — inline dimension
+% in the exercise statement, reconstructed as a generic Delta;
+% check whether the source gives a specific value.
+
+\textbf{Solution}
+
+Primary:
+\begin{equation}
+  \Delta
+  % TODO: verify formula against source image — primary dimension
+  % in the solution.
+\end{equation}
+
+First descendant:
+\begin{equation}
+  \Delta + 1
+  % TODO: verify formula against source image — first-descendant
+  % dimension in the solution.
+\end{equation}
+
+Second:
+\begin{equation}
+  \Delta + 2
+  % TODO: verify formula against source image — second-descendant
+  % dimension in the solution.
+\end{equation}
+
+Third:
+\begin{equation}
+  \Delta + 3
+  % TODO: verify formula against source image — third-descendant
+  % dimension in the solution.
+\end{equation}
+
+\subsection*{Exercise 4}
+
+Calculate the number of level-two descendants in $d = 3$.
+% TODO: verify formula against source image — inline dimension
+% value in the exercise statement, reconstructed as d = 3; this
+% value is a guess and must be checked against the source.
+
+\textbf{Solution}
+
+Formula:
+\begin{equation}
+  N_2 = \frac{d(d+1)}{2} .
+  % TODO: verify formula against source image — level-two counting
+  % formula used in the solution.
+\end{equation}
+
+Substitute:
+\begin{equation}
+  N_2 = \frac{3 \cdot 4}{2} .
+  % TODO: verify formula against source image — substitution step,
+  % following the guessed dimension d = 3.
+\end{equation}
+
+Hence
+\begin{equation}
+  N_2 = 6 .
+  % TODO: verify formula against source image — final count,
+  % following the guessed dimension d = 3.
+\end{equation}
+
+%=============================================================
+\section{Exercise Set C.3: Advanced Exercises}
+
+\subsection*{Exercise 5}
+
+Construct the Verma module up to level three for a scalar primary.
+
+\textbf{Solution}
+
+Level 0:
+\begin{equation}
+  \ket{\phi}
+  % TODO: verify formula against source image — level-zero entry
+  % of the scalar Verma module; check phi vs O in the source.
+\end{equation}
+
+Level 1:
+\begin{equation}
+  P_\mu \ket{\phi}
+  % TODO: verify formula against source image — level-one entry
+  % of the scalar Verma module.
+\end{equation}
+
+Level 2:
+\begin{equation}
+  P_\mu P_\nu \ket{\phi}
+  % TODO: verify formula against source image — level-two entry
+  % of the scalar Verma module.
+\end{equation}
+
+Level 3:
+\begin{equation}
+  P_\mu P_\nu P_\rho \ket{\phi}
+  % TODO: verify formula against source image — level-three entry
+  % of the scalar Verma module.
+\end{equation}
+
+\subsection*{Exercise 6}
+
+Show that
+\begin{equation}
+  [P_\mu, P_\nu] = 0
+  % TODO: verify formula against source image — commutator in the
+  % exercise statement.
+\end{equation}
+implies symmetric descendant tensors.
+
+\textbf{Solution}
+
+Interchanging $\mu$ and $\nu$ changes nothing:
+% TODO: verify formula against source image — inline indices
+% interchanged in the solution, reconstructed as mu and nu.
+\begin{equation}
+  P_\mu P_\nu \ket{\mathcal{O}}
+  = P_\nu P_\mu \ket{\mathcal{O}} .
+  % TODO: verify formula against source image — symmetry of the
+  % level-two descendant under index exchange.
+\end{equation}
+
+Hence only symmetric combinations survive.
+
+%=============================================================
+\section{Exercise Set C.4: Research-Level Problems}
+
+\subsection*{Problem 7}
+
+Derive the character of a scalar Verma module in arbitrary dimension.
+
+\subsection*{Problem 8}
+
+Show how shortening appears in the free scalar representation.
+
+\subsection*{Problem 9}
+
+Derive the conformal current multiplet as a quotient of a long
+multiplet.
+
+\subsection*{Problem 10}
+
+Show that conformal blocks can be interpreted as sums over descendant
+states propagating between OPE channels.
+
+%=============================================================
+\section{Summary}
+
+This appendix provides the representation-theoretic foundation of
+conformal field theory.
+
+The essential structure is:
+\begin{equation}
+  \ket{\mathcal{O}}
+  \ \xrightarrow{\ P_\mu\ }\
+  P_\mu \ket{\mathcal{O}}
+  \ \xrightarrow{\ P_\nu\ }\
+  P_\mu P_\nu \ket{\mathcal{O}}
+  \ \longrightarrow\ \cdots
+  % TODO: verify formula against source image — summary chain of
+  % the descendant tower, reconstructed as successive action of P.
+\end{equation}
+
+A primary state satisfies
+\begin{equation}
+  K_\mu \ket{\mathcal{O}} = 0 ,
+  \qquad
+  D \ket{\mathcal{O}} = \Delta \ket{\mathcal{O}} ,
+  % TODO: verify formula against source image — primary-state
+  % conditions restated in the summary.
+\end{equation}
+and generates a Verma module through repeated action of $P_\mu$.
+% TODO: verify formula against source image — inline operator
+% generating the Verma module, reconstructed as P_mu.
+
+The resulting multiplet may be:
+\begin{itemize}
+  \item \textbf{Long} (generic)
+  \item \textbf{Short} (contains null states)
+\end{itemize}
+
+This highest-weight structure is the backbone of modern CFT and
+prepares us for Appendix D (Descendant Counting and Multiplet
+Structure), Appendix E (Hermiticity and Radial Conjugation), and
+ultimately the derivation of unitarity bounds and conformal blocks.
+
+\end{document}
