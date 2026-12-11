@@ -1,11 +1,14 @@
 %=============================================================
 %  DYNAMICAL SYSTEMS — SMOOTH DYNAMICS SYLLABUS
-%  Provenance: no dedicated smooth-dynamics seed mail was found in Gmail
-%  (searched 2026-12-11: 'smooth dynamics', 'ergodic', 'topological
-%  dynamics', 'Ruelle', 'dynamical systems'). Structure newly written
-%  2026-12-11, aligned with the ergodic-theory seed mail's Module 6
-%  (Pesin theory) and the topological-dynamics outlines' hyperbolicity
-%  chapters, which this sub-course develops from the smooth side.
+%  Provenance: based on Diego's own Wikipedia sandbox page
+%  "User:Flyredeagle/sandbox/Smooth dynamics"
+%  (https://en.wikipedia.org/wiki/User:Flyredeagle/sandbox/Smooth_dynamics,
+%  last edited 15 Aug 2026; Wikipedia, CC BY-SA), accessed 2026-12-11.
+%  The 12 modules follow the numbered units 1.1--12.4 of that page,
+%  preceded by its introduction and hyperbolicity overview as Module 0.
+%  "Draft:Smooth dynamics" is the shorter version of the same material.
+%  This replaces the earlier newly-structured draft of 2026-12-11,
+%  which had been written before the sandbox page was pointed out.
 %=============================================================
 \documentclass[11pt,a4paper]{article}
 \input{../preamble.tex}
@@ -16,119 +19,133 @@
 \author{Diego Bragato}
 \date{December 2026}
 \maketitle
-Smooth dynamics studies differentiable systems --- flows and diffeomorphisms of manifolds --- and the geometric mechanisms behind chaos: hyperbolicity, homoclinic intersections, bifurcations and attractors. This sub-course develops the differentiable side of the Dynamical Systems programme, complementing Ergodic Theory (measure-theoretic) and Topological Dynamics (topological/combinatorial). The three share examples --- horseshoes, Anosov systems, shifts --- seen from three angles.
+Smooth dynamics studies differentiable systems --- flows and diffeomorphisms of manifolds --- and the geometric mechanisms behind chaos: hyperbolicity in its uniform, non-uniform and partial forms, homoclinic intersections, tangencies, and rigidity. This sub-course follows the structure of the author's survey outline of the field: an opening overview of hyperbolicity, then twelve units from local theory (linearisation, normal forms, invariant manifolds) through global hyperbolic and partially hyperbolic dynamics to renormalisation and smooth rigidity. It complements Ergodic Theory (measure-theoretic) and Topological Dynamics (topological/combinatorial); the three share examples --- horseshoes, Anosov systems, shifts --- seen from three angles.
 \begin{center}
 \begin{tcolorbox}[lecturebox, title={Prerequisites}]
-Differential geometry and manifolds, ordinary differential equations, basic functional analysis. Measure theory at the level of Ergodic Theory Module 1 is helpful for Part III.
+Differential geometry and manifolds, ordinary differential equations, basic functional analysis. Measure theory at the level of Ergodic Theory Module 1 is helpful for the statistical properties (SRB measures, entropy) in Module 0 and Part III.
 \end{tcolorbox}
 \end{center}
 %=============================================================
-\section{Part I: Foundations}
-\subsection{Module 1: Flows, Diffeomorphisms and Linearisation}
+\section{Module 0: Introduction and the Hyperbolicity Overview}
 \begin{enumerate}
-  \item Smooth dynamical systems: flows of vector fields and diffeomorphisms of manifolds
-  \item Existence, uniqueness and smooth dependence on initial conditions and parameters
-  \item Fixed points, periodic orbits, invariant manifolds of hyperbolic equilibria
-  \item Linearisation: Hartman--Grobman theorem, stable/unstable/centre manifolds
-  \item Normal forms and resonances
-\end{enumerate}
-\subsection{Module 2: One-Dimensional and Circle Dynamics}
-\begin{enumerate}
-  \item Interval maps: logistic family, period doubling, Sharkovsky's theorem
-  \item Circle diffeomorphisms: rotation number, Poincar\'e classification
-  \item Denjoy counterexample and Herman's theorem on conjugacy to rotations
-  \item Critical circle maps and renormalisation (preview)
-\end{enumerate}
-\subsection{Module 3: Two-Dimensional Dynamics}
-\begin{enumerate}
-  \item Poincar\'e--Bendixson theory and limit cycles
-  \item Hopf bifurcation and Bogdanov--Takens bifurcation
-  \item Smale horseshoe: construction and symbolic coding
-  \item Homoclinic tangencies and the Newhouse phenomenon (statement)
+  \item A simple example first: the two-dimensional diagonal linear map and its cases (saddle, node, source/sink), stable and unstable directions, and what survives under nonlinear perturbation
+  \item Types of hyperbolicity: uniform, non-uniform and partial, compared side by side --- splitting, uniformity of contraction/expansion rates, and the examples each type is designed for
+  \item Characteristic properties of hyperbolic systems: positive entropy, structural stability, mixing
+  \item Statistical properties: Bowen--Ruelle (SRB) measures, physical measures, and Ornstein's isomorphism theory as the measure-theoretic counterpart
+  \item Roadmap of the twelve units: local theory, global hyperbolicity, perturbations and wild dynamics, partial hyperbolicity, renormalisation and rigidity
 \end{enumerate}
 %=============================================================
-\section{Part II: Hyperbolic Dynamics}
-\subsection{Module 4: Hyperbolic Sets and Anosov Systems}
+\section{Part I: Local Theory}
+\subsection{Module 1: Differential Topology of Maps and Vector Fields}
 \begin{enumerate}
-  \item Uniform hyperbolicity: Anosov diffeomorphisms and flows
-  \item Examples: hyperbolic toral automorphisms, geodesic flow on negatively curved manifolds
-  \item Stable manifold theorem, local product structure, expansiveness
+  \item Diffeomorphisms and flows of manifolds; fixed points, periodic orbits, invariant sets
+  \item Transversality, genericity, and the Kupka--Smale theorem (statement)
+  \item Stable, unstable and centre directions at a hyperbolic fixed point
+  \item Topological conjugacy versus smooth conjugacy: what each preserves
+\end{enumerate}
+\subsection{Module 2: Local Linearisation, Resonances and Normal Forms}
+\begin{enumerate}
+  \item Hartman--Grobman theorem: topological linearisation near a hyperbolic fixed point
+  \item Smooth linearisation (Sternberg) and the role of resonances among eigenvalues
+  \item Normal forms for maps and vector fields; resonant monomials
+  \item Centre manifolds and reduction principles for non-hyperbolic fixed points
+\end{enumerate}
+\subsection{Module 3: Smooth Invariant Manifold Theory}
+\begin{enumerate}
+  \item Stable manifold theorem for hyperbolic fixed points and hyperbolic sets
+  \item Invariant foliations, absolute continuity, and distortion control
+  \item Non-uniform hyperbolicity: Pesin stable/unstable manifolds (with Ergodic Theory)
+  \item Centre-stable and centre-unstable manifolds in the partially hyperbolic setting (preview of Module 9)
+\end{enumerate}
+\subsection{Module 4: Circle Diffeomorphisms and Low-Dimensional Maps}
+\begin{enumerate}
+  \item Circle diffeomorphisms: rotation number and Poincar\'e classification
+  \item Denjoy counterexample; Herman's theorem on smooth conjugacy to rotations
+  \item Interval maps and low-dimensional dynamics as a laboratory for the general theory
+  \item Critical circle maps and renormalisation (developed in Module 11)
+\end{enumerate}
+%=============================================================
+\section{Part II: Global Hyperbolic Dynamics}
+\subsection{Module 5: Structural Stability and Hyperbolic Sets}
+\begin{enumerate}
+  \item Uniform hyperbolicity: Anosov diffeomorphisms and flows, hyperbolic sets
   \item Shadowing lemma and structural stability of Anosov systems
+  \item Axiom A systems, spectral decomposition, basic sets (overview)
+  \item Symbolic coding of hyperbolic sets and periodic-orbit counting (with Topological Dynamics)
 \end{enumerate}
-\subsection{Module 5: Symbolic Dynamics and Markov Partitions}
+\subsection{Module 6: Geodesic Flows in Negative Curvature}
 \begin{enumerate}
-  \item Subshifts of finite type and transition matrices
-  \item Markov partitions for Anosov systems (Adler--Weiss, Sinai, Bowen)
-  \item Coding of geodesic flows and of Axiom A attractors
-  \item Periodic orbit counting and zeta functions (preview)
-\end{enumerate}
-\subsection{Module 6: Axiom A and Spectral Decomposition}
-\begin{enumerate}
-  \item Non-wandering set, chain recurrence, Morse decompositions
-  \item Smale's spectral decomposition theorem
-  \item Basic sets, attractors and repellers, filtration
-  \item Stability conjecture and its resolution (statement)
-\end{enumerate}
-\subsection{Module 7: Partial Hyperbolicity and Dominated Splittings}
-\begin{enumerate}
-  \item Partially hyperbolic diffeomorphisms, centre direction
-  \item Dominated splittings and invariant cone fields
-  \item Accessibility and ergodicity (preview, with Ergodic Theory)
-  \item Examples: time-one maps, derived-from-Anosov systems
+  \item Geodesic flow on a negatively curved manifold as the motivating Anosov flow
+  \item Horocycle foliations, ergodicity and mixing (Hopf argument, statement)
+  \item Closed geodesics, entropy, and connections with geometry and number theory (outlook)
+  \item Higher-rank generalisations and rigidity phenomena (preview of Module 12)
 \end{enumerate}
 %=============================================================
-\section{Part III: Nonuniform Hyperbolicity and Bifurcations}
-\subsection{Module 8: Lyapunov Exponents and Pesin Theory}
+\section{Part III: Perturbations and Wild Dynamics}
+\subsection{Module 7: $C^1$-Generic Dynamics and Perturbation Theory}
 \begin{enumerate}
-  \item Oseledets multiplicative ergodic theorem (statement and use)
-  \item Pesin stable/unstable manifolds for nonuniformly hyperbolic systems
-  \item Entropy formula and Ledrappier--Young dimension theory (preview)
-  \item SRB measures for attractors (developed in Ergodic Theory)
+  \item Generic properties in the $C^1$ topology; connecting and closing lemmas (statements)
+  \item Homoclinic classes, chain recurrence, and generic hyperbolicity questions
+  \item The Palis programme: how far does hyperbolicity describe typical dynamics?
+  \item $C^r$ versus $C^1$ genericity: where the two theories diverge
 \end{enumerate}
-\subsection{Module 9: Bifurcation Theory}
+\subsection{Module 8: Homoclinic Tangencies and Wild Dynamics}
 \begin{enumerate}
-  \item Saddle-node, transcritical and pitchfork bifurcations
-  \item Homoclinic bifurcations and creation of horseshoes
-  \item KAM theory: persistence of quasi-periodic tori (statement)
-  \item Generic dynamics: Kupka--Smale, Palis programme (overview)
-\end{enumerate}
-\subsection{Module 10: Dynamics of Flows from Physics}
-\begin{enumerate}
-  \item Hamiltonian dynamics, integrability and chaos in low dimensions
-  \item Lorenz system and geometric Lorenz attractors
-  \item Dissipative systems, attractors and dimension estimates
-  \item Turbulence as a dynamical-systems problem: Ruelle--Takens route, strange attractors
+  \item Homoclinic intersections: transverse (horseshoes) versus tangential
+  \item Newhouse phenomenon: infinitely many sinks near tangencies
+  \item Wild hyperbolic sets and non-uniformly hyperbolic attractors
+  \item Abundance of attractors and physical measures (open problems)
 \end{enumerate}
 %=============================================================
-\section{Part IV: Frontiers}
-\subsection{Module 11: Renormalisation and Universality}
+\section{Part IV: Partial Hyperbolicity and Beyond}
+\subsection{Module 9: Partial Hyperbolicity and Accessibility}
 \begin{enumerate}
-  \item Feigenbaum universality and renormalisation operators
-  \item Renormalisation in higher dimensions and in H\'enon-like maps
-  \item Critical dynamics and rigidity
+  \item Partially hyperbolic diffeomorphisms and dominated splittings
+  \item Accessibility: stable/unstable paths and the accessibility property
+  \item Ergodicity of partially hyperbolic systems (Burns--Wilkinson, statement; with Ergodic Theory)
+  \item Examples: time-one maps of Anosov flows, derived-from-Anosov systems
 \end{enumerate}
-\subsection{Module 12: Open Problems and Research Directions}
+\subsection{Module 10: Blenders and Heterodimensional Cycles}
 \begin{enumerate}
-  \item Abundance of attractors and physical measures
-  \item Homoclinic tangencies, wild attractors, robust chaos
-  \item Smooth dynamics meets statistical mechanics: chaotic hypothesis, fluctuation relations (preview)
+  \item Heterodimensional cycles: connections between saddles of different indices
+  \item Blenders: robust heterodimensional dynamics and $C^1$-robust transitivity
+  \item Robust non-hyperbolic dynamics beyond tangencies
+  \item Examples and constructions (overview)
+\end{enumerate}
+\subsection{Module 11: Smooth Renormalisation}
+\begin{enumerate}
+  \item Renormalisation of unimodal and circle maps: Feigenbaum--Coullet--Tresser theory
+  \item Universality, rigidity of renormalisation, and a priori bounds
+  \item Renormalisation in higher dimensions: H\'enon-like maps
+  \item Renormalisation as a route to abundance and rigidity results
+\end{enumerate}
+\subsection{Module 12: Cohomological Equations and Smooth Rigidity}
+\begin{enumerate}
+  \item Cohomological equations over hyperbolic systems: Liv\v{s}ic theory
+  \item Smooth rigidity: when topological conjugacy improves to smooth conjugacy
+  \item Rigidity of Anosov actions and higher-rank phenomena (overview)
+  \item Outlook: smooth dynamics, statistical mechanics and coherent structures
 \end{enumerate}
 \section{Exercises and Problem Themes}
 \begin{itemize}
-  \item Compute stable/unstable manifolds and rotation numbers for explicit families of maps.
+  \item Analyse the diagonal linear map of Module 0 in all cases and track which properties persist under perturbation.
+  \item Compute stable/unstable manifolds, rotation numbers and normal forms for explicit families of maps.
   \item Prove structural stability for a hyperbolic toral automorphism via shadowing.
   \item Code the Smale horseshoe symbolically and count its periodic points.
-  \item Numerical exploration: Lyapunov exponents and bifurcation diagrams (Jupyter notebooks).
-  \item Essay problems: compare smooth, topological and measure-theoretic notions of chaos.
+  \item Numerical exploration: Lyapunov exponents, bifurcation diagrams, tangencies (Jupyter notebooks).
+  \item Essay problems: compare uniform, non-uniform and partial hyperbolicity; compare smooth, topological and measure-theoretic notions of chaos.
 \end{itemize}
 \section{Outlook}
 Smooth dynamics is where the programme meets physics most directly: strange attractors and the Ruelle--Takens route to turbulence, the chaotic hypothesis of statistical mechanics, and --- at a more speculative level --- the idea of expanding around coherent structures (soliton-like objects) rather than a trivial background, which also motivates parts of the companion CFT course. These connections are outlook, not established course content, and are flagged as such.
 \section{References}
 \begin{itemize}
-  \item A. Katok and B. Hasselblatt, \textit{Introduction to the Modern Theory of Dynamical Systems}, Cambridge University Press.
+  \item A. Katok and B. Hasselblatt, \textit{Introduction to the Modern Theory of Dynamical Systems}, Cambridge University Press (further reading).
+  \item B. Hasselblatt and Y. Pesin, ``Partial hyperbolicity'', Scholarpedia.
+  \item D. Ruelle, \textit{Chaotic Evolution and Strange Attractors}, Cambridge University Press.
+  \item R. Bowen, \textit{Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms}, Springer.
+  \item D. Ornstein, ``Bernoulli shifts with the same entropy are isomorphic'', \textit{Advances in Mathematics} 4 (1970).
   \item C. Robinson, \textit{Dynamical Systems: Stability, Symbolic Dynamics, and Chaos}, CRC Press.
   \item M. Shub, \textit{Global Stability of Dynamical Systems}, Springer.
   \item J. Palis and W. de Melo, \textit{Geometric Theory of Dynamical Systems}, Springer.
-  \item D. Ruelle, \textit{Chaotic Evolution and Strange Attractors}, Cambridge University Press.
 \end{itemize}
 \end{document}
