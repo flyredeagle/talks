@@ -24,6 +24,7 @@ relativity, basic quantum mechanics.
 ```
 ConformalFieldTheory/
 ├── README.md                    ← This file
+├── CONVENTIONS.md               ← House conventions + open convention TODOs (B-1…B-24)
 ├── preamble.tex                 ← Shared LaTeX preamble (all documents)
 ├── master_document.tex          ← Compiles syllabus + Modules 1–3 + Deep Dives
 ├── Makefile                     ← Build everything
