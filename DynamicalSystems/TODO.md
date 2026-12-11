@@ -27,3 +27,21 @@
       dynamics (syllabuses on branch dynamical-systems/syllabuses).
 - [ ] Nested topics (Birkhoff, Kac, mean ergodic theorem) as worked-proof
       units inside ergodic theory, after proof fixes above.
+
+## Lean formalizations (checked 2026-12-11)
+- Von Neumann mean ergodic theorem: IN Mathlib
+  (Mathlib.Analysis.InnerProductSpace.MeanErgodic;
+  ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection).
+- Maximal ergodic inequality: IN Mathlib.
+- Birkhoff pointwise ergodic theorem: NOT in Mathlib. External formalizations:
+  mseri/BET (Birkhoff ergodic theorem project), facebookresearch/atlas-lean
+  MathlibExt/Dynamics/Ergodic/Birkhoff.lean, AI-written ergodic-theory/Oseledets
+  project (Claude-generated, kernel-checked), Shannon information theory Lean
+  library (birkhoff_ergodic_ae).
+- Poincare recurrence / Kac's lemma: no Mathlib formalization found in search;
+  verify before claiming absence.
+- Google AI repo: DeepMind "Formal Papers" (Gemini-generated Lean formalizations
+  of ~28k papers, PaperLib + yearly repos; expect errors per README) and
+  google-deepmind/formal-conjectures (statements benchmark). Classic ergodic
+  theorems would appear only via formalized papers, not as curated entries;
+  check PaperLib before relying on it.
